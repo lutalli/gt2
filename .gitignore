@@ -1,5 +1,6 @@
 linux/*
 win32/*
+**/*.o
 
 !linux/goattracker.1
 !win32/*.dll
