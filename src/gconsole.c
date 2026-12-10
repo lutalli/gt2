@@ -27,11 +27,21 @@ unsigned oldmousepixelx = 0xffffffff;
 unsigned oldmousepixely = 0xffffffff;
 int mouseheld = 0;
 int region[MAX_ROWS];
-int fontwidth = 8;
-int fontheight = 14;
 int mousesizex = 11;
 int mousesizey = 20;
 unsigned bigwindow = 1;
+
+// Internal font size of the font file
+const int fontwidth_intern  = 8;
+const int fontheight_intern = 10;
+
+// Visual font size, unscaled!
+const int fontwidth_base  = 8;
+const int fontheight_base = 9;
+
+// Visual font size, may get scaled!
+int fontwidth  = fontwidth_base;
+int fontheight = fontheight_base;
 
 void loadexternalpalette(void);
 void initicon(void);
@@ -77,11 +87,13 @@ int initscreen(void)
 
   memset(region, 0, sizeof region);
 
-  chardata = (unsigned char*)malloc(4096);
+  int size = fontwidth_intern * fontheight_intern * 32;
+
+  chardata = (unsigned char*)malloc(size);
   if (!chardata) return 0;
   handle = io_open("chargen.bin");
   if (handle == -1) return 0;
-  io_read(handle, &chardata[0], 4096);
+  io_read(handle, &chardata[0], size);
   io_close(handle);
 
   gfx_loadpalette("palette.bin");
@@ -368,17 +380,17 @@ void fliptoscreen(void)
         regionschanged = 1;
 
         {
-          unsigned char *chptr = &chardata[(*sptr & 0xffff)*16];
+          unsigned char *chptr = &chardata[(*sptr & 0xffff)*fontheight_intern];
           unsigned char *dptr = (unsigned char*)gfx_screen->pixels + y*fontheight * gfx_screen->pitch + x*fontwidth;
           unsigned char bgcolor = (*sptr) >> 20;
           unsigned char fgcolor = ((*sptr) >> 16) & 0xf;
           int c;
           unsigned char e = *chptr++;
 
-          for (c = 0; c < 14; c++)
+          for (c = 0; c < fontheight_base; c++)
           {
             e = *chptr++;
-            
+
             switch (bigwindow)
             {
               case 1:
