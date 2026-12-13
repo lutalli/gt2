@@ -30,3 +30,4 @@ These options can also be set at the bottom of the configuration file.
 ## Other Changes
 
 - "Non-following playback" is no longer a concept. The pattern editor always automatically scrolls during a playback (no matter of what type).
+- Default to nearest-neighbor scaling (i.e. setting `SDL12COMPAT_SCALE_METHOD=nearest` internally).

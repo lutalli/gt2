@@ -69,6 +69,8 @@ int initscreen(void)
     mousesizey *= 2;
   }
 
+  if (!SDL_getenv("SDL12COMPAT_SCALE_METHOD")) SDL_putenv("SDL12COMPAT_SCALE_METHOD=nearest");
+
   if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER) < 0)
     return 0;
   win_openwindow("GoatTracker", NULL);
