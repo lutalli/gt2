@@ -6,7 +6,7 @@ Current version: `v2.77-L0`
 
 **WARNING:** I just started making this. A lot of UI stuff is still broken!
 
-## New UI Design
+## UI Design
 
 The main point of this fork is to provide an alternative UI design. The program now uses **Commodore 64 font**, and UI components are arranged in a different way.
 
@@ -17,7 +17,7 @@ When the width is small, a **compact layout** will be used where the four tables
 The relevant command line options are the following:
 
 - `-axx`: Set console width. Needs to be at least `70`. Default value: `70`.
-- `-bxx`: Set console height. Needs to be at least `24`. Default value: `24`.
+- `-bxx`: Set console height. Needs to be at least `24`. Default value: `50`.
 - `-kxx`: Whether to force compact layout. `0` means no, `1` means yes. Default value: `0`.
 
 These options can also be set at the bottom of the configuration file.
