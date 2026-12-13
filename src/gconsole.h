@@ -1,8 +1,6 @@
 #ifndef GCONSOLE_H
 #define GCONSOLE_H
 
-#define MAX_COLUMNS 100
-#define MAX_ROWS 37
 #define HOLDDELAY 24
 #define DOUBLECLICKDELAY 15
 
@@ -20,7 +18,7 @@ void printbg(int x, int y, int color, int length);
 void getkey(void);
 
 #ifndef GCONSOLE_C
-extern int key, rawkey, shiftpressed, cursorflashdelay;
+extern int key, rawkey, shiftpressed, altpressed, cursorflashdelay;
 extern int mouseb, prevmouseb;
 extern int mouseheld;
 extern int mousex, mousey;

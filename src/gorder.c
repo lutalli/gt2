@@ -332,7 +332,7 @@ void orderlistcommands(void)
     epchn = eschn;
     epcolumn = 0;
     eppos = 0;
-    epview = - VISIBLEPATTROWS/2;
+    epview = - visiblepattrows/2;
     editmode = EDIT_PATTERN;
     if (epchn == epmarkchn) epmarkchn = -1;
     break;
@@ -402,9 +402,9 @@ void orderlistcommands(void)
   {
     esview = eseditpos;
   }
-  if (eseditpos - esview >= VISIBLEORDERLIST)
+  if (eseditpos - esview >= visibleorderlist)
   {
-    esview = eseditpos - VISIBLEORDERLIST + 1;
+    esview = eseditpos - visibleorderlist + 1;
   }
 }
 
@@ -599,7 +599,7 @@ void songchange(void)
   updateviewtopos();
 
   eppos = 0;
-  epview = - VISIBLEPATTROWS/2;
+  epview = - visiblepattrows/2;
   eseditpos = 0;
   if (eseditpos == songlen[esnum][eschn]) eseditpos++;
   esview = 0;

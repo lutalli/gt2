@@ -121,7 +121,7 @@ void onlinehelp(int standalone,int context)
     "Command 2XY: Portamento down. XY is index to a 16-bit speed in speedtable.     ",
     "                                                                               ",
     "Command 3XY: Toneportamento. Raise or lower pitch until target note has been   ",
-    "             reached. XY is index to a 16-bit speed or 00 for ""tie note"".      ",
+    "             reached. XY is index to a 16-bit speed or 00 for ""tie note"".    ",
     "                                                                               ",
     "Command 4XY: Vibrato. XY is index to speedtable. Left side value determines how",
     "             long until the direction changes (speed) and right side value is  ",
@@ -325,7 +325,7 @@ void onlinehelp(int standalone,int context)
 
     if(!lastrow) lastrow=left;
 
-    printblank(0, 0, MAX_COLUMNS);
+    printblank(0, 0, consolecolumns);
     sprintf(textbuffer, "%s Online Help", programname);
     printtext(0, 0, HELP_HEADER, textbuffer);
     if(standalone) {
@@ -333,7 +333,7 @@ void onlinehelp(int standalone,int context)
     } else {
       printtext(34, 0, HELP_HEADER, "Arrows/PgUp/PgDn/Home/End scroll, F12 toggles context, others exit");
     }
-    printbg(0, 0, 1, MAX_COLUMNS);
+    printbg(0, 0, 1, consolecolumns);
 
     fliptoscreen();
     waitkeymousenoupdate();
@@ -370,7 +370,7 @@ void onlinehelp(int standalone,int context)
       break;
 
       case KEY_END:
-      hview = -(lastrow-MAX_ROWS+1);
+      hview = -(lastrow-consolerows+1);
       break;
 
       case KEY_F12:
@@ -391,10 +391,10 @@ void onlinehelp(int standalone,int context)
     }
 
     if ((mouseb) && (mousey == 1)) hview++;
-    if ((mouseb) && (mousey == MAX_ROWS-1)) hview--;
+    if ((mouseb) && (mousey == consolerows-1)) hview--;
 
     if (hview > -1) hview = -1;
-    if (hview < -(lastrow-MAX_ROWS+1)) hview = -(lastrow-MAX_ROWS+1);
+    if (hview < -(lastrow-consolerows+1)) hview = -(lastrow-consolerows+1);
     if ((mouseb) && (!prevmouseb) && (!mousey)) break;
   }
   EXITHELP: ;

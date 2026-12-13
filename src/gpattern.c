@@ -890,7 +890,6 @@ void patterncommands(void)
         initsongpos(esnum, PLAY_POS, eppos);
       }
       else initsongpos(esnum, PLAY_PATTERN, eppos);
-      followplay = 0;
     }
     break;
 
@@ -1064,7 +1063,7 @@ void patterncommands(void)
       }
     }
   }
-  epview = eppos-VISIBLEPATTROWS/2;
+  epview = eppos-visiblepattrows/2;
 }
 
 

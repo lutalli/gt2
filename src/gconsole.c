@@ -16,6 +16,7 @@ unsigned char *chardata = NULL;
 int key = 0;
 int rawkey = 0;
 int shiftpressed = 0;
+int altpressed = 0;
 int cursorflashdelay = 0;
 int mouseb = 0;
 int prevmouseb = 0;
@@ -26,21 +27,21 @@ unsigned mousepixely = 0;
 unsigned oldmousepixelx = 0xffffffff;
 unsigned oldmousepixely = 0xffffffff;
 int mouseheld = 0;
-int region[MAX_ROWS];
+int *region = NULL;
 int mousesizex = 11;
 int mousesizey = 20;
 unsigned bigwindow = 1;
 
 // Internal font size of the font file
-const int fontwidth_intern  = 8;
+const int fontwidth_intern = 8;
 const int fontheight_intern = 10;
 
 // Visual font size, unscaled!
-const int fontwidth_base  = 8;
+const int fontwidth_base = 8;
 const int fontheight_base = 9;
 
 // Visual font size, may get scaled!
-int fontwidth  = fontwidth_base;
+int fontwidth = fontwidth_base;
 int fontheight = fontheight_base;
 
 void loadexternalpalette(void);
@@ -74,18 +75,18 @@ int initscreen(void)
   win_setmousemode(MOUSE_ALWAYS_HIDDEN);
   initicon();
 
-  if (!gfx_init(MAX_COLUMNS * fontwidth, MAX_ROWS * fontheight, 60, 0))
+  if (!gfx_init(consolecolumns * fontwidth, consolerows * fontheight, 60, 0))
   {
     win_fullscreen = 0;
-    if (!gfx_init(MAX_COLUMNS * fontwidth, MAX_ROWS * fontheight, 60, 0))
+    if (!gfx_init(consolecolumns * fontwidth, consolerows * fontheight, 60, 0))
       return 0;
   }
 
-  scrbuffer = (unsigned*)malloc(MAX_COLUMNS * MAX_ROWS * sizeof(unsigned));
-  prevscrbuffer = (unsigned*)malloc(MAX_COLUMNS * MAX_ROWS * sizeof(unsigned));
+  scrbuffer = (unsigned*)malloc(consolecolumns * consolerows * sizeof(unsigned));
+  prevscrbuffer = (unsigned*)malloc(consolecolumns * consolerows * sizeof(unsigned));
   if ((!scrbuffer) || (!prevscrbuffer)) return 0;
 
-  memset(region, 0, sizeof region);
+  region = calloc((size_t)consolerows, sizeof(*region));
 
   int size = fontwidth_intern * fontheight_intern * 32;
 
@@ -200,7 +201,7 @@ void clearscreen(void)
 
   if (!gfxinitted) return;
 
-  for (c = 0; c < MAX_ROWS * MAX_COLUMNS; c++)
+  for (c = 0; c < consolerows * consolecolumns; c++)
   {
     setcharcolor(dptr, 0x20, 0x7);
     dptr++;
@@ -209,11 +210,11 @@ void clearscreen(void)
 
 void printtext(int x, int y, int color, const char *text)
 {
-  unsigned *dptr = scrbuffer + (x + y * MAX_COLUMNS);
+  unsigned *dptr = scrbuffer + (x + y * consolecolumns);
 
   if (!gfxinitted) return;
   if (y < 0) return;
-  if (y >= MAX_ROWS) return;
+  if (y >= consolerows) return;
   while (*text)
   {
     setcharcolor(dptr, *text, color);
@@ -224,7 +225,7 @@ void printtext(int x, int y, int color, const char *text)
 
 void printtextc(int y, int color, const char *text)
 {
-  int x = (MAX_COLUMNS - strlen(text)) / 2;
+  int x = (consolecolumns - strlen(text)) / 2;
 
   printtext(x, y, color, text);
 }
@@ -239,11 +240,11 @@ void printtextcp(int cp, int y, int color, const char *text)
 
 void printblank(int x, int y, int length)
 {
-  unsigned *dptr = scrbuffer + (x + y * MAX_COLUMNS);
+  unsigned *dptr = scrbuffer + (x + y * consolecolumns);
 
   if (!gfxinitted) return;
   if (y < 0) return;
-  if (y >= MAX_ROWS) return;
+  if (y >= consolerows) return;
   while (length--)
   {
     setcharcolor(dptr, 0x20, 0x7);
@@ -253,11 +254,11 @@ void printblank(int x, int y, int length)
 
 void printblankc(int x, int y, int color, int length)
 {
-  unsigned *dptr = scrbuffer + (x + y * MAX_COLUMNS);
+  unsigned *dptr = scrbuffer + (x + y * consolecolumns);
 
   if (!gfxinitted) return;
   if (y < 0) return;
-  if (y >= MAX_ROWS) return;
+  if (y >= consolerows) return;
   while (length--)
   {
     setcharcolor(dptr, 0x20, color);
@@ -273,24 +274,24 @@ void drawbox(int x, int y, int color, int sx, int sy)
 
   if (!gfxinitted) return;
   if (y < 0) return;
-  if (y >= MAX_ROWS) return;
-  if (y+sy > MAX_ROWS) return;
+  if (y >= consolerows) return;
+  if (y+sy > consolerows) return;
   if ((!sx) || (!sy)) return;
 
-  dptr = scrbuffer + (x + y * MAX_COLUMNS);
-  dptr2 = scrbuffer + ((x+sx-1) + y * MAX_COLUMNS);
+  dptr = scrbuffer + (x + y * consolecolumns);
+  dptr2 = scrbuffer + ((x+sx-1) + y * consolecolumns);
   counter = sy;
 
   while (counter--)
   {
     setcharcolor(dptr, '|', color);
     setcharcolor(dptr2, '|', color);
-    dptr += MAX_COLUMNS;
-    dptr2 += MAX_COLUMNS;
+    dptr += consolecolumns;
+    dptr2 += consolecolumns;
   }
 
-  dptr = scrbuffer + (x + y * MAX_COLUMNS);
-  dptr2 = scrbuffer + (x + (y+sy-1) * MAX_COLUMNS);
+  dptr = scrbuffer + (x + y * consolecolumns);
+  dptr2 = scrbuffer + (x + (y+sy-1) * consolecolumns);
   counter = sx;
 
   while (counter--)
@@ -301,26 +302,26 @@ void drawbox(int x, int y, int color, int sx, int sy)
     dptr2++;
   }
 
-  dptr = scrbuffer + (x + y * MAX_COLUMNS);
+  dptr = scrbuffer + (x + y * consolecolumns);
   setcharcolor(dptr, '+', color);
 
-  dptr = scrbuffer + ((x+sx-1) + y * MAX_COLUMNS);
+  dptr = scrbuffer + ((x+sx-1) + y * consolecolumns);
   setcharcolor(dptr, '+', color);
 
-  dptr = scrbuffer + (x + (y+sy-1) * MAX_COLUMNS);
+  dptr = scrbuffer + (x + (y+sy-1) * consolecolumns);
   setcharcolor(dptr, '+', color);
 
-  dptr = scrbuffer + ((x+sx-1) + (y+sy-1) * MAX_COLUMNS);
+  dptr = scrbuffer + ((x+sx-1) + (y+sy-1) * consolecolumns);
   setcharcolor(dptr, '+', color);
 }
 
 void printbg(int x, int y, int color, int length)
 {
-  unsigned *dptr = scrbuffer + (x + y * MAX_COLUMNS);
+  unsigned *dptr = scrbuffer + (x + y * consolecolumns);
 
   if (!gfxinitted) return;
   if (y < 0) return;
-  if (y >= MAX_ROWS) return;
+  if (y >= consolerows) return;
   while (length--)
   {
     setcolor(dptr, 15 | (color << 4));
@@ -347,13 +348,13 @@ void fliptoscreen(void)
       int sx = oldmousepixelx / fontwidth;
       int ex = (oldmousepixelx + mousesizex - 1) / fontwidth;
 
-      if (ey >= MAX_ROWS) ey = MAX_ROWS - 1;
-      if (ex >= MAX_COLUMNS) ex = MAX_COLUMNS - 1;
+      if (ey >= consolerows) ey = consolerows - 1;
+      if (ex >= consolecolumns) ex = consolecolumns - 1;
 
       for (y = sy; y <= ey; y++)
       {
         for (x = sx; x <= ex; x++)
-          prevscrbuffer[y*MAX_COLUMNS+x] = 0xffffffff;
+          prevscrbuffer[y * consolecolumns + x] = 0xffffffff;
       }
     }
   }
@@ -362,15 +363,15 @@ void fliptoscreen(void)
   if (gfx_redraw)
   {
     gfx_redraw = 0;
-    memset(prevscrbuffer, 0xff, MAX_COLUMNS*MAX_ROWS*sizeof(unsigned));
+    memset(prevscrbuffer, 0xff, consolecolumns * consolerows * sizeof(unsigned));
   }
 
   if (!gfx_lock()) return;
 
   // Now redraw text on changed areas
-  for (y = 0; y < MAX_ROWS; y++)
+  for (y = 0; y < consolerows; y++)
   {
-    for (x = 0; x < MAX_COLUMNS; x++)
+    for (x = 0; x < consolecolumns; x++)
     {
       // Check if char changed
       if (*sptr != *cmpptr)
@@ -381,7 +382,7 @@ void fliptoscreen(void)
 
         {
           unsigned char *chptr = &chardata[(*sptr & 0xffff)*fontheight_intern];
-          unsigned char *dptr = (unsigned char*)gfx_screen->pixels + y*fontheight * gfx_screen->pitch + x*fontwidth;
+          unsigned char *dptr = (unsigned char*)gfx_screen->pixels + y * fontheight * gfx_screen->pitch + x * fontwidth;
           unsigned char bgcolor = (*sptr) >> 20;
           unsigned char fgcolor = ((*sptr) >> 16) & 0xf;
           int c;
@@ -570,7 +571,7 @@ void fliptoscreen(void)
   {
     int sy = mousepixely / fontheight;
     int ey = (mousepixely + mousesizey - 1) / fontheight;
-    if (ey >= MAX_ROWS) ey = MAX_ROWS - 1;
+    if (ey >= consolerows) ey = consolerows - 1;
 
     gfx_drawsprite(mousepixelx, mousepixely, 0x1);
     for (y = sy; y <= ey; y++)
@@ -583,11 +584,11 @@ void fliptoscreen(void)
 
   // Redraw changed screen regions
   gfx_unlock();
-  for (y = 0; y < MAX_ROWS; y++)
+  for (y = 0; y < consolerows; y++)
   {
     if (region[y])
     {
-      SDL_UpdateRect(gfx_screen, 0, y*fontheight, MAX_COLUMNS*fontwidth, fontheight);
+      SDL_UpdateRect(gfx_screen, 0, y * fontheight, consolecolumns * fontwidth, fontheight);
       region[y] = 0;
     }
   }
@@ -625,10 +626,8 @@ void getkey(void)
     }
   }
 
-  shiftpressed = 0;
-  if ((win_keystate[KEY_LEFTSHIFT])||(win_keystate[KEY_RIGHTSHIFT])||
-      (win_keystate[KEY_CTRL])||(win_keystate[KEY_RIGHTCTRL]))
-    shiftpressed = 1;
+  shiftpressed = win_keystate[KEY_LEFTSHIFT] || win_keystate[KEY_RIGHTSHIFT];
+  altpressed   = win_keystate[KEY_ALT];
 
   if (rawkey == SDLK_KP_ENTER)
   {

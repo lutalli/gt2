@@ -28,7 +28,6 @@
 int menu = 0;
 int editmode = EDIT_PATTERN;
 int recordmode = 1;
-int followplay = 0;
 int hexnybble = -1;
 int stepsize = 4;
 int autoadvance = 0;
@@ -65,6 +64,23 @@ unsigned residdelay = 0;
 unsigned hardsidbufinteractive = 20;
 unsigned hardsidbufplayback = 400;
 float basepitch = 0.0f;
+
+unsigned forcecompact;
+int consolecolumns;
+int consolerows;
+
+bool compact;
+int pattcolumns;
+int pattleft;
+int splitx;
+int visiblepattrows;
+int visibleorderlist;
+int visibletablerows;
+int instrtop;
+int instrlabelw;
+int tablestop [MAX_TABLES];
+int tablesleft[MAX_TABLES];
+int toolbarleft;
 
 char configbuf[MAX_PATHNAME];
 char loadedsongfilename[MAX_FILENAME];

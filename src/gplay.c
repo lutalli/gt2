@@ -164,9 +164,6 @@ void playroutine(void)
   CHN *cptr = &chn[0];
   int c;
 
-  if (songinit == PLAY_STOP)
-    followplay = 0;
-
   if ((songinit > 0) && (songinit < PLAY_STOPPED))
   {
     lastsonginit = songinit;

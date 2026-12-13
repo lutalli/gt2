@@ -963,8 +963,8 @@ void validatetableview(void)
 {
   if (etpos - etview[etnum] < 0)
     etview[etnum] = etpos;
-  if (etpos - etview[etnum] >= VISIBLETABLEROWS)
-    etview[etnum] = etpos - VISIBLETABLEROWS + 1;
+  if (etpos - etview[etnum] >= visibletablerows)
+    etview[etnum] = etpos - visibletablerows + 1;
 
   // Table view lock?
   if (etlock)

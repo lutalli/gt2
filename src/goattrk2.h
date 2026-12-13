@@ -35,9 +35,6 @@
 #define KEY_DMC 1
 #define KEY_JANKO 2
 
-#define VISIBLEPATTROWS 31
-#define VISIBLEORDERLIST 15
-#define VISIBLETABLEROWS 15
 #define VISIBLEFILES 24
 
 #define PGUPDNREPEAT 8
@@ -46,7 +43,6 @@
 extern int menu;
 extern int editmode;
 extern int recordmode;
-extern int followplay;
 extern int hexnybble;
 extern int stepsize;
 extern int autoadvance;
@@ -94,6 +90,24 @@ extern char *notename[];
 extern char textbuffer[MAX_PATHNAME];
 extern unsigned char hexkeytbl[16];
 extern unsigned char datafile[];
+
+extern unsigned forcecompact;
+extern int consolecolumns;
+extern int consolerows;
+
+extern bool compact;
+extern int pattcolumns;
+extern int pattleft;
+extern int splitx;
+extern int visiblepattrows;
+extern int visibleorderlist;
+extern int visibletablerows;
+extern int instrtop;
+extern int instrlabelw;
+extern int tablestop [MAX_TABLES];
+extern int tablesleft[MAX_TABLES];
+extern int toolbarleft;
+
 #endif
 
 void getparam(FILE *handle, unsigned *value);

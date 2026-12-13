@@ -28,7 +28,6 @@
 int menu = 0;
 int editmode = EDIT_PATTERN;
 int recordmode = 1;
-int followplay = 0;
 int hexnybble = -1;
 int stepsize = 4;
 int autoadvance = 0;
@@ -70,6 +69,23 @@ int tuningcount = 0;
 double tuning[96];
 extern unsigned bigwindow;
 
+unsigned forcecompact = 0;
+int consolecolumns = 70;
+int consolerows = 50;
+
+bool compact;
+int pattcolumns;
+int pattleft;
+int splitx;
+int visiblepattrows;
+int visibleorderlist;
+int visibletablerows;
+int instrtop;
+int instrlabelw;
+int tablestop [MAX_TABLES];
+int tablesleft[MAX_TABLES];
+int toolbarleft;
+
 char configbuf[MAX_PATHNAME];
 char loadedsongfilename[MAX_FILENAME];
 char songfilename[MAX_FILENAME];
@@ -81,7 +97,7 @@ char instrpath[MAX_PATHNAME];
 char packedpath[MAX_PATHNAME];
 
 extern char *notename[];
-char *programname = "$VER: GoatTracker v2.77";
+char *programname = "$VER: GoatTracker v2.77-L0";
 char specialnotenames[186];
 char scalatuningfilepath[MAX_PATHNAME];
 char tuningname[64];
@@ -120,6 +136,9 @@ char* usage[] = {
     "-Yxx Path to a Scala tuning file .scl",
     "-Zxx Set random reSID write delay in cycles (0 = off) DEFAULT=off",
     "-wxx Set window scale factor (1 = no scaling, 2 to 4 = 2 to 4 times bigger window) DEFAULT=1",
+    "-axx Set console width (>= 70) DEFAULT=70",
+    "-bxx Set console height (>= 24) DEFAULT=50",
+    "-kxx Force compact layout (0 = no, 1 = yes) DEFAULT=0",
     "-N   Use NTSC timing",
     "-P   Use PAL timing (DEFAULT)",
     "-W   Write sound output to a file SIDAUDIO.RAW",
@@ -151,8 +170,21 @@ int main(int argc, char **argv)
   strcpy(filename, getenv("HOME"));
   strcat(filename, "/.goattrk/goattrk2.cfg");
   #endif
-  specialnotenames[0] = 0;
-  scalatuningfilepath[0] = 0;
+
+  // CRUTIAL FIX: The original code here was
+  //
+  //    specialnotenames[0] = 0;
+  //    scalatuningfilepath[0] = 0;
+  //
+  // which would set both as empty strings. But the intended way to represent empty values of
+  // a string option is to write a "0". Saving options as empty strings is problematic and can lead
+  // to surprising bugs, because the configuration file is read line by line, so empty options will
+  // be skipped, which will cause an offset in loading and thus saving (!) the options.
+  specialnotenames[0] = '0';
+  specialnotenames[1] = '\0';
+  scalatuningfilepath[0] = '0';
+  scalatuningfilepath[1] = '\0';
+
   configfile = fopen(filename, "rt");
   if (configfile)
   {
@@ -196,6 +228,9 @@ int main(int argc, char **argv)
     getfloatparam(configfile, &equaldivisionsperoctave);
     getstringparam(configfile, specialnotenames);
     getstringparam(configfile, scalatuningfilepath);
+    getparam(configfile, (unsigned *)&consolecolumns);
+    getparam(configfile, (unsigned *)&consolerows);
+    getparam(configfile, &forcecompact);
     fclose(configfile);
   }
 
@@ -346,6 +381,18 @@ int main(int argc, char **argv)
         case 'w':
         sscanf(&argv[c][2], "%u", &bigwindow);
         break;
+
+        case 'a':
+        sscanf(&argv[c][2], "%u", &consolecolumns);
+        break;
+
+        case 'b':
+        sscanf(&argv[c][2], "%u", &consolerows);
+        break;
+
+        case 'k':
+        sscanf(&argv[c][2], "%u", &forcecompact);
+        break;
       }
     }
     else
@@ -385,6 +432,42 @@ int main(int argc, char **argv)
   if (customclockrate < 100) customclockrate = 0;
   if (bigwindow < 1) bigwindow = 1;
   if (bigwindow > 4) bigwindow = 4;
+  if (consolecolumns < 70) consolecolumns = 70;
+  if (consolerows < 24) consolerows = 24;
+
+  // Calculate UI measurements
+  pattcolumns = 15 * MAX_CHN + 1;
+
+  compact = forcecompact || (consolecolumns <= pattcolumns + 38);
+
+  if (compact) {
+    pattleft         = (consolecolumns - pattcolumns - 19) / 2;
+    visibletablerows = (consolerows - MAX_CHN - 17) / 2;
+    instrtop         = consolerows - MAX_CHN - 2 * visibletablerows - 12;
+    instrlabelw      = 6;
+  } else {
+    pattleft         = (consolecolumns - pattcolumns - 38) / 2;
+    visibletablerows = consolerows - MAX_CHN - 16;
+    instrtop         = 6;
+    instrlabelw      = 16;
+  }
+
+  splitx           = pattleft + pattcolumns;
+  visiblepattrows  = consolerows - (MAX_CHN + 9);
+  visibleorderlist = (consolecolumns - 11) / 3;
+  toolbarleft      = (consolecolumns - 69) / 2;
+
+  if (compact) {
+    tablesleft[0] = tablesleft[2] = splitx;
+    tablesleft[1] = tablesleft[3] = splitx + 10;
+    tablestop [0] = tablestop [1] = instrtop + 8;
+    tablestop [2] = tablestop [3] = instrtop + 10 + visibletablerows;
+  } else {
+    for (int c = 0; c < MAX_TABLES; c++) {
+      tablesleft[c] = splitx + 10 * c;
+      tablestop [c] = instrtop + 8;
+    }
+  }
 
   // Read Scala tuning file
   if (scalatuningfilepath[0] != '0' && scalatuningfilepath[1] != '\0')
@@ -415,7 +498,7 @@ int main(int argc, char **argv)
   // Init sound
   if (!sound_init(b, mr, writer, hardsid, sidmodel, ntsc, multiplier, catweasel, interpolate, customclockrate))
   {
-    printtextc(MAX_ROWS/2-1,15,"Sound init failed. Press any key to run without sound (notice that song timer won't start)");
+    printtextc(consolerows / 2 - 1, 15, "Sound init failed. Press any key to run without sound (notice that song timer won't start)");
     waitkeynoupdate();
   }
 
@@ -491,7 +574,10 @@ int main(int argc, char **argv)
                         ";Base pitch of A-4 in Hz (0 = use default frequencytable)\n%f\n\n"
                         ";Equal divisions per octave (12 = default, 8.2019143 = Bohlen-Pierce)\n%f\n\n"
                         ";Special note names (2 chars for every note in an octave/cycle)\n%s\n\n"
-                        ";Path to a Scala tuning file .scl\n%s\n\n",
+                        ";Path to a Scala tuning file .scl\n%s\n\n"
+                        ";Console columns (>= 70)\n%d\n\n"
+                        ";Console rows (>= 24)\n%d\n\n"
+                        ";Force compact layout (0 = no, 1 = yes)\n%d\n\n",
     b,
     mr,
     hardsid,
@@ -531,7 +617,10 @@ int main(int argc, char **argv)
     basepitch,
     equaldivisionsperoctave,
     specialnotenames,
-    scalatuningfilepath);
+    scalatuningfilepath,
+    consolecolumns,
+    consolerows,
+    forcecompact);
     fclose(configfile);
   }
 
@@ -656,11 +745,11 @@ void mousecommands(void)
   // Pattern editpos & pattern number selection
   for (c = 0; c < MAX_CHN; c++)
   {
-    if ((mousey == 2) && (mousex >= 13 + c*15) && (mousex <= 14 + c*15))
+    if ((mousey == 6) && (mousex >= pattleft + c * 15 + 11) && (mousex <= pattleft + c * 15 + 12))
     {
         if ((!prevmouseb) || (mouseheld > HOLDDELAY))
         {
-        if (mouseb & MOUSEB_LEFT) 
+        if (mouseb & MOUSEB_LEFT)
         {
           epchn = c;
           nextpattern();
@@ -674,10 +763,11 @@ void mousecommands(void)
     }
     else
     {
-      if ((mousey >= 2) && (mousey <= 34) && (mousex >= 6 + c*15) && (mousex <= 14 + c*15))
+      if ((mousey >= 6) && (mousey <= visiblepattrows + 7) &&
+          (mousex >= pattleft + c * 15 + 4) && (mousex <= pattleft + c * 15 + 12))
       {
-        int x = mousex-6-c*15;
-        int newpos = mousey-3+epview;
+        int x = mousex - pattleft - c * 15 - 4;
+        int newpos = mousey + epview - 7;
         if (newpos < 0) newpos = 0;
         if (newpos > pattlen[epnum[epchn]]) newpos = pattlen[epnum[epchn]];
 
@@ -706,10 +796,9 @@ void mousecommands(void)
         }
         else
         {
-            if (mouseb & MOUSEB_LEFT)
-            {
-            if (mousey == 2) eppos--;
-            if (mousey == 34) eppos++;
+            if (mouseb & MOUSEB_LEFT) {
+              if (mousey == 6)                        eppos--;
+              else if (mousey == 7 + visiblepattrows) eppos++;
           }
         }
         if (eppos < 0) eppos = 0;
@@ -721,11 +810,12 @@ void mousecommands(void)
   }
 
   // Song editpos & songnumber selection
-  if ((mousey >= 3) && (mousey <= 8) && (mousex >= 40+10))
+  if ((mousey >= consolerows - MAX_CHN) && (mousey <= consolerows - 1) &&
+      (mousex >= 4) && (mousex <= consolecolumns - 9))
   {
-    int newpos = esview + (mousex-44-10) / 3;
-    int newcolumn = (mousex-44-10) % 3;
-    int newchn = mousey - 3;
+    int newpos = esview + (mousex-4) / 3;
+    int newcolumn = (mousex-4) % 3;
+    int newchn = mousey - consolerows + MAX_CHN;
     if (newcolumn < 0) newcolumn = 0;
     if (newcolumn > 1) newcolumn = 1;
     if (newpos < 0)
@@ -764,31 +854,43 @@ void mousecommands(void)
 
     if ((mouseb & (MOUSEB_RIGHT|MOUSEB_MIDDLE)) && (newpos < songlen[esnum][eschn])) esmarkend = newpos;
   }
-  if (((!prevmouseb) || (mouseheld > HOLDDELAY)) && (mousey == 2) && (mousex >= 63+10) && (mousex <= 64+10))
+  if (((!prevmouseb) || (mouseheld > HOLDDELAY)) && (mousey == consolerows - 4) && (mousex >= 23) && (mousex <= 24))
   {
     if (mouseb & MOUSEB_LEFT) nextsong();
     if (mouseb & MOUSEB_RIGHT) prevsong();
   }
 
   // Instrument editpos & instrument number selection
-  if ((mousey >= 8) && (mousey <= 12) && (mousex >= 56+10) && (mousex <= 57+10))
+
+  if (    (mousey >= instrtop + 1)
+       && (mousey <= instrtop + 5)
+       && (mousex >= splitx + instrlabelw)
+       && (mousex <= splitx + instrlabelw + 1) )
   {
     editmode = EDIT_INSTRUMENT;
-    eipos = mousey-8;
-    eicolumn = mousex-56-10;
+    eipos = mousey - (instrtop + 1);
+    eicolumn = mousex - (splitx + instrlabelw);
   }
-  if ((mousey >= 8) && (mousey <= 11) && (mousex >= 76+10) && (mousex <= 77+10))
+  if (    (mousey >= instrtop + 1)
+       && (mousey <= instrtop + 4)
+       && (mousex >= splitx + 2 * instrlabelw + 4)
+       && (mousex <= splitx + 2 * instrlabelw + 5) )
   {
     editmode = EDIT_INSTRUMENT;
-    eipos = mousey-8+5;
-    eicolumn = mousex-76-10;
+    eipos = mousey - (instrtop - 4);
+    eicolumn = mousex - splitx - 2 * instrlabelw - 4;
   }
-  if ((mousey == 7) && (mousex >= 60+10))
+  if (    (mousey == instrtop)
+       && (mousex >= splitx + (compact ? 3 : (instrlabelw + 4))) )
   {
     editmode = EDIT_INSTRUMENT;
     eipos = 9;
   }
-  if (((!prevmouseb) || (mouseheld > HOLDDELAY)) && (mousey == 7) && (mousex >= 56+10) && (mousex <= 57+10))
+  if (    ((!prevmouseb) || (mouseheld > HOLDDELAY))
+       && (mousey == instrtop)
+       && (compact ?
+           (mousex >= splitx)               && (mousex <= splitx + 1) :
+           (mousex >= splitx + instrlabelw) && (mousex <= splitx + instrlabelw + 1)) )
   {
     if (mouseb & MOUSEB_LEFT) nextinstr();
     if (mouseb & MOUSEB_RIGHT) previnstr();
@@ -798,9 +900,12 @@ void mousecommands(void)
   // Table editpos
   for (c = 0; c < MAX_TABLES; c++)
   {
-    if ((mousey >= 14) && (mousey <= 30) && (mousex >= 43+10+c*10) && (mousex <= 47+10+c*10))
+    if (    (mousey >= tablestop[c])
+         && (mousey <= tablestop[c] + visibletablerows)
+         && (mousex >= tablesleft[c] + 3)
+         && (mousex <= tablesleft[c] + 7) )
     {
-      int newpos = mousey-15+etview[etnum];
+      int newpos = mousey - tablestop[c] + etview[etnum];
       if (newpos < 0) newpos = 0;
       if (newpos >= MAX_TABLELEN) newpos = MAX_TABLELEN-1;
 
@@ -817,106 +922,121 @@ void mousecommands(void)
       if (mouseb & MOUSEB_LEFT)
       {
         etnum = c;
-        etpos = mousey-15+etview[etnum];
-        etcolumn = mousex-43-10-c*10;
+        etpos = mousey - tablestop[c] + etview[etnum];
+        etcolumn = mousex - tablesleft[c] - 3;
       }
       if (etcolumn >= 2) etcolumn--;
       if (etpos < 0) etpos = 0;
       if (etpos > MAX_TABLELEN-1) etpos = MAX_TABLELEN-1;
 
       if (mouseb & (MOUSEB_RIGHT|MOUSEB_MIDDLE)) etmarkend = newpos;
+
+      break;
     }
   }
 
   // Name editpos
-  if ((mousey >= 31) && (mousey <= 33) && (mousex >= 47+10))
+  if ((mousey >= 2) && (mousey <= 4) && (mousex >= pattleft + 7) && (mousex <= splitx - 3))
   {
     editmode = EDIT_NAMES;
-    enpos = mousey - 31;
+    enpos = mousey - 2;
   }
 
   // Status panel
-  if ((!prevmouseb) && (mousex == 7) && (mousey == 23+3+9))
+  if (    (!prevmouseb)
+       && (mousex == (compact ? splitx + 7 : splitx + 12))
+       && (mousey == 2) )
   {
     if (mouseb & (MOUSEB_LEFT))
       if (epoctave < 7) epoctave++;
     if (mouseb & (MOUSEB_RIGHT))
       if (epoctave > 0) epoctave--;
   }
-  if ((!prevmouseb) && (mousex <= 7) && (mousey == 24+3+9))
+  if (    (!prevmouseb)
+       && (mousex >= (compact ? splitx     : splitx + 5 ))
+       && (mousex <= (compact ? splitx + 7 : splitx + 12))
+       && (mousey == 3) )
   {
     recordmode ^= 1;
   }
   for (c = 0; c < MAX_CHN; c++)
-  {
-    if ((!prevmouseb) && (mousey >= 23+3+9) && (mousex >= 80 + 7*c) && (mousex <= 85 + 7*c))
+    if ((!prevmouseb) && (mousey == consolerows - MAX_CHN + c) && (mousex >= consolecolumns - 7)) {
       mutechannel(c);
-  }
+      break;
+    }
 
   // Titlebar actions
   if (!menu)
   {
-    if ((mousey == 0) && (!prevmouseb) && (mouseb == MOUSEB_LEFT))
+    if ((mousey == 0) && (!prevmouseb))
     {
-      if ((mousex >= 40+10) && (mousex <= 41+10))
-      {
-        usefinevib ^= 1;
+      if (mouseb == MOUSEB_LEFT) {
+        if (mousex == consolecolumns - 42)
+          etlock ^= 1;
+
+        if ((mousex >= consolecolumns - 40) && (mousex <= consolecolumns - 39))
+          usefinevib ^= 1;
+
+        if ((mousex >= consolecolumns - 37) && (mousex <= consolecolumns - 36))
+          optimizepulse ^= 1;
+
+        if ((mousex >= consolecolumns - 34) && (mousex <= consolecolumns - 33))
+          optimizerealtime ^= 1;
+
+        if ((mousex >= consolecolumns - 31) && (mousex <= consolecolumns - 28)) {
+          ntsc ^= 1;
+          sound_init(b, mr, writer, hardsid, sidmodel, ntsc, multiplier, catweasel, interpolate, customclockrate);
+        }
+
+        if ((mousex >= consolecolumns - 26) && (mousex <= consolecolumns - 23)) {
+          sidmodel ^= 1;
+          sound_init(b, mr, writer, hardsid, sidmodel, ntsc, multiplier, catweasel, interpolate, customclockrate);
+        }
+
+        if ((mousex >= consolecolumns - 18) && (mousex <= consolecolumns - 15))
+          editadsr();
+
+        if ((mousex >= consolecolumns - 13) && (mousex <= consolecolumns - 10))
+          nextmultiplier();
+
+      } else if (mouseb == MOUSEB_RIGHT) {
+        if ((mousex >= consolecolumns - 13) && (mousex <= consolecolumns - 10))
+          prevmultiplier();
       }
-      if ((mousex >= 43+10) && (mousex <= 44+10))
-      {
-        optimizepulse ^= 1;
-      }
-      if ((mousex >= 46+10) && (mousex <= 47+10))
-      {
-        optimizerealtime ^= 1;
-      }
-      if ((mousex >= 49+10) && (mousex <= 52+10))
-      {
-        ntsc ^= 1;
-        sound_init(b, mr, writer, hardsid, sidmodel, ntsc, multiplier, catweasel, interpolate, customclockrate);
-      }
-      if ((mousex >= 54+10) && (mousex <= 57+10))
-      {
-        sidmodel ^= 1;
-        sound_init(b, mr, writer, hardsid, sidmodel, ntsc, multiplier, catweasel, interpolate, customclockrate);
-      }
-      if ((mousex >= 62+10) && (mousex <= 65+10)) editadsr();
-      if ((mousex >= 67+10) && (mousex <= 68+10)) prevmultiplier();
-      if ((mousex >= 69+10) && (mousex <= 70+10)) nextmultiplier();
     }
   }
   else
   {
     if ((!mousey) && (mouseb & MOUSEB_LEFT) && (!(prevmouseb & MOUSEB_LEFT)))
     {
-      if ((mousex >= 0) && (mousex <= 5))
-      {
+      if ((mousex >= toolbarleft) && (mousex <= toolbarleft + 3))
         initsong(esnum, PLAY_BEGINNING);
-        followplay = shiftpressed;
-      }
-      if ((mousex >= 7) && (mousex <= 15))
-      {
+
+      if ((mousex >= toolbarleft + 6) && (mousex <= toolbarleft + 12))
         initsong(esnum, PLAY_POS);
-        followplay = shiftpressed;
-      }
-      if ((mousex >= 17) && (mousex <= 26))
-      {
+
+      if ((mousex >= toolbarleft + 15) && (mousex <= toolbarleft + 22))
         initsong(esnum, PLAY_PATTERN);
-        followplay = shiftpressed;
-      }
-      if ((mousex >= 28) && (mousex <= 33))
+
+      if ((mousex >= toolbarleft + 25) && (mousex <= toolbarleft + 28))
         stopsong();
-      if ((mousex >= 35) && (mousex <= 40))
+
+      if ((mousex >= toolbarleft + 31) && (mousex <= toolbarleft + 34))
         load();
-      if ((mousex >= 42) && (mousex <= 47))
+
+      if ((mousex >= toolbarleft + 37) && (mousex <= toolbarleft + 40))
         save();
-      if ((mousex >= 49) && (mousex <= 57))
+
+      if ((mousex >= toolbarleft + 43) && (mousex <= toolbarleft + 49))
         relocator();
-      if ((mousex >= 59) && (mousex <= 64))
+
+      if ((mousex >= toolbarleft + 52) && (mousex <= toolbarleft + 55))
         onlinehelp(0,0);
-      if ((mousex >= 66) && (mousex <= 72))
+
+      if ((mousex >= toolbarleft + 58) && (mousex <= toolbarleft + 62))
         clear();
-      if ((mousex >= 74) && (mousex <= 79))
+
+      if ((mousex >= toolbarleft + 65) && (mousex <= toolbarleft + 68))
         quit();
     }
   }
@@ -995,9 +1115,9 @@ void generalcommands(void)
     {
       if (espos[c] < songlen[esnum][c]-1)
         espos[c]++;
-      if (espos[c] - esview >= VISIBLEORDERLIST)
+      if (espos[c] - esview >= visibleorderlist)
       {
-        esview = espos[c] - VISIBLEORDERLIST + 1;
+        esview = espos[c] - visibleorderlist + 1;
         eseditpos = espos[c];
       }
     }
@@ -1049,17 +1169,14 @@ void generalcommands(void)
 
     case KEY_F1:
     initsong(esnum, PLAY_BEGINNING);
-    followplay = shiftpressed;
     break;
 
     case KEY_F2:
     initsong(esnum, PLAY_POS);
-    followplay = shiftpressed;
     break;
 
     case KEY_F3:
     initsong(esnum, PLAY_PATTERN);
-    followplay = shiftpressed;
     break;
 
     case KEY_F4:
@@ -1197,9 +1314,9 @@ void quit(void)
 {
   if ((!shiftpressed) || (mouseb))
   {
-    printtextcp(49, 36, 15, "Really Quit (y/n)?");
+    printtextcp(consolecolumns / 2, 1, 15, "Really Quit (y/n)?");
     waitkey();
-    printblank(20, 36, 58);
+    printblank(0, 1, 58);
     if ((key == 'y') || (key == 'Y')) exitprogram = 1;
   }
   key = 0;
@@ -1214,9 +1331,9 @@ void clear(void)
   int ct = 0;
   int cn = 0;
 
-  printtextcp(49, 36, 15, "Optimize everything (y/n)?");
+  printtextcp(consolecolumns / 2, 1, 15, "Optimize everything (y/n)?");
   waitkey();
-  printblank(20, 36, 58);
+  printblank(0, 1, consolecolumns);
   if ((key == 'y') || (key == 'Y'))
   {
     optimizeeverything(1, 1);
@@ -1225,29 +1342,28 @@ void clear(void)
     return;
   }
 
-  printtextcp(49, 36, 15, "Clear orderlists (y/n)?");
+  printtextcp(consolecolumns / 2, 1, 15, "Clear orderlists (y/n)?");
   waitkey();
-  printblank(20, 36, 58);
+  printblank(0, 1, consolecolumns);
   if ((key == 'y') || (key == 'Y')) cs = 1;
 
-  printtextcp(49, 36, 15, "Clear patterns (y/n)?");
+  printtextcp(consolecolumns / 2, 1, 15, "Clear patterns (y/n)?");
   waitkey();
-  printblank(20, 36, 58);
   if ((key == 'y') || (key == 'Y')) cp = 1;
 
-  printtextcp(49, 36, 15, "Clear instruments (y/n)?");
+  printtextcp(consolecolumns / 2, 1, 15, "Clear instruments (y/n)?");
   waitkey();
-  printblank(20, 36, 58);
+  printblank(0, 1, consolecolumns);
   if ((key == 'y') || (key == 'Y')) ci = 1;
 
-  printtextcp(49, 36, 15, "Clear tables (y/n)?");
+  printtextcp(consolecolumns / 2, 1, 15, "Clear tables (y/n)?");
   waitkey();
-  printblank(20, 36, 58);
+  printblank(0, 1, consolecolumns);
   if ((key == 'y') || (key == 'Y')) ct = 1;
 
-  printtextcp(49, 36, 15, "Clear songname (y/n)?");
+  printtextcp(consolecolumns / 2, 1, 15, "Clear songname (y/n)?");
   waitkey();
-  printblank(20, 36, 58);
+  printblank(0, 1, consolecolumns);
   if ((key == 'y') || (key == 'Y')) cn = 1;
 
   if (cp == 1)
@@ -1255,11 +1371,11 @@ void clear(void)
     int selectdone = 0;
     int olddpl = defaultpatternlength;
 
-    printtext(40, 36, 15,"Pattern length:");
     while (!selectdone)
     {
-      sprintf(textbuffer, "%02d ", defaultpatternlength);
-      printtext(55, 36, 15, textbuffer);
+      printblank(0, 1, consolecolumns);
+      sprintf(textbuffer, "Pattern length: %02d (UP +1 DOWN -1 RIGHT +7 LEFT -7)", defaultpatternlength);
+      printtextcp(consolecolumns / 2, 1, 15, textbuffer);
       waitkey();
       switch(rawkey)
       {
@@ -1287,7 +1403,7 @@ void clear(void)
         break;
       }
     }
-    printblank(20, 36, 58);
+    printblank(0, 1, consolecolumns);
   }
 
   if (cs | cp | ci | ct | cn)

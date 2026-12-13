@@ -1239,7 +1239,6 @@ void clearsong(int cs, int cp, int ci, int ct, int cn)
   epmarkchn = -1;
   etmarknum = -1;
   esmarkchn = -1;
-  followplay = 0;
 
   for (c = 0; c < MAX_CHN; c++)
   {
@@ -1279,7 +1278,7 @@ void clearsong(int cs, int cp, int ci, int ct, int cn)
     eschn = 0;
     esnum = 0;
     eppos = 0;
-    epview =-VISIBLEPATTROWS/2;
+    epview =-visiblepattrows/2;
     epcolumn = 0;
     epchn = 0;
   }
