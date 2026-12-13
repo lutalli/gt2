@@ -25,7 +25,8 @@ These options can also be set at the bottom of the configuration file.
 ## New Keybinds
 
 - <kbd>Ctrl</kbd> is no longer equivalent to <kbd>Shift</kbd>.
-- Hold <kbd>Alt</kbd> to toggle menu options at top (`PLAY`, `SAVE`, `LOAD`, etc.) instead of right mouse button.
+- Hold <kbd>Alt</kbd> to toggle menu options at top (`PLAY`, `SAVE`, `LOAD`, etc.), instead of holding right mouse button.
+- At top right, left click to switch to the next multiplier option and right click to switch to the previous one, instead of clicking at the left / right part of its label.
 
 ## Other Changes
 
