@@ -66,8 +66,8 @@ unsigned hardsidbufplayback = 400;
 float basepitch = 0.0f;
 
 unsigned forcecompact;
-int consolecolumns;
-int consolerows;
+int consolewidth;
+int consoleheight;
 
 bool compact;
 int pattcolumns;

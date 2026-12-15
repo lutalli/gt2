@@ -49,7 +49,7 @@ void printstatus(void)
 
   if (altpressed && (!eamode)) menu = 1;
 
-  printblankc(0, 0, 15+16, consolecolumns);
+  printblankc(0, 0, 15+16, consolewidth);
 
   if (!menu)
   {
@@ -60,30 +60,30 @@ void printstatus(void)
     textbuffer[49] = 0;
     printtext(0, 0, 15+16, textbuffer);
 
-    if (!etlock)          printtext(consolecolumns - 42, 0, 15+16, "U" );
+    if (!etlock)          printtext(consolewidth - 42, 0, 15+16, "U" );
 
-    if (usefinevib)       printtext(consolecolumns - 40, 0, 15+16, "FV");
+    if (usefinevib)       printtext(consolewidth - 40, 0, 15+16, "FV");
 
-    if (optimizepulse)    printtext(consolecolumns - 37, 0, 15+16, "PO");
+    if (optimizepulse)    printtext(consolewidth - 37, 0, 15+16, "PO");
 
-    if (optimizerealtime) printtext(consolecolumns - 34, 0, 15+16, "RO");
+    if (optimizerealtime) printtext(consolewidth - 34, 0, 15+16, "RO");
 
-    printtext(consolecolumns - 31, 0, 15+16, ntsc ? "NTSC" : " PAL");
+    printtext(consolewidth - 31, 0, 15+16, ntsc ? "NTSC" : " PAL");
 
-    printtext(consolecolumns - 26, 0, 15+16, sidmodel ? "8580" : "6581");
+    printtext(consolewidth - 26, 0, 15+16, sidmodel ? "8580" : "6581");
 
     sprintf(textbuffer, "HR:%04X", adparam);
-    printtext(consolecolumns - 21, 0, 15+16, textbuffer);
-    if (eamode) printbg(consolecolumns - 18 + eacolumn, 0, cc, 1);
+    printtext(consolewidth - 21, 0, 15+16, textbuffer);
+    if (eamode) printbg(consolewidth - 18 + eacolumn, 0, cc, 1);
 
     if (multiplier)
     {
       sprintf(textbuffer, "%2dX", multiplier);
-      printtext(consolecolumns - 13, 0, 15+16, textbuffer);
+      printtext(consolewidth - 13, 0, 15+16, textbuffer);
     }
-    else printtext(consolecolumns - 13, 0, 15+16, "25Hz");
+    else printtext(consolewidth - 13, 0, 15+16, "25Hz");
 
-    printtext(consolecolumns - 8, 0, 15+16, "F12=HELP");
+    printtext(consolewidth - 8, 0, 15+16, "F12=HELP");
   }
   else
   {
@@ -227,11 +227,11 @@ void printstatus(void)
   }
 
   sprintf(textbuffer, "CHN ORDERLIST (SUBTUNE %02X, POS %02X)", esnum, eseditpos);
-  printtext(0, consolerows - MAX_CHN - 1, CTITLE, textbuffer);
+  printtext(0, consoleheight - MAX_CHN - 1, CTITLE, textbuffer);
   for (c = 0; c < MAX_CHN; c++)
   {
     sprintf(textbuffer, " %d ", c+1);
-    printtext(0, consolerows - MAX_CHN + c, 15, textbuffer);
+    printtext(0, consoleheight - MAX_CHN + c, 15, textbuffer);
     for (d = 0; d < visibleorderlist; d++)
     {
       int p = esview+d;
@@ -287,7 +287,7 @@ void printstatus(void)
           if (color == CNORMAL) color = CCOMMAND;
         }
       }
-      printtext(4 + d * 3, consolerows - MAX_CHN + c, color, textbuffer);
+      printtext(4 + d * 3, consoleheight - MAX_CHN + c, color, textbuffer);
       if (c == esmarkchn)
       {
         if (esmarkstart <= esmarkend)
@@ -295,9 +295,9 @@ void printstatus(void)
           if ((p >= esmarkstart) && (p <= esmarkend))
           {
             if (p != esmarkend)
-              printbg(4 + d * 3, consolerows - MAX_CHN + c, 1, 3);
+              printbg(4 + d * 3, consoleheight - MAX_CHN + c, 1, 3);
             else
-              printbg(4 + d * 3, consolerows - MAX_CHN + c, 1, 2);
+              printbg(4 + d * 3, consoleheight - MAX_CHN + c, 1, 2);
           }
         }
         else
@@ -305,15 +305,15 @@ void printstatus(void)
           if ((p <= esmarkstart) && (p >= esmarkend))
           {
             if (p != esmarkstart)
-              printbg(4 + d * 3, consolerows - MAX_CHN + c, 1, 3);
+              printbg(4 + d * 3, consoleheight - MAX_CHN + c, 1, 3);
             else
-              printbg(4 + d * 3, consolerows - MAX_CHN + c, 1, 2);
+              printbg(4 + d * 3, consoleheight - MAX_CHN + c, 1, 2);
           }
         }
       }
       if ((p == eseditpos) && (editmode == EDIT_ORDERLIST) && (eschn == c))
       {
-        if (!eamode) printbg(4 + d * 3 + escolumn, consolerows - MAX_CHN + c, cc, 1);
+        if (!eamode) printbg(4 + d * 3 + escolumn, consoleheight - MAX_CHN + c, cc, 1);
       }
     }
   }
@@ -553,7 +553,7 @@ void printstatus(void)
 
     sprintf(textbuffer, "%03d/%02d",
       chnpos,chnrow);
-    printtext(consolecolumns - 7, consolerows - MAX_CHN + c, CEDIT, textbuffer);
+    printtext(consolewidth - 7, consoleheight - MAX_CHN + c, CEDIT, textbuffer);
   }
 }
 

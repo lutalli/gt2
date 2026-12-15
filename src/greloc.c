@@ -245,7 +245,7 @@ void relocator(void)
         {
           sprintf(textbuffer, "ILLEGAL SONG RESTART POSITION! (SUBTUNE %02X, CHANNEL %d)", c, d+1);
           clearscreen();
-          printtextc(consolerows/2, 15, textbuffer);
+          printtextc(consoleheight/2, 15, textbuffer);
           fliptoscreen();
           waitkeynoupdate();
           goto PRCLEANUP;
@@ -264,7 +264,7 @@ void relocator(void)
   if (!songs)
   {
     clearscreen();
-    printtextc(consolerows/2, CTITLE, "NO SONGS, NO DATA TO SAVE!");
+    printtextc(consoleheight/2, CTITLE, "NO SONGS, NO DATA TO SAVE!");
     fliptoscreen();
     waitkeynoupdate();
     goto PRCLEANUP;
@@ -421,7 +421,7 @@ void relocator(void)
           case CMD_FUNKTEMPO:
           sprintf(textbuffer, "ILLEGAL WAVETABLE COMMAND (ROW %02X, COMMAND %X)", c+1, ltable[WTBL][c] - WAVECMD);
           clearscreen();
-          printtextc(consolerows/2, 15, textbuffer);
+          printtextc(consoleheight/2, 15, textbuffer);
           fliptoscreen();
           waitkeynoupdate();
           goto PRCLEANUP;
@@ -498,7 +498,7 @@ void relocator(void)
       strcat(textbuffer, ")");
       break;
     }
-    printtextc(consolerows/2, 15, textbuffer);
+    printtextc(consoleheight/2, 15, textbuffer);
 
     fliptoscreen();
     waitkeynoupdate();
@@ -512,12 +512,12 @@ void relocator(void)
   // Select playroutine options
 #ifndef GT2RELOC
   clearscreen();
-  printblankc(0, 0, 15+16, consolecolumns);
+  printblankc(0, 0, 15+16, consolewidth);
   if (!strlen(loadedsongfilename))
     sprintf(textbuffer, "%s Packer/Relocator", programname);
   else
     sprintf(textbuffer, "%s Packer/Relocator - %s", programname, loadedsongfilename);
-  textbuffer[consolecolumns] = 0;
+  textbuffer[consolewidth] = 0;
   printtext(0, 0, 15+16, textbuffer);
   printtext(1, 2, CTITLE, "SELECT PLAYROUTINE OPTIONS: (CURSORS=MOVE/CHANGE, ENTER=ACCEPT, ESC=CANCEL)");
   selectdone = 0;
@@ -642,7 +642,7 @@ void relocator(void)
   if (!songwork)
   {
     clearscreen();
-    printtextc(consolerows/2, CTITLE, "OUT OF MEMORY IN PACKER/RELOCATOR!");
+    printtextc(consoleheight/2, CTITLE, "OUT OF MEMORY IN PACKER/RELOCATOR!");
     fliptoscreen();
     waitkeynoupdate();
     goto PRCLEANUP;
@@ -718,7 +718,7 @@ void relocator(void)
       {
         clearscreen();
         sprintf(textbuffer, "PATTERN %02X IS TOO COMPLEX (OVER 256 BYTES PACKED)!", c);
-        printtextc(consolerows/2, 15, textbuffer);
+        printtextc(consoleheight/2, 15, textbuffer);
         fliptoscreen();
         waitkeynoupdate();
         goto PRCLEANUP;
@@ -732,7 +732,7 @@ void relocator(void)
   if (!pattwork)
   {
     clearscreen();
-    printtextc(consolerows/2, CTITLE, "OUT OF MEMORY IN PACKER/RELOCATOR!");
+    printtextc(consoleheight/2, CTITLE, "OUT OF MEMORY IN PACKER/RELOCATOR!");
     fliptoscreen();
     waitkeynoupdate();
     goto PRCLEANUP;
@@ -758,7 +758,7 @@ void relocator(void)
   if (!instrwork)
   {
     clearscreen();
-    printtextc(consolerows/2, CTITLE, "OUT OF MEMORY IN PACKER/RELOCATOR!");
+    printtextc(consoleheight/2, CTITLE, "OUT OF MEMORY IN PACKER/RELOCATOR!");
     fliptoscreen();
     waitkeynoupdate();
     goto PRCLEANUP;
@@ -1156,7 +1156,7 @@ void relocator(void)
   if (!insertfile(playername))
   {
     clearscreen();
-    printtextc(consolerows/2, CTITLE, "COULD NOT OPEN PLAYROUTINE!");
+    printtextc(consoleheight/2, CTITLE, "COULD NOT OPEN PLAYROUTINE!");
     fliptoscreen();
     waitkeynoupdate();
     goto PRCLEANUP;
@@ -1440,7 +1440,7 @@ void relocator(void)
 
 #else
   clearscreen();
-  printblankc(0, 0, 15+16, consolecolumns);
+  printblankc(0, 0, 15+16, consolewidth);
   if (!strlen(loadedsongfilename))
     sprintf(textbuffer, "%s Packer/Relocator", programname);
   else

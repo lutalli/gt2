@@ -325,7 +325,7 @@ void onlinehelp(int standalone,int context)
 
     if(!lastrow) lastrow=left;
 
-    printblank(0, 0, consolecolumns);
+    printblank(0, 0, consolewidth);
     sprintf(textbuffer, "%s Online Help", programname);
     printtext(0, 0, HELP_HEADER, textbuffer);
     if(standalone) {
@@ -333,7 +333,7 @@ void onlinehelp(int standalone,int context)
     } else {
       printtext(34, 0, HELP_HEADER, "Arrows/PgUp/PgDn/Home/End scroll, F12 toggles context, others exit");
     }
-    printbg(0, 0, 1, consolecolumns);
+    printbg(0, 0, 1, consolewidth);
 
     fliptoscreen();
     waitkeymousenoupdate();
@@ -370,7 +370,7 @@ void onlinehelp(int standalone,int context)
       break;
 
       case KEY_END:
-      hview = -(lastrow-consolerows+1);
+      hview = -(lastrow-consoleheight+1);
       break;
 
       case KEY_F12:
@@ -391,10 +391,10 @@ void onlinehelp(int standalone,int context)
     }
 
     if ((mouseb) && (mousey == 1)) hview++;
-    if ((mouseb) && (mousey == consolerows-1)) hview--;
+    if ((mouseb) && (mousey == consoleheight-1)) hview--;
 
     if (hview > -1) hview = -1;
-    if (hview < -(lastrow-consolerows+1)) hview = -(lastrow-consolerows+1);
+    if (hview < -(lastrow-consoleheight+1)) hview = -(lastrow-consoleheight+1);
     if ((mouseb) && (!prevmouseb) && (!mousey)) break;
   }
   EXITHELP: ;
