@@ -5,6 +5,10 @@
 #define MAX_FILENAME 60
 #define MAX_PATHNAME 256
 
+// The border is not included in the consideration here for computational convenience
+#define FILESEL_WIDTH  60
+#define FILESEL_HEIGHT 30
+
 typedef struct
 {
   char *name;

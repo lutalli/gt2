@@ -81,6 +81,8 @@ int instrlabelw;
 int tablestop [MAX_TABLES];
 int tablesleft[MAX_TABLES];
 int toolbarleft;
+int fileselleft;
+int fileseltop;
 
 char configbuf[MAX_PATHNAME];
 char loadedsongfilename[MAX_FILENAME];

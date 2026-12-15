@@ -216,23 +216,32 @@ int fileselector(char *name, char *path, char *filter, char *title, int filemode
     if (mouseb)
     {
       // Cancel (click outside)
-      if ((mousey < 3) || (mousey > 3+VISIBLEFILES+6) || (mousex <= 4+10) || (mousex >= 75+10))
+      if (    (mousey < fileseltop - 1)
+           || (mousey > fileseltop + FILESEL_HEIGHT)
+           || (mousex < fileselleft - 1)
+           || (mousex > fileselleft + FILESEL_WIDTH) )
       {
         if ((!prevmouseb) && (lastclick)) exitfilesel = 0;
       }
 
-      // Select dir,name,filter
-      if ((mousey >= 3+VISIBLEFILES+3) && (mousey <= 3+VISIBLEFILES+5) && (mousex >= 14+10) && (mousex <= 73+10))
+      // Select path, name, filter
+      else if (    (mousey >= fileseltop + FILESEL_HEIGHT - 3)
+                && (mousey <= fileseltop + FILESEL_HEIGHT - 1)
+                && (mousex >= fileselleft + 8)
+                && (mousex <= fileselleft + FILESEL_WIDTH - 1) )
       {
-        filemode = mousey - (3+VISIBLEFILES+3) + 1;
+        filemode = mousey - (fileseltop + FILESEL_HEIGHT - 3) + 1;
         if ((filemode == 3) && (!prevmouseb) && (lastclick)) goto ENTERFILE;
       }
 
       // Select file from list
-      if ((mousey >= 3) && (mousey <= 3+VISIBLEFILES+2) && (mousex >= 6+10) && (mousex <= 73+10))
+      else if (    (mousey >= fileseltop)
+                && (mousey <= fileseltop + FILESEL_HEIGHT - 4)
+                && (mousex >= fileselleft)
+                && (mousex <= fileselleft + FILESEL_WIDTH - 1) )
       {
         filemode = 0;
-        filepos = mousey - 4 - 1 + fileview;
+        filepos = mousey - fileseltop + fileview - 1;
         if (filepos < 0) filepos = 0;
         if (filepos > files-1) filepos = files - 1;
 
@@ -405,71 +414,71 @@ int fileselector(char *name, char *path, char *filter, char *title, int filemode
 
     // Validate filelist view
     if (filepos < fileview) fileview = filepos;
-    if (filepos - fileview >= VISIBLEFILES) fileview = filepos - VISIBLEFILES + 1;
+    if (filepos - fileview >= FILESEL_HEIGHT - 5) fileview = filepos - (FILESEL_HEIGHT - 5) + 1;
 
     // Refresh fileselector display
     if (isplaying()) printstatus();
-    for (c = 0; c < VISIBLEFILES+7; c++)
+    for (c = 0; c < FILESEL_HEIGHT + 2; c++)
     {
-      printblank(50-(MAX_FILENAME+10)/2, 3+c, MAX_FILENAME+10);
+      printblank(fileselleft - 1, fileseltop - 1 + c, FILESEL_WIDTH + 2);
     }
-    drawbox(50-(MAX_FILENAME+10)/2, 3, 15, MAX_FILENAME+10, VISIBLEFILES+7);
-    printblankc(50-(MAX_FILENAME+10)/2+1, 4, 15+16,MAX_FILENAME+8);
-    printtext(50-(MAX_FILENAME+10)/2+1, 4, 15+16, title);
+    drawbox(fileselleft - 1, fileseltop - 1, 15, FILESEL_WIDTH + 2, FILESEL_HEIGHT + 2);
+    printblankc(fileselleft, fileseltop, 15+16, FILESEL_WIDTH);
+    printtext(fileselleft, fileseltop, 15+16, title);
 
-    for (c = 0; c < VISIBLEFILES; c++)
+    for (c = 0; c < FILESEL_HEIGHT - 5; c++)
     {
       if ((fileview+c >= 0) && (fileview+c < files))
       {
         switch (direntry[fileview+c].attribute)
         {
           case 0:
-          sprintf(textbuffer, "%-60s        ", direntry[fileview+c].name);
+          sprintf(textbuffer, "%-*s      ", FILESEL_WIDTH - 6, direntry[fileview+c].name);
           break;
 
           case 1:
-          sprintf(textbuffer, "%-60s   <DIR>", direntry[fileview+c].name);
+          sprintf(textbuffer, "%-*s <DIR>", FILESEL_WIDTH - 6, direntry[fileview+c].name);
           break;
 
           case 2:
-          sprintf(textbuffer, "%-60s   <DRV>", direntry[fileview+c].name);
+          sprintf(textbuffer, "%-*s <DRV>", FILESEL_WIDTH - 6, direntry[fileview+c].name);
           break;
         }
       }
       else
       {
-        sprintf(textbuffer, "                                                                    ");
+        sprintf(textbuffer,   "%-*s      ", FILESEL_WIDTH - 6, "");
       }
       color = CNORMAL;
       if ((fileview+c) == filepos) color = CEDIT;
-      textbuffer[68] = 0;
-      printtext(50-(MAX_FILENAME+10)/2+1, 5+c, color, textbuffer);
-      if ((!filemode) && ((fileview+c) == filepos)) printbg(50-(MAX_FILENAME+10)/2+1, 5+c, cc, 68);
+      textbuffer[FILESEL_WIDTH] = 0;
+      printtext(fileselleft, fileseltop + 1 + c, color, textbuffer);
+      if ((!filemode) && ((fileview+c) == filepos)) printbg(fileselleft, fileseltop + 1 + c, cc, FILESEL_WIDTH);
     }
 
-    printtext(50-(MAX_FILENAME+10)/2+1, 6+VISIBLEFILES, 15, "PATH:   ");
-    sprintf(textbuffer, "%-60s", path);
+    printtext(fileselleft, fileseltop + FILESEL_HEIGHT - 3, 15, "PATH:   ");
+    sprintf(textbuffer, "%s", (strlen(path) < FILESEL_WIDTH - 9) ? path : path + strlen(path) - (FILESEL_WIDTH - 9));
     textbuffer[MAX_FILENAME] = 0;
     color = CNORMAL;
     if (filemode == 1) color = CEDIT;
-    printtext(50-(MAX_FILENAME+10)/2+9, 6+VISIBLEFILES, color, textbuffer);
-    if ((filemode == 1) && (strlen(path) < MAX_FILENAME)) printbg(50-(MAX_FILENAME+10)/2+9+strlen(path), 6+VISIBLEFILES, cc, 1);
+    printtext(fileselleft + 8, fileseltop + FILESEL_HEIGHT - 3, color, textbuffer);
+    if (filemode == 1) printbg(fileselleft + 8 + strlen(textbuffer), fileseltop + FILESEL_HEIGHT - 3, cc, 1);
 
-    printtext(50-(MAX_FILENAME+10)/2+1, 7+VISIBLEFILES, 15, "FILTER: ");
-    sprintf(textbuffer, "%-60s", filter);
+    printtext(fileselleft, fileseltop + FILESEL_HEIGHT - 2, 15, "FILTER: ");
+    sprintf(textbuffer, "%s", (strlen(filter) < FILESEL_WIDTH - 9) ? filter : filter + strlen(filter) - (FILESEL_WIDTH - 9));
     textbuffer[MAX_FILENAME] = 0;
     color = CNORMAL;
     if (filemode == 2) color = CEDIT;
-    printtext(50-(MAX_FILENAME+10)/2+9, 7+VISIBLEFILES, color, textbuffer);
-    if (filemode == 2) printbg(50-(MAX_FILENAME+10)/2+9+strlen(filter), 7+VISIBLEFILES, cc, 1);
+    printtext(fileselleft + 8, fileseltop + FILESEL_HEIGHT - 2, color, textbuffer);
+    if (filemode == 2) printbg(fileselleft + 8 + strlen(textbuffer), fileseltop + FILESEL_HEIGHT - 2, cc, 1);
 
-    printtext(50-(MAX_FILENAME+10)/2+1, 8+VISIBLEFILES, 15, "NAME:   ");
-    sprintf(textbuffer, "%-60s", name);
+    printtext(fileselleft, fileseltop + FILESEL_HEIGHT - 1, 15, "NAME:   ");
+    sprintf(textbuffer, "%s", (strlen(name) < FILESEL_WIDTH - 9) ? name : name + strlen(name) - (FILESEL_WIDTH - 9));
     textbuffer[MAX_FILENAME] = 0;
     color = CNORMAL;
     if (filemode == 3) color = CEDIT;
-    printtext(50-(MAX_FILENAME+10)/2+9, 8+VISIBLEFILES, color, textbuffer);
-    if (filemode == 3) printbg(50-(MAX_FILENAME+10)/2+9+strlen(name), 8+VISIBLEFILES, cc, 1);
+    printtext(fileselleft + 8, fileseltop + FILESEL_HEIGHT - 1, color, textbuffer);
+    if (filemode == 3) printbg(fileselleft + 8 + strlen(textbuffer), fileseltop + FILESEL_HEIGHT - 1, cc, 1);
 
     if (win_quitted) exitfilesel = 0;
 

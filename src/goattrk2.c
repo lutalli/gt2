@@ -85,6 +85,8 @@ int instrlabelw;
 int tablestop [MAX_TABLES];
 int tablesleft[MAX_TABLES];
 int toolbarleft;
+int fileselleft;
+int fileseltop;
 
 char configbuf[MAX_PATHNAME];
 char loadedsongfilename[MAX_FILENAME];
@@ -456,6 +458,8 @@ int main(int argc, char **argv)
   visiblepattrows  = consoleheight - (MAX_CHN + 9);
   visibleorderlist = (consolewidth - 11) / 3;
   toolbarleft      = (consolewidth - 69) / 2;
+  fileselleft      = (consolewidth  - FILESEL_WIDTH ) / 2;
+  fileseltop       = (consoleheight - FILESEL_HEIGHT) / 2;
 
   if (compact) {
     tablesleft[0] = tablesleft[2] = splitx;

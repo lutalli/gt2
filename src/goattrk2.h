@@ -35,8 +35,6 @@
 #define KEY_DMC 1
 #define KEY_JANKO 2
 
-#define VISIBLEFILES 24
-
 #define PGUPDNREPEAT 8
 
 #ifndef GOATTRK2_C
@@ -107,6 +105,8 @@ extern int instrlabelw;
 extern int tablestop [MAX_TABLES];
 extern int tablesleft[MAX_TABLES];
 extern int toolbarleft;
+extern int fileselleft;
+extern int fileseltop;
 
 #endif
 
