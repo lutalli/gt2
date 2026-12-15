@@ -4,6 +4,9 @@
 #define HOLDDELAY 24
 #define DOUBLECLICKDELAY 15
 
+#define FONT_WIDTH  8
+#define FONT_HEIGHT 9
+
 int initscreen(void);
 void closescreen(void);
 void clearscreen(void);
