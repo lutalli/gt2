@@ -22,7 +22,13 @@ These options can also be set at the bottom of the configuration file.
 
 ## Font
 
-The original font is replaced with the **Commodore 64 font**.
+The original font used by GoatTracker 2, [IBM VGA 8x16](https://int10h.org/oldschool-pc-fonts/fontlist/font?ibm_vga_8x16), is replaced with a custom variation of **Commodore 64 font**. About the first half of this font is cloned from the original C64 font, and the rest are designed by me (most of which are international letters).
+
+Notice that the new font uses a different character encoding than the original. The new encoding is primarily [Latin-1](https://en.wikipedia.org/wiki/ISO/IEC_8859-1), with some extra characters (e.g. box drawing characters that I utilize to create a nice border for the file selector pop-up). I did this instead of sticking to the original encoding because I find it cleaner this way.
+
+Theoretically, this could potentially lead to inconsistency: If someone working on a song with the original GoatTracker 2 typed some unusual characters in the song information, these characters will look different on this fork. However, I don't see why any user would consciously do this. Even if such cases exist, I don't consider them as a problem. International letters are perfectly fine, because the international letters in the original encoding are exactly where there are in Latin-1 (the original encoding is something similar to [CP437](https://en.wikipedia.org/wiki/Code_page_437)).
+
+In the `src/` folder, the original font can be found as `chargen_original.bin` and the new one as `chargen.bin`.
 
 ## New Keybinds
 
