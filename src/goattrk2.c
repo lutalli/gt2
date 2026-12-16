@@ -435,7 +435,7 @@ int main(int argc, char **argv)
   if (bigwindow < 1) bigwindow = 1;
   if (bigwindow > 4) bigwindow = 4;
   if (consolewidth < 70) consolewidth = 70;
-  if (consoleheight < 24) consoleheight = 24;
+  if (consoleheight < 35) consoleheight = 35;
 
   // Calculate UI measurements
   pattcolumns = 15 * MAX_CHN + 1;
