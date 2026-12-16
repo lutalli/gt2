@@ -2,25 +2,27 @@
 
 This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goattracker2/).
 
-Current version: `v2.77-L0`
+Current version: `v2.77-L0.3`
 
 **WARNING:** I just started making this. A lot of UI stuff is still broken!
 
 ## UI Design
 
-The main point of this fork is to provide an alternative UI design. The program now uses **Commodore 64 font**, and UI components are arranged in a different way.
+Providing an alternative UI design is the main point of this fork. UI components are arranged in a new layout. Most importantly, it aims to support **flexible window size**. This fork allows the user to change the width and height of the emulated console, while making sure all UI components are positioned and resized properly. Here, *width* refers to the number of columns displayed, and *height* the number of rows displayed. (In the original GoatTracker, positions and sizes of UI components are mostly hard-coded.)
 
-Most importantly, it aims to support **flexible window size**. In the original GoatTracker, positions and sizes of UI components are hardcoded. This fork allows UI components to be resized properly according to given width and height of the emulated console. Here, *width* is the total number of columns displayed, and *height* is the total number of rows displayed.
-
-When the width is small, a **compact layout** will be used where the four tables will get folded into a 2x2 grid and the labels for the instrument parameters will get shortened. Otherwise things won't fit. When the width is large enough so things do fit, a regular layout is used. However, you can choose to always use compact layout regardless.
+When the given width is small, a **compact layout** will be applied. Otherwise things wouldn't fit. When the width is large enough for things to fit, a regular layout is used. However, you can choose to always use compact layout if you want.
 
 The relevant command line options are the following:
 
-- `-axx`: Set console width. Needs to be at least `70`. Default value: `70`.
-- `-bxx`: Set console height. Needs to be at least `24`. Default value: `50`.
+- `-axx`: Set console width. Needs to be at least `70`. Default value: `80`.
+- `-bxx`: Set console height. Needs to be at least `35`. Default value: `50`.
 - `-kxx`: Whether to force compact layout. `0` means no, `1` means yes. Default value: `0`.
 
 These options can also be set at the bottom of the configuration file.
+
+## Font
+
+The original font is replaced with the **Commodore 64 font**.
 
 ## New Keybinds
 
@@ -30,5 +32,6 @@ These options can also be set at the bottom of the configuration file.
 
 ## Other Changes
 
-- "Non-following playback" is no longer a concept. The pattern editor always automatically scrolls during a playback (no matter of what type).
+- "Non-following playback" is no longer a concept. The pattern editor always automatically scrolls during a playback.
 - Default to nearest-neighbor scaling (i.e. setting `SDL12COMPAT_SCALE_METHOD=nearest` internally).
+- In the three input fields of the file selector, entry will scroll accordingly if its length exceeds the pop-up's width.
