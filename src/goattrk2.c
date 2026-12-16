@@ -70,7 +70,7 @@ double tuning[96];
 extern unsigned bigwindow;
 
 unsigned forcecompact = 0;
-int consolewidth = 70;
+int consolewidth = 80;
 int consoleheight = 50;
 
 bool compact;
@@ -138,8 +138,8 @@ char* usage[] = {
     "-Yxx Path to a Scala tuning file .scl",
     "-Zxx Set random reSID write delay in cycles (0 = off) DEFAULT=off",
     "-wxx Set window scale factor (1 = no scaling, 2 to 4 = 2 to 4 times bigger window) DEFAULT=1",
-    "-axx Set console width (>= 70) DEFAULT=70",
-    "-bxx Set console height (>= 24) DEFAULT=50",
+    "-axx Set console width (>= 70) DEFAULT=80",
+    "-bxx Set console height (>= 35) DEFAULT=50",
     "-kxx Force compact layout (0 = no, 1 = yes) DEFAULT=0",
     "-N   Use NTSC timing",
     "-P   Use PAL timing (DEFAULT)",
