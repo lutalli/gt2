@@ -2,10 +2,10 @@
 #define GFILE_H
 
 #define MAX_DIRFILES 16384
-#define MAX_FILENAME 60
+#define MAX_FILENAME 120
 #define MAX_PATHNAME 256
 
-// The border is not included in the consideration here for computational convenience
+// The border is not included here for computational convenience
 #define FILESEL_WIDTH  60
 #define FILESEL_HEIGHT 30
 
