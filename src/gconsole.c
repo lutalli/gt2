@@ -617,8 +617,12 @@ void getkey(void)
     }
   }
 
-  shiftpressed = win_keystate[KEY_LEFTSHIFT] || win_keystate[KEY_RIGHTSHIFT];
-  altpressed   = win_keystate[KEY_ALT];
+  shiftpressed =    win_keystate[KEY_LEFTSHIFT]
+                 || win_keystate[KEY_RIGHTSHIFT]
+                 || win_keystate[KEY_LEFTCTRL]
+                 || win_keystate[KEY_RIGHTCTRL];
+
+  altpressed = win_keystate[KEY_ALT];
 
   if (rawkey == SDLK_KP_ENTER)
   {
