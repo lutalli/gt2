@@ -965,7 +965,7 @@ void patterncommands(void)
     patterndown();
     break;
 
-    case KEY_APOST2:
+    case KEY_TAB:
     if (!shiftpressed)
     {
       epchn++;

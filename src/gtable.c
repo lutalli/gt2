@@ -490,7 +490,7 @@ void tablecommands(void)
     }
     break;
     
-    case KEY_APOST2:
+    case KEY_TAB:
     if (shiftpressed)
     {
       etpos -= etview[etnum];

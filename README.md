@@ -2,7 +2,7 @@
 
 This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goattracker2/).
 
-Current version: `v2.77-L0.3`
+Current version: `v2.77-L0.4`
 
 **WARNING:** I just started making this. A lot of UI stuff is still broken!
 
@@ -32,8 +32,9 @@ In the `src/` folder, the original font can be found as `chargen_original.bin` a
 
 ## New Keybinds
 
-- <kbd>Ctrl</kbd> is no longer equivalent to <kbd>Shift</kbd>.
-- Hold <kbd>Alt</kbd> to toggle menu options at top (`PLAY`, `SAVE`, `LOAD`, etc.), instead of holding right mouse button.
+- Press (<kbd>Shift</kbd>+)<kbd>\`</kbd> to change editing mode instead of <kbd>Tab</kbd>, unless we are editing song info or instrument names. The song name editor is skipped during the looping.
+- Press (<kbd>Shift</kbd>+)<kbd>Tab</kbd> to switch channel in the pattern editor instead of <kbd>\`</kbd>.
+- Hold <kbd>Alt</kbd> to toggle menu options at top (`PLAY`, `SAVE`, `LOAD`, etc.), instead of holding the right mouse button.
 - At top right, left click to switch to the next multiplier option and right click to switch to the previous one, instead of clicking at the left / right part of its label.
 
 ## Other Changes

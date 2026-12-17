@@ -99,7 +99,7 @@ char instrpath[MAX_PATHNAME];
 char packedpath[MAX_PATHNAME];
 
 extern char *notename[];
-char *programname = "$VER: GoatTracker v2.77-L0.3";
+char *programname = "$VER: GoatTracker v2.77-L0.4";
 char specialnotenames[186];
 char scalatuningfilepath[MAX_PATHNAME];
 char tuningname[64];
@@ -1164,11 +1164,15 @@ void generalcommands(void)
       onlinehelp(0, shiftpressed);
     break;
 
-    case KEY_TAB:
-    if (!shiftpressed) editmode++;
-    else editmode--;
-    if (editmode > EDIT_NAMES) editmode = EDIT_PATTERN;
-    if (editmode < EDIT_PATTERN) editmode = EDIT_NAMES;
+    case KEY_APOST2:
+    // If we are not editing song info or instrument name
+    if (    (editmode != EDIT_NAMES)
+         && !(editmode == EDIT_INSTRUMENT && eipos == 9) ) {
+      if (!shiftpressed) editmode++;
+      else editmode--;
+      if (editmode > EDIT_TABLES) editmode = EDIT_PATTERN;
+      if (editmode < EDIT_PATTERN) editmode = EDIT_TABLES;
+    }
     break;
 
     case KEY_F1:
@@ -1469,7 +1473,7 @@ void editadsr(void)
 
       case KEY_ESC:
       case KEY_ENTER:
-      case KEY_TAB:
+      case KEY_APOST2:
       eamode = 0;
       key = 0;
       rawkey = 0;
