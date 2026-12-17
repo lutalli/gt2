@@ -7,12 +7,16 @@
 #define FONT_WIDTH  8
 #define FONT_HEIGHT 9
 
-#define BOX_H  '\x84'
-#define BOX_V  '\x83'
-#define BOX_TL '\x89'
-#define BOX_TR '\x8A'
-#define BOX_BL '\x8B'
-#define BOX_BR '\x8C'
+#define STR_UP    "\x7F"
+#define STR_DOWN  "\x80"
+#define STR_LEFT  "\x81"
+#define STR_RIGHT "\x82"
+#define CHAR_BOXV  '\x83'
+#define CHAR_BOXH  '\x84'
+#define CHAR_BOXTL '\x89'
+#define CHAR_BOXTR '\x8A'
+#define CHAR_BOXBL '\x8B'
+#define CHAR_BOXBR '\x8C'
 
 int initscreen(void);
 void closescreen(void);

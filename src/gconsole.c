@@ -275,8 +275,8 @@ void drawbox(int x, int y, int color, int sx, int sy)
 
   while (counter--)
   {
-    setcharcolor(dptr, BOX_V, color);
-    setcharcolor(dptr2, BOX_V, color);
+    setcharcolor(dptr, CHAR_BOXV, color);
+    setcharcolor(dptr2, CHAR_BOXV, color);
     dptr += consolewidth;
     dptr2 += consolewidth;
   }
@@ -287,23 +287,23 @@ void drawbox(int x, int y, int color, int sx, int sy)
 
   while (counter--)
   {
-    setcharcolor(dptr, BOX_H, color);
-    setcharcolor(dptr2, BOX_H, color);
+    setcharcolor(dptr, CHAR_BOXH, color);
+    setcharcolor(dptr2, CHAR_BOXH, color);
     dptr++;
     dptr2++;
   }
 
   dptr = scrbuffer + (x + y * consolewidth);
-  setcharcolor(dptr, BOX_TL, color);
+  setcharcolor(dptr, CHAR_BOXTL, color);
 
   dptr = scrbuffer + ((x+sx-1) + y * consolewidth);
-  setcharcolor(dptr, BOX_TR, color);
+  setcharcolor(dptr, CHAR_BOXTR, color);
 
   dptr = scrbuffer + (x + (y+sy-1) * consolewidth);
-  setcharcolor(dptr, BOX_BL, color);
+  setcharcolor(dptr, CHAR_BOXBL, color);
 
   dptr = scrbuffer + ((x+sx-1) + (y+sy-1) * consolewidth);
-  setcharcolor(dptr, BOX_BR, color);
+  setcharcolor(dptr, CHAR_BOXBR, color);
 }
 
 void printbg(int x, int y, int color, int length)
