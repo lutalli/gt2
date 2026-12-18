@@ -4,7 +4,7 @@
 
 This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goattracker2/).
 
-Current version: `v2.77-L1.0`
+Current version: `v2.77-L1.1`
 
 ## UI Design
 
@@ -24,17 +24,19 @@ These options can also be set at the bottom of the configuration file.
 
 To make it brief, the original keybinds that have been replaced are not mentioned here.
 
-- Press (<kbd>Shift</kbd>+)<kbd>\`</kbd> to change editing mode, unless we are editing song info or instrument names. The song name editor is skipped.
-- Press (<kbd>Shift</kbd>+)<kbd>Tab</kbd> to switch channel in the pattern editor.
-- In online help, press <kbd>Tab</kbd> to toggle context, and <kbd>F12</kbd> or <kbd>Esc</kbd> to exit help.
+- Press (<kbd>Shift</kbd>)<kbd>\`</kbd> to change editing mode, unless we are editing song info or instrument names. The song name editor is skipped.
+- Press (<kbd>Shift</kbd>)<kbd>Tab</kbd> to switch channel in the pattern editor.
 - Hold <kbd>Alt</kbd> to toggle menu options at top (`PLAY`, `SAVE`, `LOAD`, etc.).
+- Press <kbd>Shift</kbd></kbd>D</kbd> to clear all selection on the screen.
+- In online help, press <kbd>Tab</kbd> to toggle context, and <kbd>F12</kbd> or <kbd>Esc</kbd> to exit help.
 - At top right, left click to switch to the next multiplier option and right click to switch to the previous one.
 
 ## Other Changes
 
+- Cursor is hidden during key inputs (except <kbd>Alt</kbd>).
 - The pattern editor always automatically scrolls during a playback.
 - Default to nearest-neighbor scaling (i.e. setting `SDL12COMPAT_SCALE_METHOD=nearest` internally).
-- In the three input fields of the file selector, entry will scroll accordingly if its length exceeds the pop-up's boundary.
+- In the three input fields of the file selector, entry will scroll accordingly if its length exceeds the boundary.
 - In all other occasions, long file/folder names are truncated with an ellipsis in the middle.
 
 ## Font
