@@ -1250,6 +1250,14 @@ void generalcommands(void)
     case KEY_F11:
     save();
     break;
+
+    case KEY_D:
+    if (shiftpressed) {
+      epmarkchn = -1;
+      etmarknum = -1;
+      esmarkchn = -1;
+    }
+    break;
   }
 }
 

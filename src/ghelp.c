@@ -52,6 +52,8 @@ void onlinehelp(int standalone,int context)
     "      SHIFT+F8  Switch between 6581 and 8580 SID models",
     "     SHIFT+F10  Merge-load song",
     "",
+    "       SHIFT+D  Clear all selection",
+    "",
     "       SHIFT+;  Increase song startposition on all channels",
     "             ;  Decrease song startposition on all channels",
     "",
