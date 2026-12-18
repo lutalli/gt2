@@ -1,6 +1,6 @@
 # gt2
 
-<p align="center"><img width="1280" height="900" alt="image" src="https://github.com/user-attachments/assets/0839c0a2-f2ca-4a05-b54c-aace02f65485" /></p>
+<p align="center"><img width="1280" height="900" alt="gt2" src="https://github.com/user-attachments/assets/5497db1c-c90e-49d8-95dd-6cb0ade6a670" /></p>
 
 This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goattracker2/).
 
@@ -41,7 +41,7 @@ To make it brief, the original keybinds that have been replaced are not mentione
 
 The original font used by GoatTracker 2, [IBM VGA 8x16](https://int10h.org/oldschool-pc-fonts/fontlist/font?ibm_vga_8x16), is replaced with a custom variation of **Commodore 64 font**. About the first half of this font is cloned from the original C64 font, the rest are designed by me (most of which are international letters):
 
-<p align="center"><img width="512" height="576" alt="font_c64" src="https://github.com/user-attachments/assets/7e8f2fa8-f3a1-46d8-804a-d7780d9c3351" /></p>
+<p align="center"><img width="512" height="576" alt="font_c64" src="https://github.com/user-attachments/assets/7db11fdd-1bea-4e3d-b6c9-2607195b0bbd" /></p>
 
 The following is the original font:
 
