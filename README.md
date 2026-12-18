@@ -33,7 +33,7 @@ To make it brief, the original keybinds that have been replaced are not mentione
 
 ## Other Changes
 
-- Cursor is hidden during key inputs (except <kbd>Alt</kbd>).
+- Cursor is set to hidden after any key stroke (except <kbd>Alt</kbd>) and re-appears as soon as you move the mouse again.
 - The pattern editor always automatically scrolls during a playback.
 - Default to nearest-neighbor scaling (i.e. setting `SDL12COMPAT_SCALE_METHOD=nearest` internally).
 - In the three input fields of the file selector, entry will scroll accordingly if its length exceeds the boundary.
