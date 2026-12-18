@@ -34,7 +34,8 @@ To make it brief, the original keybinds that have been replaced are not mentione
 
 - The pattern editor always automatically scrolls during a playback.
 - Default to nearest-neighbor scaling (i.e. setting `SDL12COMPAT_SCALE_METHOD=nearest` internally).
-- In the three input fields of the file selector, entry will scroll accordingly if its length exceeds the pop-up's width.
+- In the three input fields of the file selector, entry will scroll accordingly if its length exceeds the pop-up's boundary.
+- In all other occasions, long file/folder names are truncated with an ellipsis in the middle.
 
 ## Font
 
