@@ -197,6 +197,8 @@ int fileselector(char *name, char *path, char *filter, char *title, int filemode
     }
     fliptoscreen();
     getkey();
+    if ((rawkey) || (key))
+      if (!hidemouse && rawkey != KEY_ALT) hidemouse = hidemousenow = true;
     if (lastclick) lastclick--;
 
     if (win_quitted)

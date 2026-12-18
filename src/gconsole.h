@@ -34,6 +34,7 @@ void printbg(int x, int y, int color, int length);
 void getkey(void);
 
 #ifndef GCONSOLE_C
+extern bool hidemouse, hidemousenow;
 extern int key, rawkey, shiftpressed, altpressed, cursorflashdelay;
 extern int mouseb, prevmouseb;
 extern int mouseheld;

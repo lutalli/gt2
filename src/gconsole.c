@@ -34,6 +34,8 @@ unsigned bigwindow = 1;
 
 int fontwidth  = FONT_WIDTH;
 int fontheight = FONT_HEIGHT;
+bool hidemousenow = false;
+bool hidemouse    = false;
 
 void loadexternalpalette(void);
 void initicon(void);
@@ -330,8 +332,11 @@ void fliptoscreen(void)
   if (!gfxinitted) return;
 
   // Mark previous mousecursor area changed if mouse moved
-  if ((mousepixelx != oldmousepixelx) || (mousepixely != oldmousepixely))
+  if ((mousepixelx != oldmousepixelx) || (mousepixely != oldmousepixely) || hidemousenow)
   {
+    if (hidemousenow) hidemousenow = false;
+    else              hidemouse    = false;
+
     if ((oldmousepixelx >= 0) && (oldmousepixely >= 0))
     {
       int sy = oldmousepixely / fontheight;
@@ -558,7 +563,7 @@ void fliptoscreen(void)
 
 
   // Redraw mouse if text was redrawn
-  if (regionschanged)
+  if (regionschanged && !hidemouse)
   {
     int sy = mousepixely / fontheight;
     int ey = (mousepixely + mousesizey - 1) / fontheight;

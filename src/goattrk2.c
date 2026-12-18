@@ -638,7 +638,10 @@ void waitkey(void)
   {
     displayupdate();
     getkey();
-    if ((rawkey) || (key)) break;
+    if ((rawkey) || (key)) {
+      if (!hidemouse && rawkey != KEY_ALT) hidemouse = hidemousenow = true;
+      break;
+    }
     if (win_quitted) break;
   }
 
@@ -651,7 +654,10 @@ void waitkeymouse(void)
   {
     displayupdate();
     getkey();
-    if ((rawkey) || (key)) break;
+    if ((rawkey) || (key)) {
+      if (!hidemouse && rawkey != KEY_ALT) hidemouse = hidemousenow = true;
+      break;
+    }
     if (win_quitted) break;
     if (mouseb) break;
   }
@@ -663,9 +669,12 @@ void waitkeymousenoupdate(void)
 {
   for (;;)
   {
-      fliptoscreen();
+    fliptoscreen();
     getkey();
-    if ((rawkey) || (key)) break;
+    if ((rawkey) || (key)) {
+      if (!hidemouse && rawkey != KEY_ALT) hidemouse = hidemousenow = true;
+      break;
+    }
     if (win_quitted) break;
     if (mouseb) break;
   }
@@ -677,9 +686,12 @@ void waitkeynoupdate(void)
 {
   for (;;)
   {
-      fliptoscreen();
+    fliptoscreen();
     getkey();
-    if ((rawkey) || (key)) break;
+    if ((rawkey) || (key)) {
+      if (!hidemouse && rawkey != KEY_ALT) hidemouse = hidemousenow = true;
+      break;
+    }
     if ((mouseb) && (!prevmouseb)) break;
     if (win_quitted) break;
   }
