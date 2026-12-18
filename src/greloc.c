@@ -513,11 +513,13 @@ void relocator(void)
 #ifndef GT2RELOC
   clearscreen();
   printblankc(0, 0, 15+16, consolewidth);
-  if (!strlen(loadedsongfilename))
-    sprintf(textbuffer, "%s Packer/Relocator", programname);
+  printtext(consolewidth - 16, 0, 15+16, "Packer/Relocator");
+  if (strlen(loadedsongfilename)) {
+    sprintf(textbuffer, "%s", loadedsongfilename);
+    truncateel(textbuffer, 25);
+  }
   else
-    sprintf(textbuffer, "%s Packer/Relocator - %s", programname, loadedsongfilename);
-  textbuffer[consolewidth] = 0;
+    sprintf(textbuffer, "%s", programname);
   printtext(0, 0, 15+16, textbuffer);
   printtext(1, 2, CTITLE, "SELECT PLAYROUTINE OPTIONS:");
   printtext(1, 3, CTITLE, "(" STR_UP STR_DOWN "=MOVE, " STR_LEFT STR_RIGHT "=CHANGE, ENTER=ACCEPT, ESC=CANCEL)");

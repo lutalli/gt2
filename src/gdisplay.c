@@ -53,11 +53,12 @@ void printstatus(void)
 
   if (!menu)
   {
-    if (!strlen(loadedsongfilename) || compact)
+    if (!strlen(loadedsongfilename))
       sprintf(textbuffer, "%s", programname);
-    else
-      sprintf(textbuffer, "%s - %s", programname, loadedsongfilename);
-    textbuffer[49] = 0;
+    else {
+      sprintf(textbuffer, "%s", loadedsongfilename);
+      truncateel(textbuffer, 25);
+    }
     printtext(0, 0, 15+16, textbuffer);
 
     if (!etlock)          printtext(consolewidth - 42, 0, 15+16, "U" );

@@ -15,7 +15,7 @@ DIRENTRY direntry[MAX_DIRFILES];
 void initpaths(void)
 {
   int c;
-  
+
   for (c = 0; c < MAX_DIRFILES; c++)
      direntry[c].name = NULL;
 
@@ -428,30 +428,34 @@ int fileselector(char *name, char *path, char *filter, char *title, int filemode
 
     for (c = 0; c < FILESEL_HEIGHT - 5; c++)
     {
+      color = CNORMAL;
+      if ((fileview+c) == filepos) color = CEDIT;
+
       if ((fileview+c >= 0) && (fileview+c < files))
       {
+        sprintf(textbuffer, "%s", direntry[fileview+c].name);
+        truncateel(textbuffer, FILESEL_WIDTH - 6);
+
         switch (direntry[fileview+c].attribute)
         {
           case 0:
-          sprintf(textbuffer, "%-*s      ", FILESEL_WIDTH - 6, direntry[fileview+c].name);
+          printtext(fileselleft + FILESEL_WIDTH - 6, fileseltop + 1 + c, color, "      ");
           break;
 
           case 1:
-          sprintf(textbuffer, "%-*s <DIR>", FILESEL_WIDTH - 6, direntry[fileview+c].name);
+          printtext(fileselleft + FILESEL_WIDTH - 6, fileseltop + 1 + c, color, " <DIR>");
           break;
 
           case 2:
-          sprintf(textbuffer, "%-*s <DRV>", FILESEL_WIDTH - 6, direntry[fileview+c].name);
+          printtext(fileselleft + FILESEL_WIDTH - 6, fileseltop + 1 + c, color, " <DRV>");
           break;
         }
       }
       else
       {
-        sprintf(textbuffer,   "%-*s      ", FILESEL_WIDTH - 6, "");
+        sprintf(textbuffer, "%*s", FILESEL_WIDTH, "");
       }
-      color = CNORMAL;
-      if ((fileview+c) == filepos) color = CEDIT;
-      textbuffer[FILESEL_WIDTH] = 0;
+
       printtext(fileselleft, fileseltop + 1 + c, color, textbuffer);
       if ((!filemode) && ((fileview+c) == filepos)) printbg(fileselleft, fileseltop + 1 + c, cc, FILESEL_WIDTH);
     }
@@ -537,3 +541,19 @@ int cmpname(char *string1, char *string2)
   }
 }
 
+void truncateel(char *buffer, int maxlength)
+{
+  int len = strlen(buffer);
+
+  if (len <= maxlength) return;
+
+  int a = maxlength / 2;
+  int b = (maxlength - 1) / 2;
+  int i;
+
+  buffer[b] = CHAR_EL;
+
+  for (i = 0; i < a; i++) buffer[b + 1 + i] = buffer[len - a + i];
+
+  buffer[maxlength] = 0;
+}

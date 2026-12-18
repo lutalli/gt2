@@ -19,6 +19,7 @@ void initpaths(void);
 int fileselector(char *name, char *path, char *filter, char *title, int filemode);
 void editstring(char *buffer, int maxlength);
 int cmpname(char *string1, char *string2);
+void truncateel(char *buffer, int maxlength);
 
 #endif
 

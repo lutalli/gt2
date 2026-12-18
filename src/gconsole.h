@@ -18,6 +18,7 @@
 #define CHAR_BOXTR '\x8A'
 #define CHAR_BOXBL '\x8B'
 #define CHAR_BOXBR '\x8C'
+#define CHAR_EL    '\x97'
 
 int initscreen(void);
 void closescreen(void);
