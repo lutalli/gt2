@@ -52,6 +52,8 @@ int spr_yhotspot = 0;
 unsigned gfx_nblocks = 0;
 Uint8 gfx_palette[MAX_COLORS * 3] = {0};
 SDL_Surface *gfx_screen = NULL;
+SDL_Surface *gfx_window = NULL;
+SDL_Rect blitrect;
 
 // Static variables
 
@@ -133,17 +135,30 @@ int gfx_init(unsigned xsize, unsigned ysize, unsigned framerate, unsigned flags)
     gfx_sdlpalette[255].g = 255;
     gfx_sdlpalette[255].b = 255;
 
-    gfx_screen = SDL_SetVideoMode(gfx_windowxsize, gfx_windowysize, 8, sdlflags);
-    gfx_initexec = 0;
-    if (gfx_screen)
-    {
-        gfx_initted = 1;
-        gfx_redraw = 1;
-        gfx_setpalette();
-        win_setmousemode(win_mousemode);
-        return BME_OK;
+    if (win_fullscreen) {
+        const SDL_VideoInfo *videoinfo = SDL_GetVideoInfo();
+
+        if (videoinfo) {
+            gfx_window = SDL_SetVideoMode(videoinfo->current_w, videoinfo->current_h, 0, sdlflags);
+            blitrect.x = (videoinfo->current_w - gfx_windowxsize) / 2;
+            blitrect.y = (videoinfo->current_h - gfx_windowysize) / 2;
+            gfx_screen = SDL_CreateRGBSurface(SDL_SWSURFACE, gfx_windowxsize, gfx_windowysize, 8, 0, 0, 0, 0);
+        }
+        else return BME_ERROR;
+
+        if (gfx_window == NULL) return BME_ERROR;
     }
-    else return BME_ERROR;
+    else gfx_screen = SDL_SetVideoMode(gfx_windowxsize, gfx_windowysize, 8, sdlflags);
+
+    if (gfx_screen == NULL) return BME_ERROR;
+
+    gfx_initexec = 0;
+    gfx_initted = 1;
+    gfx_redraw = 1;
+    gfx_setpalette();
+    win_setmousemode(win_mousemode);
+
+    return BME_OK;
 }
 
 int gfx_reinit(void)
@@ -179,10 +194,10 @@ void gfx_unlock(void)
     }
 }
 
-void gfx_flip()
+void gfx_fullscreenflip(void)
 {
-    SDL_Flip(gfx_screen);
-    gfx_redraw = 0;
+    SDL_BlitSurface(gfx_screen, NULL, gfx_window, &blitrect);
+    SDL_Flip(gfx_window);
 }
 
 void gfx_setmaxcolors(int num)
@@ -325,7 +340,7 @@ int gfx_loadsprites(int num, char *name)
 
     if (!gfx_spriteheaders[num])
     {
-        bme_error = BME_OUT_OF_MEMORY;    
+        bme_error = BME_OUT_OF_MEMORY;
         io_close(handle);
         return BME_ERROR;
     }
@@ -345,7 +360,7 @@ int gfx_loadsprites(int num, char *name)
     gfx_spritedata[num] = malloc(size - datastart);
     if (!gfx_spritedata[num])
     {
-        bme_error = BME_OUT_OF_MEMORY;    
+        bme_error = BME_OUT_OF_MEMORY;
         io_close(handle);
         return BME_ERROR;
     }

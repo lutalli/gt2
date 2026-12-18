@@ -586,6 +586,7 @@ void fliptoscreen(void)
     {
       SDL_UpdateRect(gfx_screen, 0, y * fontheight, consolewidth * fontwidth, fontheight);
       region[y] = 0;
+      if (win_fullscreen) gfx_fullscreenflip();
     }
   }
 }
