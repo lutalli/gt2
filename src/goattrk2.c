@@ -1382,7 +1382,7 @@ void clear(void)
     while (!selectdone)
     {
       printblank(0, 1, consolewidth);
-      sprintf(textbuffer, "Pattern length: %02d (UP +1 DOWN -1 RIGHT +7 LEFT -7)", defaultpatternlength);
+      sprintf(textbuffer, "Pattern length: %02d (" STR_UP "=+1 " STR_DOWN "=-1 " STR_RIGHT "=+7 " STR_LEFT "=-7)", defaultpatternlength);
       printtextcp(consolewidth / 2, 1, 15, textbuffer);
       waitkey();
       switch(rawkey)
