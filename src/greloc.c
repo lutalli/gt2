@@ -519,7 +519,8 @@ void relocator(void)
     sprintf(textbuffer, "%s Packer/Relocator - %s", programname, loadedsongfilename);
   textbuffer[consolewidth] = 0;
   printtext(0, 0, 15+16, textbuffer);
-  printtext(1, 2, CTITLE, "SELECT PLAYROUTINE OPTIONS: (CURSORS=MOVE/CHANGE, ENTER=ACCEPT, ESC=CANCEL)");
+  printtext(1, 2, CTITLE, "SELECT PLAYROUTINE OPTIONS:");
+  printtext(1, 3, CTITLE, "(" STR_UP STR_DOWN "=MOVE, " STR_LEFT STR_RIGHT "=CHANGE, ENTER=ACCEPT, ESC=CANCEL)");
   selectdone = 0;
   while (!selectdone)
   {
@@ -528,11 +529,11 @@ void relocator(void)
       int color = CNORMAL;
       if (opt == c) color = CEDIT;
 
-      printtext(1, 3+c, color, playeroptname[c]);
+      printtext(1, 5 + c, color, playeroptname[c]);
       if (playerversion & (PLAYER_BUFFERED << c))
-        printtext(24, 3+c, color, "Yes");
+        printtext(25, 5 + c, color, "Yes");
       else
-        printtext(24, 3+c, color, "No ");
+        printtext(25, 5 + c, color, "No ");
     }
     fliptoscreen();
     waitkeynoupdate();
@@ -938,14 +939,16 @@ void relocator(void)
   fprintf(STDOUT, "Player address:   $%04X\n", playeradr);
   fprintf(STDOUT, "Zeropage address: $%04X\n", zeropageadr);
 #else
-  sprintf(textbuffer, "SELECT START ADDRESS: (CURSORS=MOVE, ENTER=ACCEPT, ESC=CANCEL)");
-  printtext(1, 11, 15, textbuffer);
+  sprintf(textbuffer, "SELECT START ADDRESS:");
+  printtext(1, 14, 15, textbuffer);
+  sprintf(textbuffer, "(" STR_UP STR_DOWN "=" STR_PM "$100, " STR_LEFT STR_RIGHT "=" STR_PM "$400, ENTER=ACCEPT, ESC=CANCEL)");
+  printtext(1, 15, 15, textbuffer);
 
   selectdone = 0;
   while (!selectdone)
   {
     sprintf(textbuffer, "$%04X", playeradr);
-    printtext(1, 12, 10, textbuffer);
+    printtext(1, 16, 10, textbuffer);
 
     fliptoscreen();
     waitkeynoupdate();
@@ -990,8 +993,10 @@ void relocator(void)
 
   if (selectdone == -1) goto PRCLEANUP;
 
-  sprintf(textbuffer, "SELECT ZEROPAGE ADDRESS: (CURSORS=MOVE, ENTER=ACCEPT, ESC=CANCEL)");
-  printtext(1, 14, 15, textbuffer);
+  sprintf(textbuffer, "SELECT ZEROPAGE ADDRESS:");
+  printtext(1, 19, 15, textbuffer);
+  sprintf(textbuffer, "(" STR_UP STR_DOWN "=" STR_PM "$01, " STR_LEFT STR_RIGHT "=" STR_PM "$10, ENTER=ACCEPT, ESC=CANCEL)");
+  printtext(1, 20, 15, textbuffer);
 
   selectdone = 0;
   while (!selectdone)
@@ -1020,10 +1025,9 @@ void relocator(void)
     }
     else
     {
-      sprintf(textbuffer, "$%02X-$%02X (ghostregs start at %02X)", zeropageadr, zeropageadr+26, zeropageadr);
+      sprintf(textbuffer, "$%02X-$%02X (ghostregs start at %02X)      ", zeropageadr, zeropageadr+26, zeropageadr);
     }
-
-    printtext(1, 15, 10, textbuffer);
+    printtext(1, 21, 10, textbuffer);
 
     fliptoscreen();
     waitkeynoupdate();
@@ -1471,7 +1475,8 @@ void relocator(void)
 
 
   // Now ask for fileformat
-  printtext(1, 13, CTITLE, "SELECT FORMAT TO SAVE IN: (CURSORS=MOVE, ENTER=ACCEPT, ESC=CANCEL)");
+  printtext(1, 13, CTITLE, "SELECT FORMAT TO SAVE IN:");
+  printtext(1, 14, CTITLE, "(" STR_UP STR_DOWN STR_LEFT STR_RIGHT "=CHANGE, ENTER=ACCEPT, ESC=CANCEL)");
 
   selectdone = 0;
 
@@ -1480,17 +1485,17 @@ void relocator(void)
     switch(fileformat)
     {
       case FORMAT_SID:
-      printtext(1, 14, CEDIT, "SID - SIDPlay music file format          ");
+      printtext(1, 16, CEDIT, "SID - SIDPlay music file format          ");
       strcpy(packedfilter, "*.sid");
       break;
 
       case FORMAT_PRG:
-      printtext(1, 14, CEDIT, "PRG - C64 native format                  ");
+      printtext(1, 16, CEDIT, "PRG - C64 native format                  ");
       strcpy(packedfilter, "*.prg");
       break;
 
       case FORMAT_BIN:
-      printtext(1, 14, CEDIT, "BIN - Raw binary format (no startaddress)");
+      printtext(1, 16, CEDIT, "BIN - Raw binary format (no startaddress)");
       strcpy(packedfilter, "*.bin");
       break;
     }

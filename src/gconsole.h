@@ -7,10 +7,11 @@
 #define FONT_WIDTH  8
 #define FONT_HEIGHT 9
 
-#define STR_UP    "\x7F"
-#define STR_DOWN  "\x80"
-#define STR_LEFT  "\x81"
-#define STR_RIGHT "\x82"
+#define STR_UP     "\x7F"
+#define STR_DOWN   "\x80"
+#define STR_LEFT   "\x81"
+#define STR_RIGHT  "\x82"
+#define STR_PM     "\xB1"
 #define CHAR_BOXV  '\x83'
 #define CHAR_BOXH  '\x84'
 #define CHAR_BOXTL '\x89'
