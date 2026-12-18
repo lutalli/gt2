@@ -75,11 +75,11 @@ int consoleheight = 50;
 
 bool compact;
 int pattcolumns;
-int pattleft;
-int splitx;
 int visiblepattrows;
 int visibleorderlist;
 int visibletablerows;
+int pattleft;
+int instrleft;
 int instrtop;
 int instrlabelw;
 int tablestop [MAX_TABLES];
@@ -454,7 +454,7 @@ int main(int argc, char **argv)
     instrlabelw      = 16;
   }
 
-  splitx           = pattleft + pattcolumns;
+  instrleft        = pattleft + pattcolumns;
   visiblepattrows  = consoleheight - (MAX_CHN + 9);
   visibleorderlist = (consolewidth - 11) / 3;
   toolbarleft      = (consolewidth - 69) / 2;
@@ -462,13 +462,13 @@ int main(int argc, char **argv)
   fileseltop       = (consoleheight - FILESEL_HEIGHT) / 2;
 
   if (compact) {
-    tablesleft[0] = tablesleft[2] = splitx;
-    tablesleft[1] = tablesleft[3] = splitx + 10;
+    tablesleft[0] = tablesleft[2] = instrleft;
+    tablesleft[1] = tablesleft[3] = instrleft + 10;
     tablestop [0] = tablestop [1] = instrtop + 8;
     tablestop [2] = tablestop [3] = instrtop + 10 + visibletablerows;
   } else {
     for (int c = 0; c < MAX_TABLES; c++) {
-      tablesleft[c] = splitx + 10 * c;
+      tablesleft[c] = instrleft + 10 * c;
       tablestop [c] = instrtop + 8;
     }
   }
@@ -868,24 +868,24 @@ void mousecommands(void)
 
   if (    (mousey >= instrtop + 1)
        && (mousey <= instrtop + 5)
-       && (mousex >= splitx + instrlabelw)
-       && (mousex <= splitx + instrlabelw + 1) )
+       && (mousex >= instrleft + instrlabelw)
+       && (mousex <= instrleft + instrlabelw + 1) )
   {
     editmode = EDIT_INSTRUMENT;
     eipos = mousey - (instrtop + 1);
-    eicolumn = mousex - (splitx + instrlabelw);
+    eicolumn = mousex - (instrleft + instrlabelw);
   }
   if (    (mousey >= instrtop + 1)
        && (mousey <= instrtop + 4)
-       && (mousex >= splitx + 2 * instrlabelw + 4)
-       && (mousex <= splitx + 2 * instrlabelw + 5) )
+       && (mousex >= instrleft + 2 * instrlabelw + 4)
+       && (mousex <= instrleft + 2 * instrlabelw + 5) )
   {
     editmode = EDIT_INSTRUMENT;
     eipos = mousey - (instrtop - 4);
-    eicolumn = mousex - splitx - 2 * instrlabelw - 4;
+    eicolumn = mousex - instrleft - 2 * instrlabelw - 4;
   }
   if (    (mousey == instrtop)
-       && (mousex >= splitx + (compact ? 3 : (instrlabelw + 4))) )
+       && (mousex >= instrleft + (compact ? 3 : (instrlabelw + 4))) )
   {
     editmode = EDIT_INSTRUMENT;
     eipos = 9;
@@ -893,8 +893,8 @@ void mousecommands(void)
   if (    ((!prevmouseb) || (mouseheld > HOLDDELAY))
        && (mousey == instrtop)
        && (compact ?
-           (mousex >= splitx)               && (mousex <= splitx + 1) :
-           (mousex >= splitx + instrlabelw) && (mousex <= splitx + instrlabelw + 1)) )
+           (mousex >= instrleft)               && (mousex <= instrleft + 1) :
+           (mousex >= instrleft + instrlabelw) && (mousex <= instrleft + instrlabelw + 1)) )
   {
     if (mouseb & MOUSEB_LEFT) nextinstr();
     if (mouseb & MOUSEB_RIGHT) previnstr();
@@ -940,7 +940,7 @@ void mousecommands(void)
   }
 
   // Name editpos
-  if ((mousey >= 2) && (mousey <= 4) && (mousex >= pattleft + 7) && (mousex <= splitx - 3))
+  if ((mousey >= 2) && (mousey <= 4) && (mousex >= pattleft + 7) && (mousex <= instrleft - 3))
   {
     editmode = EDIT_NAMES;
     enpos = mousey - 2;
@@ -948,7 +948,7 @@ void mousecommands(void)
 
   // Status panel
   if (    (!prevmouseb)
-       && (mousex == (compact ? splitx + 7 : splitx + 12))
+       && (mousex == (compact ? instrleft + 7 : instrleft + 12))
        && (mousey == 2) )
   {
     if (mouseb & (MOUSEB_LEFT))
@@ -957,8 +957,8 @@ void mousecommands(void)
       if (epoctave > 0) epoctave--;
   }
   if (    (!prevmouseb)
-       && (mousex >= (compact ? splitx     : splitx + 5 ))
-       && (mousex <= (compact ? splitx + 7 : splitx + 12))
+       && (mousex >= (compact ? instrleft     : instrleft + 5 ))
+       && (mousex <= (compact ? instrleft + 7 : instrleft + 12))
        && (mousey == 3) )
   {
     recordmode ^= 1;

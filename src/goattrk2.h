@@ -95,11 +95,11 @@ extern int consoleheight;
 
 extern bool compact;
 extern int pattcolumns;
-extern int pattleft;
-extern int splitx;
 extern int visiblepattrows;
 extern int visibleorderlist;
 extern int visibletablerows;
+extern int pattleft;
+extern int instrleft;
 extern int instrtop;
 extern int instrlabelw;
 extern int tablestop [MAX_TABLES];

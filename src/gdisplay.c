@@ -321,114 +321,114 @@ void printstatus(void)
 
   if (compact) {
     sprintf(textbuffer, "%02X:%-16s", einum, instr[einum].name);
-    printtext(splitx, instrtop, CTITLE, textbuffer);
+    printtext(instrleft, instrtop, CTITLE, textbuffer);
 
     sprintf(textbuffer, "A/D   %02X", instr[einum].ad);
     if (eipos == 0) color = CEDIT; else color = CNORMAL;
-    printtext(splitx, instrtop + 1, color, textbuffer);
+    printtext(instrleft, instrtop + 1, color, textbuffer);
 
     sprintf(textbuffer, "S/R   %02X", instr[einum].sr);
     if (eipos == 1) color = CEDIT; else color = CNORMAL;
-    printtext(splitx, instrtop + 2, color, textbuffer);
+    printtext(instrleft, instrtop + 2, color, textbuffer);
 
     sprintf(textbuffer, "WAVE  %02X", instr[einum].ptr[WTBL]);
     if (eipos == 2) color = CEDIT; else color = CNORMAL;
-    printtext(splitx, instrtop + 3, color, textbuffer);
+    printtext(instrleft, instrtop + 3, color, textbuffer);
 
     sprintf(textbuffer, "PULSE %02X", instr[einum].ptr[PTBL]);
     if (eipos == 3) color = CEDIT; else color = CNORMAL;
-    printtext(splitx, instrtop + 4, color, textbuffer);
+    printtext(instrleft, instrtop + 4, color, textbuffer);
 
     sprintf(textbuffer, "FILTR %02X", instr[einum].ptr[FTBL]);
     if (eipos == 4) color = CEDIT; else color = CNORMAL;
-    printtext(splitx, instrtop + 5, color, textbuffer);
+    printtext(instrleft, instrtop + 5, color, textbuffer);
 
     sprintf(textbuffer, "VP    %02X", instr[einum].ptr[STBL]);
     if (eipos == 5) color = CEDIT; else color = CNORMAL;
-    printtext(splitx + 10, instrtop + 1, color, textbuffer);
+    printtext(instrleft + 10, instrtop + 1, color, textbuffer);
 
     sprintf(textbuffer, "VD    %02X", instr[einum].vibdelay);
     if (eipos == 6) color = CEDIT; else color = CNORMAL;
-    printtext(splitx + 10, instrtop + 2, color, textbuffer);
+    printtext(instrleft + 10, instrtop + 2, color, textbuffer);
 
     sprintf(textbuffer, "HR/GT %02X", instr[einum].gatetimer);
     if (eipos == 7) color = CEDIT; else color = CNORMAL;
-    printtext(splitx + 10, instrtop + 3, color, textbuffer);
+    printtext(instrleft + 10, instrtop + 3, color, textbuffer);
 
     sprintf(textbuffer, "FFW   %02X", instr[einum].firstwave);
     if (eipos == 8) color = CEDIT; else color = CNORMAL;
-    printtext(splitx + 10, instrtop + 4, color, textbuffer);
+    printtext(instrleft + 10, instrtop + 4, color, textbuffer);
   } else {
     sprintf(textbuffer, "INSTRUMENT NUM. %02X  %-16s", einum, instr[einum].name);
-    printtext(splitx, instrtop, CTITLE, textbuffer);
+    printtext(instrleft, instrtop, CTITLE, textbuffer);
 
     sprintf(textbuffer, "Attack/Decay    %02X", instr[einum].ad);
     if (eipos == 0) color = CEDIT; else color = CNORMAL;
-    printtext(splitx, instrtop + 1, color, textbuffer);
+    printtext(instrleft, instrtop + 1, color, textbuffer);
 
     sprintf(textbuffer, "Sustain/Release %02X", instr[einum].sr);
     if (eipos == 1) color = CEDIT; else color = CNORMAL;
-    printtext(splitx, instrtop + 2, color, textbuffer);
+    printtext(instrleft, instrtop + 2, color, textbuffer);
 
     sprintf(textbuffer, "Wavetable Pos   %02X", instr[einum].ptr[WTBL]);
     if (eipos == 2) color = CEDIT; else color = CNORMAL;
-    printtext(splitx, instrtop + 3, color, textbuffer);
+    printtext(instrleft, instrtop + 3, color, textbuffer);
 
     sprintf(textbuffer, "Pulsetable Pos  %02X", instr[einum].ptr[PTBL]);
     if (eipos == 3) color = CEDIT; else color = CNORMAL;
-    printtext(splitx, instrtop + 4, color, textbuffer);
+    printtext(instrleft, instrtop + 4, color, textbuffer);
 
     sprintf(textbuffer, "Filtertable Pos %02X", instr[einum].ptr[FTBL]);
     if (eipos == 4) color = CEDIT; else color = CNORMAL;
-    printtext(splitx, instrtop + 5, color, textbuffer);
+    printtext(instrleft, instrtop + 5, color, textbuffer);
 
     sprintf(textbuffer, "Vibrato Param   %02X", instr[einum].ptr[STBL]);
     if (eipos == 5) color = CEDIT; else color = CNORMAL;
-    printtext(splitx + 20, instrtop + 1, color, textbuffer);
+    printtext(instrleft + 20, instrtop + 1, color, textbuffer);
 
     sprintf(textbuffer, "Vibrato Delay   %02X", instr[einum].vibdelay);
     if (eipos == 6) color = CEDIT; else color = CNORMAL;
-    printtext(splitx + 20, instrtop + 2, color, textbuffer);
+    printtext(instrleft + 20, instrtop + 2, color, textbuffer);
 
     sprintf(textbuffer, "HR/Gate Timer   %02X", instr[einum].gatetimer);
     if (eipos == 7) color = CEDIT; else color = CNORMAL;
-    printtext(splitx + 20, instrtop + 3, color, textbuffer);
+    printtext(instrleft + 20, instrtop + 3, color, textbuffer);
 
     sprintf(textbuffer, "1stFrame Wave   %02X", instr[einum].firstwave);
     if (eipos == 8) color = CEDIT; else color = CNORMAL;
-    printtext(splitx + 20, instrtop + 4, color, textbuffer);
+    printtext(instrleft + 20, instrtop + 4, color, textbuffer);
   }
 
   if (editmode == EDIT_INSTRUMENT)
   {
     if (eipos < 9)
     {
-      if (!eamode) printbg(splitx + (instrlabelw + 4) * (eipos / 5) + instrlabelw + eicolumn, (eipos % 5) + instrtop + 1, cc, 1);
+      if (!eamode) printbg(instrleft + (instrlabelw + 4) * (eipos / 5) + instrlabelw + eicolumn, (eipos % 5) + instrtop + 1, cc, 1);
     }
     else
     {
-      if (!eamode) printbg(splitx + (compact ? 3 : instrlabelw + 4) + strlen(instr[einum].name), instrtop, cc, 1);
+      if (!eamode) printbg(instrleft + (compact ? 3 : instrlabelw + 4) + strlen(instr[einum].name), instrtop, cc, 1);
     }
   }
 
   if (compact) {
     sprintf(textbuffer, "WAVE TBL  PULSETBL");
-    printtext(splitx, instrtop + 7, CTITLE, textbuffer);
+    printtext(instrleft, instrtop + 7, CTITLE, textbuffer);
     sprintf(textbuffer, "FILTRTBL  SPEEDTBL");
-    printtext(splitx, instrtop + visibletablerows + 9, CTITLE, textbuffer);
+    printtext(instrleft, instrtop + visibletablerows + 9, CTITLE, textbuffer);
   } else {
     sprintf(textbuffer, "WAVE TBL  PULSETBL  FILTRTBL  SPEEDTBL");
-    printtext(splitx, instrtop + 7, CTITLE, textbuffer);
+    printtext(instrleft, instrtop + 7, CTITLE, textbuffer);
   }
 
   for (c = 0; c < MAX_TABLES; c++)
   {
     if (compact) {
-      tx = splitx + 10 * (c % 2);
+      tx = instrleft + 10 * (c % 2);
       if (c <= 1) ty = instrtop + 7;
       else        ty = instrtop + visibletablerows + 9;
     } else {
-      tx = splitx + 10 * c;
+      tx = instrleft + 10 * c;
       ty = 13;
     }
 
@@ -505,7 +505,7 @@ void printstatus(void)
     }
   }
   sprintf(textbuffer, "OCTAVE %d", epoctave);
-  printtext(compact ? splitx : splitx + 5, 2, CTITLE, textbuffer);
+  printtext(compact ? instrleft : instrleft + 5, 2, CTITLE, textbuffer);
 
   switch(autoadvance)
   {
@@ -522,9 +522,9 @@ void printstatus(void)
     break;
   }
 
-  printtext(compact ? splitx : splitx + 5, 3, color, recordmode ? "EDITMODE" : "JAM MODE");
+  printtext(compact ? instrleft : instrleft + 5, 3, color, recordmode ? "EDITMODE" : "JAM MODE");
 
-  printtext(compact ? splitx + 10 : splitx + 25, 2, CTITLE, isplaying() ? "PLAYING" : "STOPPED");
+  printtext(compact ? instrleft + 10 : instrleft + 25, 2, CTITLE, isplaying() ? "PLAYING" : "STOPPED");
 
   if (multiplier)
   {
@@ -541,7 +541,7 @@ void printstatus(void)
       sprintf(textbuffer, " %02d%c%02d ", timemin, timechar[(timeframe/15) & 1], timesec);
   }
 
-  printtext(compact ? splitx + 10 : splitx + 25, 3, CEDIT, textbuffer);
+  printtext(compact ? instrleft + 10 : instrleft + 25, 3, CEDIT, textbuffer);
 
   for (c = 0; c < MAX_CHN; c++)
   {

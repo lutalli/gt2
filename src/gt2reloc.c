@@ -71,11 +71,11 @@ int consoleheight;
 
 bool compact;
 int pattcolumns;
-int pattleft;
-int splitx;
 int visiblepattrows;
 int visibleorderlist;
 int visibletablerows;
+int pattleft;
+int instrleft;
 int instrtop;
 int instrlabelw;
 int tablestop [MAX_TABLES];
