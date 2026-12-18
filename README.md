@@ -4,7 +4,7 @@
 
 This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goattracker2/).
 
-Current version: `v2.77-L0.5`
+Current version: `v2.77-L0.6`
 
 ## UI Design
 
