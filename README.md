@@ -24,10 +24,10 @@ These options can also be set at the bottom of the configuration file.
 
 To make it brief, the original keybinds that have been replaced are not mentioned here.
 
-- Press (<kbd>Shift</kbd>)<kbd>\`</kbd> to change editing mode, unless we are editing song info or instrument names. The song name editor is skipped.
-- Press (<kbd>Shift</kbd>)<kbd>Tab</kbd> to switch channel in the pattern editor.
+- Press (<kbd>Shift</kbd>+)<kbd>\`</kbd> to change editing mode, unless we are editing song info or instrument names. The song name editor is skipped.
+- Press (<kbd>Shift</kbd>+)<kbd>Tab</kbd> to switch channel in the pattern editor.
 - Hold <kbd>Alt</kbd> to toggle menu options at top (`PLAY`, `SAVE`, `LOAD`, etc.).
-- Press <kbd>Shift</kbd><kbd>D</kbd> to clear all selection on the screen.
+- Press <kbd>Shift</kbd>+<kbd>D</kbd> to clear all selection on the screen.
 - In online help, press <kbd>Tab</kbd> to toggle context, and <kbd>F12</kbd> or <kbd>Esc</kbd> to exit help.
 - At top right, left click to switch to the next multiplier option and right click to switch to the previous one.
 
