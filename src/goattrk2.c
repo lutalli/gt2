@@ -70,9 +70,11 @@ double tuning[96];
 extern unsigned bigwindow;
 
 unsigned forcecompact = 0;
+int consolewidthwin;
+int consoleheightwin;
+
 int consolewidth = 80;
 int consoleheight = 50;
-
 bool compact;
 int pattcolumns;
 int visiblepattrows;
@@ -99,7 +101,7 @@ char instrpath[MAX_PATHNAME];
 char packedpath[MAX_PATHNAME];
 
 extern char *notename[];
-char *programname = "$VER: GoatTracker v2.77-L1.1";
+char *programname = "$VER: GoatTracker v2.77-L1.2";
 char specialnotenames[186];
 char scalatuningfilepath[MAX_PATHNAME];
 char tuningname[64];
@@ -134,7 +136,7 @@ char* usage[] = {
     "-Txx Set HardSID interactive mode sound buffer length in milliseconds DEFAULT=20, max.buffering=0",
     "-Uxx Set HardSID playback mode sound buffer length in milliseconds DEFAULT=400, max.buffering=0",
     "-Vxx Set finevibrato conversion (0 = off, 1 = on) DEFAULT=on",
-    "-Xxx Set window type (0 = window, 1 = fullscreen) DEFAULT=window",
+    "-Xxx Set window type (0 = window, 1 = fullscreen, 2 = adaptive fullscreen) DEFAULT=window",
     "-Yxx Path to a Scala tuning file .scl",
     "-Zxx Set random reSID write delay in cycles (0 = off) DEFAULT=off",
     "-wxx Set window scale factor (1 = no scaling, 2 to 4 = 2 to 4 times bigger window) DEFAULT=1",
@@ -230,8 +232,8 @@ int main(int argc, char **argv)
     getfloatparam(configfile, &equaldivisionsperoctave);
     getstringparam(configfile, specialnotenames);
     getstringparam(configfile, scalatuningfilepath);
-    getparam(configfile, (unsigned *)&consolewidth);
-    getparam(configfile, (unsigned *)&consoleheight);
+    getparam(configfile, (unsigned *)&consolewidthwin);
+    getparam(configfile, (unsigned *)&consoleheightwin);
     getparam(configfile, &forcecompact);
     fclose(configfile);
   }
@@ -385,14 +387,14 @@ int main(int argc, char **argv)
         break;
 
         case 'a':
-        sscanf(&argv[c][2], "%u", &consolewidth);
+        sscanf(&argv[c][2], "%u", &consolewidthwin);
         break;
 
         case 'b':
-        sscanf(&argv[c][2], "%u", &consoleheight);
+        sscanf(&argv[c][2], "%u", &consoleheightwin);
         break;
 
-        case 'k':
+        case 'c':
         sscanf(&argv[c][2], "%u", &forcecompact);
         break;
       }
@@ -434,8 +436,30 @@ int main(int argc, char **argv)
   if (customclockrate < 100) customclockrate = 0;
   if (bigwindow < 1) bigwindow = 1;
   if (bigwindow > 4) bigwindow = 4;
-  if (consolewidth < 70) consolewidth = 70;
-  if (consoleheight < 35) consoleheight = 35;
+  if (consolewidthwin < 70) consolewidthwin = 70;
+  if (consoleheightwin < 35) consoleheightwin = 35;
+
+  // Read Scala tuning file
+  if (scalatuningfilepath[0] != '0' && scalatuningfilepath[1] != '\0')
+  {
+    readscalatuningfile();
+  }
+
+  // Calculate frequencytable if necessary
+  if (basepitch < 0.0f)
+    basepitch = 0.0f;
+  if (basepitch > 0.0f)
+    calculatefreqtable();
+
+  // Set special note names
+  if (specialnotenames[1] != '\0')
+  {
+    setspecialnotenames();
+  }
+
+  // Set screenmode
+  if (!initscreen())
+    return EXIT_FAILURE;
 
   // Calculate UI measurements
   pattcolumns = 15 * MAX_CHN + 1;
@@ -472,28 +496,6 @@ int main(int argc, char **argv)
       tablestop [c] = instrtop + 8;
     }
   }
-
-  // Read Scala tuning file
-  if (scalatuningfilepath[0] != '0' && scalatuningfilepath[1] != '\0')
-  {
-    readscalatuningfile();
-  }
-
-  // Calculate frequencytable if necessary
-  if (basepitch < 0.0f)
-    basepitch = 0.0f;
-  if (basepitch > 0.0f)
-    calculatefreqtable();
-
-  // Set special note names
-  if (specialnotenames[1] != '\0')
-  {
-    setspecialnotenames();
-  }
-
-  // Set screenmode
-  if (!initscreen())
-    return EXIT_FAILURE;
 
   // Reset channels/song
   initchannels();
@@ -573,7 +575,7 @@ int main(int argc, char **argv)
                         ";reSID-fp type 4 k\n%f\n\n"
                         ";reSID-fp type 4 b\n%f\n\n"
                         ";reSID-fp voice nonlinearity\n%f\n\n"
-                        ";Window type (0 = window, 1 = fullscreen)\n%d\n\n"
+                        ";Window type (0 = window, 1 = fullscreen, 2 = adaptive fullscreen)\n%d\n\n"
                         ";window scale factor (1 = no scaling, 2 to 4 = 2 to 4 times bigger window)\n%d\n\n"
                         ";Base pitch of A-4 in Hz (0 = use default frequencytable)\n%f\n\n"
                         ";Equal divisions per octave (12 = default, 8.2019143 = Bohlen-Pierce)\n%f\n\n"
@@ -622,8 +624,8 @@ int main(int argc, char **argv)
     equaldivisionsperoctave,
     specialnotenames,
     scalatuningfilepath,
-    consolewidth,
-    consoleheight,
+    consolewidthwin,
+    consoleheightwin,
     forcecompact);
     fclose(configfile);
   }

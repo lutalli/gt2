@@ -70,6 +70,17 @@ int initscreen(void)
   win_setmousemode(MOUSE_ALWAYS_HIDDEN);
   initicon();
 
+  // Calculate console dimensions
+  consolewidth  = consolewidthwin;
+  consoleheight = consoleheightwin;
+  if (win_fullscreen == 2) {
+    const SDL_VideoInfo *videoinfo = SDL_GetVideoInfo();
+    if (videoinfo) {
+      consolewidth  = videoinfo->current_w / fontwidth;
+      consoleheight = videoinfo->current_h / fontheight;
+    }
+  }
+
   if (!gfx_init(consolewidth * fontwidth, consoleheight * fontheight, 60, 0))
   {
     win_fullscreen = 0;

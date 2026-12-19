@@ -90,9 +90,11 @@ extern unsigned char hexkeytbl[16];
 extern unsigned char datafile[];
 
 extern unsigned forcecompact;
+extern int consolewidthwin;
+extern int consoleheightwin;
+
 extern int consolewidth;
 extern int consoleheight;
-
 extern bool compact;
 extern int pattcolumns;
 extern int visiblepattrows;
