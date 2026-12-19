@@ -26,7 +26,7 @@ This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goat
 | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch table | Table Editor |
 | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Toggle context | Online Help |
 | <kbd>F12</kbd> or <kbd>Esc</kbd> | Exit help | Online Help |
-| Left / Right Click | Switch multiplier | Top Right |
+| Left / Right Click | Switch multiplier | Main Screen<br />Top Right |
 
 ## Flexible Interface
 
