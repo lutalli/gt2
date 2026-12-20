@@ -135,6 +135,11 @@ void applycustompalette(char *palette)
   }
 
   gfx_calcpalette(64, 0, 0, 0);
+
+  cursorcolortable[0] = indices[palette[69] - '0'];
+  cursorcolortable[1] = indices[palette[70] - '0'];
+  cursorcolortable[2] = indices[palette[71] - '0'];
+  cursorcolortable[3] = indices[palette[72] - '0'];
 }
 
 void initicon(void)

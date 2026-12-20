@@ -69,7 +69,7 @@ unsigned forcecompact;
 unsigned scanlines;
 int consolewidthwin;
 int consoleheightwin;
-char custompalette[69];
+char custompalette[73];
 
 int consolewidth;
 int consoleheight;

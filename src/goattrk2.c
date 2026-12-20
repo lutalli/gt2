@@ -73,7 +73,7 @@ unsigned forcecompact = 0;
 unsigned scanlines = 0;
 int consolewidthwin = 80;
 int consoleheightwin = 50;
-char custompalette[69];
+char custompalette[73];
 
 int consolewidth = 80;
 int consoleheight = 50;
@@ -146,7 +146,7 @@ char* usage[] = {
     "-bxx Set console height (>= 35) DEFAULT=50",
     "-cxx Force compact layout (0 = no, 1 = yes) DEFAULT=0",
     "-sxx Render scanlines (0 = no, 1 = yes) DEFAULT=0",
-    "-pxx Custom palette (a string containing 10 hex color codes, or 0 = default palette)",
+    "-pxx Custom palette (0 = default palette) DEFAULT=0",
     "-N   Use NTSC timing",
     "-P   Use PAL timing (DEFAULT)",
     "-W   Write sound output to a file SIDAUDIO.RAW",
@@ -602,7 +602,7 @@ int main(int argc, char **argv)
                         ";Console rows (>= 24)\n%d\n\n"
                         ";Force compact layout (0 = no, 1 = yes)\n%d\n\n"
                         ";Render scanlines (0 = no, 1 = yes)\n%d\n\n"
-                        ";Custom palette (a string containing 10 hex color codes, or 0 = default palette)\n%s\n\n",
+                        ";Custom palette (0 = default palette)\n%s\n\n",
     b,
     mr,
     hardsid,
