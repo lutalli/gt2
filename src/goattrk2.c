@@ -983,7 +983,8 @@ void mousecommands(void)
 
   // Status panel
   if (    (!prevmouseb)
-       && (mousex == (compact ? instrleft + 7 : instrleft + 12))
+       && (mousex >= (compact ? instrleft     : instrleft + 5))
+       && (mousex <= (compact ? instrleft + 7 : instrleft + 12))
        && (mousey == 2) )
   {
     if (mouseb & MOUSEB_LEFT)
