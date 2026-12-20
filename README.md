@@ -79,8 +79,7 @@ rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:abcd
   - For example, `0635` means that the cursor flash cycles through the `0`th, `6`th, `3`rd and `5`th colors from the palette.
   - If you set all four indices to the same value, such as `1111`, the cursor will stay at color `1`, i.e. will not flash.
   - In this representation, `1848` is the cursor flash cycle used by the original GoatTracker.
-
-> IMPORTANT: The colors will be converted to **6-bit per channel**!
+- IMPORTANT: The colors will be converted to **6-bit per channel**!
 
 **Color Roles:**
 
@@ -89,7 +88,7 @@ rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:abcd
 | Color `0`   | Background |
 | Color `1`   | Selection background, top bar background |
 | Color `2`   | Muted channels |
-| Color `3`   | Notes, commands, highlighted line numbers, commands in orderlist, etc. |
+| Color `3`   | Notes, commands, highlighted line numbers, etc. |
 | Color `4`   | Normal text |
 | Color `5`   | Editable text, orderlist start position, etc. |
 | Color `6`   | Orderlist playing position |
