@@ -73,7 +73,7 @@ unsigned forcecompact = 0;
 unsigned scanlines = 0;
 int consolewidthwin = 80;
 int consoleheightwin = 50;
-char custompal[MAX_PATHNAME];
+char custompalette[69];
 
 int consolewidth = 80;
 int consoleheight = 50;
@@ -146,7 +146,7 @@ char* usage[] = {
     "-bxx Set console height (>= 35) DEFAULT=50",
     "-cxx Force compact layout (0 = no, 1 = yes) DEFAULT=0",
     "-sxx Render scanlines (0 = no, 1 = yes) DEFAULT=0",
-    "-pxx Path to a custom JASC palette file .pal",
+    "-pxx Custom palette (a string containing 10 hex color codes, or 0 = default palette)",
     "-N   Use NTSC timing",
     "-P   Use PAL timing (DEFAULT)",
     "-W   Write sound output to a file SIDAUDIO.RAW",
@@ -184,8 +184,7 @@ int main(int argc, char **argv)
   //    specialnotenames[0] = 0;
   //    scalatuningfilepath[0] = 0;
   //
-  // which would set both as empty strings. But the intended way to represent empty values of
-  // a string option is to write a "0". Saving options as empty strings is problematic and can lead
+  // which would set both as empty strings. Saving options as empty strings is problematic and can lead
   // to surprising bugs, because the configuration file is read line by line, so empty options will
   // be skipped, which will cause an offset in loading and thus saving (!) the options.
 
@@ -194,8 +193,8 @@ int main(int argc, char **argv)
   scalatuningfilepath[0] = '0';
   scalatuningfilepath[1] = '\0';
 
-  custompal[0] = '0';
-  custompal[1] = '\0';
+  custompalette[0] = '0';
+  custompalette[1] = '\0';
 
   configfile = fopen(filename, "rt");
   if (configfile)
@@ -244,7 +243,7 @@ int main(int argc, char **argv)
     getparam(configfile, (unsigned *)&consoleheightwin);
     getparam(configfile, &forcecompact);
     getparam(configfile, &scanlines);
-    getstringparam(configfile, custompal);
+    getstringparam(configfile, custompalette);
     fclose(configfile);
   }
 
@@ -413,7 +412,7 @@ int main(int argc, char **argv)
         break;
 
         case 'p':
-        sscanf(&argv[c][2], "%s", &custompal);
+        sscanf(&argv[c][2], "%s", &custompalette);
         break;
       }
     }
@@ -603,7 +602,7 @@ int main(int argc, char **argv)
                         ";Console rows (>= 24)\n%d\n\n"
                         ";Force compact layout (0 = no, 1 = yes)\n%d\n\n"
                         ";Render scanlines (0 = no, 1 = yes)\n%d\n\n"
-                        ";Path to custom palette\n%s\n\n",
+                        ";Custom palette (a string containing 10 hex color codes, or 0 = default palette)\n%s\n\n",
     b,
     mr,
     hardsid,
@@ -648,7 +647,7 @@ int main(int argc, char **argv)
     consoleheightwin,
     forcecompact,
     scanlines,
-    custompal);
+    custompalette);
     fclose(configfile);
   }
 

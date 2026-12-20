@@ -93,7 +93,7 @@ extern unsigned forcecompact;
 extern unsigned scanlines;
 extern int consolewidthwin;
 extern int consoleheightwin;
-extern char custompal[MAX_PATHNAME];
+extern char custompalette[69];
 
 extern int consolewidth;
 extern int consoleheight;

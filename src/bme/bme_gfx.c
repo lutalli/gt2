@@ -127,14 +127,6 @@ int gfx_init(unsigned xsize, unsigned ysize, unsigned framerate, unsigned flags)
 
     gfx_setclipregion(0, 0, gfx_virtualxsize, gfx_virtualysize);
 
-    // Colors 0 & 255 are always black & white
-    gfx_sdlpalette[0].r = 0;
-    gfx_sdlpalette[0].g = 0;
-    gfx_sdlpalette[0].b = 0;
-    gfx_sdlpalette[255].r = 255;
-    gfx_sdlpalette[255].g = 255;
-    gfx_sdlpalette[255].b = 255;
-
     if (win_fullscreen) {
         const SDL_VideoInfo *videoinfo = SDL_GetVideoInfo();
 
@@ -230,13 +222,13 @@ int gfx_loadpalette(char *name)
 
 void gfx_calcpalette(int fade, int radd, int gadd, int badd)
 {
-    Uint8  *sptr = &gfx_palette[3];
+    Uint8  *sptr = &gfx_palette[0];
     int c, cl;
     if (radd < 0) radd = 0;
     if (gadd < 0) gadd = 0;
     if (badd < 0) badd = 0;
 
-    for (c = 1; c < 255; c++)
+    for (c = 0; c <= 255; c++)
     {
         cl = *sptr;
         cl *= fade;

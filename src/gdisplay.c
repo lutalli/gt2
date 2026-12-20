@@ -507,21 +507,6 @@ void printstatus(void)
   sprintf(textbuffer, "OCTAVE %d", epoctave);
   printtext(compact ? instrleft : instrleft + 5, 2, CTITLE, textbuffer);
 
-  switch(autoadvance)
-  {
-    case 0:
-    color = 10;
-    break;
-
-    case 1:
-    color = 14;
-    break;
-
-    case 2:
-    color = 12;
-    break;
-  }
-
   printtext(compact ? instrleft : instrleft + 5, 3, color, recordmode ? "EDITMODE" : "JAM MODE");
 
   printtext(compact ? instrleft + 10 : instrleft + 25, 2, CTITLE, isplaying() ? "PLAYING" : "STOPPED");
