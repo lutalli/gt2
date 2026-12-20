@@ -117,7 +117,7 @@ int initscreen(void)
 void loadexternalpalette(void)
 {
   FILE *ext_f;
-  if ((ext_f = fopen("custom.pal", "rt")))
+  if ((ext_f = fopen(custompal, "rt")))
   {
     int p = 0;
     char ln[100];

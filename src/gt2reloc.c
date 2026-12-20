@@ -69,6 +69,7 @@ unsigned forcecompact;
 unsigned scanlines;
 int consolewidthwin;
 int consoleheightwin;
+char custompal[MAX_PATHNAME];
 
 int consolewidth;
 int consoleheight;
