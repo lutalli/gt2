@@ -509,7 +509,20 @@ void printstatus(void)
 
   printtext(compact ? instrleft : instrleft + 5, 3, color, recordmode ? "EDITMODE" : "JAM MODE");
 
-  printtext(compact ? instrleft + 10 : instrleft + 25, 2, CTITLE, isplaying() ? "PLAYING" : "STOPPED");
+  switch (autoadvance)
+  {
+    case 0:
+    printtext(compact ? instrleft + 10 : instrleft + 25, 2, CTITLE, "ADV   ON");
+    break;
+
+    case 1:
+    printtext(compact ? instrleft + 10 : instrleft + 25, 2, CTITLE, "ADV NOCT");
+    break;
+
+    case 2:
+    printtext(compact ? instrleft + 10 : instrleft + 25, 2, CTITLE, "ADV  OFF");
+    break;
+  }
 
   if (multiplier)
   {
