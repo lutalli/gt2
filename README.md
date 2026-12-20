@@ -66,32 +66,32 @@ In the original GoatTracker, characters will be rendered with scanlines if the s
 
 Although undocumented, the original GoatTracker 2.77 already has a built-in support for custom palettes. It will apply colors from a file named `custom.pal` in the starting directory, if the file exists. The file must use the JASC-PAL format with exactly 256 colors. However, GoatTracker only uses a subset of the first 16 colors and ignores all other colors.
 
-This fork makes custom palette much easier to define. Instead of a palette file, you can specify the whole palette as a string, using the command line option `-p<palette string>`. This string has the following format:
+This fork made it much easier to specify a custom palette. Instead of an external file, you define the whole palette through a special string, using the command line option `-p<palette string>`. This string has the following format:
 
 ```
 rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:abcd
 ```
 
 - The `:` characters are only for readability. You can replace them with any other character you like, such as `,` or `|`.
-- The first 10 `rrggbb` values are **hexadecimal color codes** defining all colors used by the palette. They must be **written in lowercase**!
+- The first 10 `rrggbb` values are **hexadecimal color codes** for all the colors used by the palette. They must be **written in lowercase**!
 - The `abcd` value at the end defines the four color indices for **cursor flash**, in the given order.
-  - For example, `0635` means that the cursor flash cycles through the 0th, 6th, 3rd and 5th colors from the palette.
-  - If you set all four indices to the same value, such as `1111`, the cursor will stay at color 1, i.e. will not flash.
-  - In this representation, `1848` is the cursor flash cycle of the original GoatTracker.
+  - For example, `0635` means that the cursor flash cycles through the `0`th, `6`th, `3`rd and `5`th colors from the palette.
+  - If you set all four indices to the same value, such as `1111`, the cursor will stay at color `1`, i.e. will not flash.
+  - In this representation, `1848` is the cursor flash cycle used by the original GoatTracker.
 
 **Color Roles:**
 
-| Color Index | Usage (not exhaustive) |
+| Color Index | Roles |
 | :---------: | :--------------------- |
 | Color `0`   | Background |
-| Color `1`   | Selection background<br />Top bar background |
+| Color `1`   | Selection background, top bar background |
 | Color `2`   | Muted channels |
-| Color `3`   | Notes & commands<br />Highlighted line numbers<br />w |
+| Color `3`   | Notes, commands, highlighted line numbers, commands in orderlist, etc. |
 | Color `4`   | Normal text |
-| Color `5`   | Editable text<br />Start position |
-| Color `6`   | Playing position |
-| Color `7`   | Titles & headings |
-| Color `8`   | Only used for cursor flash |
+| Color `5`   | Editable text, orderlist start position, etc. |
+| Color `6`   | Orderlist playing position |
+| Color `7`   | Titles, headings, etc. |
+| Color `8`   | Cursor flash |
 | Color `9`   | Mouse cursor |
 
 ## Other Changes
