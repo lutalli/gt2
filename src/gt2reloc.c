@@ -66,6 +66,7 @@ unsigned hardsidbufplayback = 400;
 float basepitch = 0.0f;
 
 unsigned forcecompact;
+unsigned scanlines;
 int consolewidthwin;
 int consoleheightwin;
 

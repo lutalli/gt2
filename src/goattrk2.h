@@ -90,6 +90,7 @@ extern unsigned char hexkeytbl[16];
 extern unsigned char datafile[];
 
 extern unsigned forcecompact;
+extern unsigned scanlines;
 extern int consolewidthwin;
 extern int consoleheightwin;
 

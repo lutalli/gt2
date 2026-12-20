@@ -337,7 +337,7 @@ void fliptoscreen(void)
 {
   unsigned *sptr = scrbuffer;
   unsigned *cmpptr = prevscrbuffer;
-  int x,y;
+  int x, y, i, j, d;
   int regionschanged = 0;
 
   if (!gfxinitted) return;
@@ -399,6 +399,26 @@ void fliptoscreen(void)
           {
             e = *chptr++;
 
+            // I rewrote everything down there using for-loops.
+            // The hard-coded way is probably slightly more performant for old hardware,
+            // but it doesn't matter for the purpose of this fork.
+
+            if (bigwindow >= 2 && scanlines) {
+              i = 1;
+              for (d = 0; d < bigwindow * 8; d++) *dptr++ = bgcolor;
+              dptr += gfx_screen->pitch - fontwidth;
+            }
+            else i = 0;
+
+            for (; i < bigwindow; i++) {
+              for (d = 128; d >= 1; d /= 2)
+                if (e & d) for (j = 0; j < bigwindow; j++) *dptr++ = fgcolor;
+                else       for (j = 0; j < bigwindow; j++) *dptr++ = bgcolor;
+
+              dptr += gfx_screen->pitch - fontwidth;
+            }
+
+            /*
             switch (bigwindow)
             {
               case 1:
@@ -564,6 +584,7 @@ void fliptoscreen(void)
                 dptr += gfx_screen->pitch - fontwidth;
               break;
             }
+            */
           }
         }
       }

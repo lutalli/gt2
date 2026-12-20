@@ -1,4 +1,4 @@
-# GoatTracker v2.77-L1.2
+# GoatTracker v2.77-L1.3
 
 <p align="center"><img width="1280" height="900" alt="image" src="https://github.com/user-attachments/assets/14df324f-36db-464c-a051-c493ff2931ba" /></p>
 
@@ -13,6 +13,7 @@ This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goat
 | `-axx` | Set console width (minimum: `70`) | `80` |
 | `-bxx` | Set console height (minimum: `35`) | `50` |
 | `-cxx` | Whether to force compact layout (`0` = no, `1` = yes) | `0` |
+| `-sxx` | Whether to render scanlines (`0` = no, `1` = yes) | `0` |
 | `-Xxx` | Window type (`0` = window, `1` = fullscreen, `2` = *adaptive fullscreen*) | `0` |
 
 ### New Keybinds
@@ -56,6 +57,10 @@ You can even enable the **adaptive fullscreen mode** with `-X02` to make the pro
 This mode does not modify the saved values of `-axx` and `-bxx`.
 
 The scaling filter is also defaulted to nearest-neighbor instead of linear, therefore no blur.
+
+## Scanlines
+
+In the original GoatTracker, characters will be rendered with scanlines if the scaling is set to 3x or 4x. This fork does not render scanlines by default. You can still turn on scanlines with `-s01`, and it will work with 2x scaling too.
 
 ## General Changes
 

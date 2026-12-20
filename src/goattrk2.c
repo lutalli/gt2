@@ -70,8 +70,9 @@ double tuning[96];
 extern unsigned bigwindow;
 
 unsigned forcecompact = 0;
-int consolewidthwin;
-int consoleheightwin;
+unsigned scanlines = 0;
+int consolewidthwin = 80;
+int consoleheightwin = 50;
 
 int consolewidth = 80;
 int consoleheight = 50;
@@ -101,7 +102,7 @@ char instrpath[MAX_PATHNAME];
 char packedpath[MAX_PATHNAME];
 
 extern char *notename[];
-char *programname = "$VER: GoatTracker v2.77-L1.2";
+char *programname = "$VER: GoatTracker v2.77-L1.3";
 char specialnotenames[186];
 char scalatuningfilepath[MAX_PATHNAME];
 char tuningname[64];
@@ -142,7 +143,8 @@ char* usage[] = {
     "-wxx Set window scale factor (1 = no scaling, 2 to 4 = 2 to 4 times bigger window) DEFAULT=1",
     "-axx Set console width (>= 70) DEFAULT=80",
     "-bxx Set console height (>= 35) DEFAULT=50",
-    "-kxx Force compact layout (0 = no, 1 = yes) DEFAULT=0",
+    "-cxx Force compact layout (0 = no, 1 = yes) DEFAULT=0",
+    "-sxx Render scanlines (0 = no, 1 = yes) DEFAULT=0",
     "-N   Use NTSC timing",
     "-P   Use PAL timing (DEFAULT)",
     "-W   Write sound output to a file SIDAUDIO.RAW",
@@ -235,6 +237,7 @@ int main(int argc, char **argv)
     getparam(configfile, (unsigned *)&consolewidthwin);
     getparam(configfile, (unsigned *)&consoleheightwin);
     getparam(configfile, &forcecompact);
+    getparam(configfile, &scanlines);
     fclose(configfile);
   }
 
@@ -396,6 +399,10 @@ int main(int argc, char **argv)
 
         case 'c':
         sscanf(&argv[c][2], "%u", &forcecompact);
+        break;
+
+        case 's':
+        sscanf(&argv[c][2], "%u", &scanlines);
         break;
       }
     }
@@ -583,7 +590,8 @@ int main(int argc, char **argv)
                         ";Path to a Scala tuning file .scl\n%s\n\n"
                         ";Console columns (>= 70)\n%d\n\n"
                         ";Console rows (>= 24)\n%d\n\n"
-                        ";Force compact layout (0 = no, 1 = yes)\n%d\n\n",
+                        ";Force compact layout (0 = no, 1 = yes)\n%d\n\n"
+                        ";Render scanlines (0 = no, 1 = yes)\n%d\n\n",
     b,
     mr,
     hardsid,
@@ -626,7 +634,8 @@ int main(int argc, char **argv)
     scalatuningfilepath,
     consolewidthwin,
     consoleheightwin,
-    forcecompact);
+    forcecompact,
+    scanlines);
     fclose(configfile);
   }
 
