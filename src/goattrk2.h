@@ -93,7 +93,7 @@ extern unsigned forcecompact;
 extern unsigned scanlines;
 extern int consolewidthwin;
 extern int consoleheightwin;
-extern char custompalette[73];
+extern char custompalette[74];
 
 extern int consolewidth;
 extern int consoleheight;

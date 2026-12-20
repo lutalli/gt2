@@ -73,7 +73,7 @@ unsigned forcecompact = 0;
 unsigned scanlines = 0;
 int consolewidthwin = 80;
 int consoleheightwin = 50;
-char custompalette[73];
+char custompalette[74];
 
 int consolewidth = 80;
 int consoleheight = 50;
@@ -103,7 +103,7 @@ char instrpath[MAX_PATHNAME];
 char packedpath[MAX_PATHNAME];
 
 extern char *notename[];
-char *programname = "$VER: GoatTracker v2.77-L1.3";
+char *programname = "$VER: GoatTracker v2.77-L1.4";
 char specialnotenames[186];
 char scalatuningfilepath[MAX_PATHNAME];
 char tuningname[64];
