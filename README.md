@@ -4,7 +4,7 @@
 
 ## Summary
 
-This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goattracker2/). It introduces a more flexible interface, improved fullscreen rendering, simplified custom palette support and several other quality-of-life changes. The [Commodore 64](https://en.wikipedia.org/wiki/Commodore_64) font is used instead of [IBM VGA 8x16](https://int10h.org/oldschool-pc-fonts/fontlist/font?ibm_vga_8x16).
+This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goattracker2/). It introduces a more flexible interface, improved fullscreen rendering, more straightforward custom palette support and several other quality-of-life changes. The [Commodore 64](https://en.wikipedia.org/wiki/Commodore_64) font is used instead of [IBM VGA 8x16](https://int10h.org/oldschool-pc-fonts/fontlist/font?ibm_vga_8x16).
 
 ### New Command Line Options
 
@@ -15,6 +15,7 @@ This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goat
 | `-cxx` | Whether to force compact layout (`0` = no, `1` = yes) | `0` |
 | `-sxx` | Whether to render scanlines (`0` = no, `1` = yes) | `0` |
 | `-Xxx` | Window type (`0` = window, `1` = fullscreen, `2` = *adaptive fullscreen*) | `0` |
+| `-pxx` | Custom palette (`0` = default palette) | `0` |
 
 ### New Keybinds
 
@@ -73,11 +74,13 @@ rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:abcd
 ```
 
 - The `:` characters are only for readability. You can replace them with any other character you like, such as `,` or `|`.
-- The first 10 `rrggbb` values are **hexadecimal color codes** for all the colors used by the palette. They must be **written in lowercase**!
+- The first 10 `rrggbb` values are **hexadecimal color codes** for all the colors used by the palette. They must be **written in lowercase**.
 - The `abcd` value at the end defines the four color indices for **cursor flash**, in the given order.
   - For example, `0635` means that the cursor flash cycles through the `0`th, `6`th, `3`rd and `5`th colors from the palette.
   - If you set all four indices to the same value, such as `1111`, the cursor will stay at color `1`, i.e. will not flash.
   - In this representation, `1848` is the cursor flash cycle used by the original GoatTracker.
+
+> IMPORTANT: The colors will be converted to **6-bit per channel**!
 
 **Color Roles:**
 
