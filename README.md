@@ -1,10 +1,10 @@
-# GoatTracker v2.77-L1.3
+# GoatTracker v2.77-L1.4
 
 <p align="center"><img width="1280" height="900" alt="image" src="https://github.com/user-attachments/assets/14df324f-36db-464c-a051-c493ff2931ba" /></p>
 
 ## Summary
 
-This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goattracker2/). It introduces a more flexible interface, improved fullscreen rendering and several other quality-of-life changes. The [Commodore 64](https://en.wikipedia.org/wiki/Commodore_64) font is used instead of [IBM VGA 8x16](https://int10h.org/oldschool-pc-fonts/fontlist/font?ibm_vga_8x16).
+This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goattracker2/). It introduces a more flexible interface, improved fullscreen rendering, simplified custom palette support and several other quality-of-life changes. The [Commodore 64](https://en.wikipedia.org/wiki/Commodore_64) font is used instead of [IBM VGA 8x16](https://int10h.org/oldschool-pc-fonts/fontlist/font?ibm_vga_8x16).
 
 ### New Command Line Options
 
@@ -62,7 +62,39 @@ The scaling filter is also defaulted to nearest-neighbor instead of linear, ther
 
 In the original GoatTracker, characters will be rendered with scanlines if the scaling is set to 3x or 4x. This fork does not render scanlines by default. You can still turn on scanlines with `-s01`, and it will work with 2x scaling too.
 
-## General Changes
+## Custom Palette
+
+Although undocumented, the original GoatTracker 2.77 already has a built-in support for custom palettes. It will apply colors from a file named `custom.pal` in the starting directory, if the file exists. The file must use the JASC-PAL format with exactly 256 colors. However, GoatTracker only uses a subset of the first 16 colors and ignores all other colors.
+
+This fork makes custom palette much easier to define. Instead of a palette file, you can specify the whole palette as a string, using the command line option `-p<palette string>`. This string has the following format:
+
+```
+rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:abcd
+```
+
+- The `:` characters are only for readability. You can replace them with any other character you like, such as `,` or `|`.
+- The first 10 `rrggbb` values are **hexadecimal color codes** defining all colors used by the palette. They must be **written in lowercase**!
+- The `abcd` value at the end defines the four color indices for **cursor flash**, in the given order.
+  - For example, `0635` means that the cursor flash cycles through the 0th, 6th, 3rd and 5th colors from the palette.
+  - If you set all four indices to the same value, such as `1111`, the cursor will stay at color 1, i.e. will not flash.
+  - In this representation, `1848` is the cursor flash cycle of the original GoatTracker.
+
+**Color Roles:**
+
+| Color Index | Usage (not exhaustive) |
+| :---------: | :--------------------- |
+| Color `0`   | Background |
+| Color `1`   | Selection background<br />Top bar background |
+| Color `2`   | Muted channels |
+| Color `3`   | Notes & commands<br />Highlighted line numbers<br />w |
+| Color `4`   | Normal text |
+| Color `5`   | Editable text<br />Start position |
+| Color `6`   | Playing position |
+| Color `7`   | Titles & headings |
+| Color `8`   | Only used for cursor flash |
+| Color `9`   | Mouse cursor |
+
+## Other Changes
 
 - The mouse cursor is hidden after any key press (except <kbd>Alt</kbd>) and reappears as soon as the mouse is moved.
 - The pattern editor always automatically scrolls during a playback. There is no "non-following playback" anymore.
