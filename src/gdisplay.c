@@ -524,6 +524,8 @@ void printstatus(void)
     break;
   }
 
+  printtext(consolewidth - 7, consoleheight - MAX_CHN - 1, CTITLE, isplaying() ? "PLAYING" : "STOPPED");
+
   if (multiplier)
   {
     if (!ntsc)
@@ -548,9 +550,8 @@ void printstatus(void)
     chnpos--;
     if (chnpos < 0) chnpos = 0;
     if (chnrow > pattlen[chn[c].pattnum]) chnrow = pattlen[chn[c].pattnum];
-    if (chnrow >= 100) chnrow -= 100;
 
-    sprintf(textbuffer, "%03d/%02d",
+    sprintf(textbuffer, "%03d/%03d",
       chnpos,chnrow);
     printtext(consolewidth - 7, consoleheight - MAX_CHN + c, CEDIT, textbuffer);
   }
