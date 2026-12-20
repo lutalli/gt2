@@ -124,14 +124,14 @@ void applycustompalette(char *palette)
 
   for (c = 0; c < 10; c++) {
     gfx_palette[indices[c] * 3    ] =
-      ( (palette[c * 7    ] >= 'a' ? palette[c * 7    ] - 'a' : palette[c * 7    ] - '0') * 16 +
-        (palette[c * 7 + 1] >= 'a' ? palette[c * 7 + 1] - 'a' : palette[c * 7 + 1] - '0') );
+      ( (palette[c * 7    ] >= 'a' ? palette[c * 7    ] - 'W' : palette[c * 7    ] - '0') * 16 +
+        (palette[c * 7 + 1] >= 'a' ? palette[c * 7 + 1] - 'W' : palette[c * 7 + 1] - '0') ) / 4;
     gfx_palette[indices[c] * 3 + 1] =
-      ( (palette[c * 7 + 2] >= 'a' ? palette[c * 7 + 2] - 'a' : palette[c * 7 + 2] - '0') * 16 +
-        (palette[c * 7 + 3] >= 'a' ? palette[c * 7 + 3] - 'a' : palette[c * 7 + 3] - '0') );
+      ( (palette[c * 7 + 2] >= 'a' ? palette[c * 7 + 2] - 'W' : palette[c * 7 + 2] - '0') * 16 +
+        (palette[c * 7 + 3] >= 'a' ? palette[c * 7 + 3] - 'W' : palette[c * 7 + 3] - '0') ) / 4;
     gfx_palette[indices[c] * 3 + 2] =
-      ( (palette[c * 7 + 4] >= 'a' ? palette[c * 7 + 4] - 'a' : palette[c * 7 + 4] - '0') * 16 +
-        (palette[c * 7 + 5] >= 'a' ? palette[c * 7 + 5] - 'a' : palette[c * 7 + 5] - '0') );
+      ( (palette[c * 7 + 4] >= 'a' ? palette[c * 7 + 4] - 'W' : palette[c * 7 + 4] - '0') * 16 +
+        (palette[c * 7 + 5] >= 'a' ? palette[c * 7 + 5] - 'W' : palette[c * 7 + 5] - '0') ) / 4;
   }
 
   gfx_calcpalette(64, 0, 0, 0);
