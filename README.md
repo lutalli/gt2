@@ -102,6 +102,10 @@ rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:abcd
 - The pattern editor always automatically scrolls during a playback. There is no "non-following playback" anymore.
 - Text entries in file selector will scroll horizontally if the text exceeds the available space.
 - Outside text entries in file selector, long file and directory names are truncated with an ellipsis in the middle.
+- Auto-advance mode is now more explicitly indicated -- next to `OCTAVE N` -- instead of being indicated by the color of `JAM/EDITMODE`:
+  - `ADV   ON` means always auto-advance.
+  - `ADV  OFF` means never auto-advance.
+  - `ADV NOCT` means always auto-advance, except when entering the octave (only applicable in DMC note-entry mode).
 
 ## Font Stuff
 
