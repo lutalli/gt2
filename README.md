@@ -96,6 +96,19 @@ rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:abcd
 | Color `8`   | Cursor flash |
 | Color `9`   | Mouse cursor |
 
+**Examples:**
+
+| Name | Palette & Preview |
+| :--: | :---------------: |
+| Default | `0` |
+| | <img width="1120" height="630" alt="image" src="https://github.com/user-attachments/assets/7b4569ae-187f-44bf-a031-999e6adb7e47" /> |
+| [Catppuccin](https://catppuccin.com/palette) | `1e1e2e:313244:6c7086:89b4fa:cdd6f4:a6e3a1:f38ba8:cba6f7:f9e2af:b4befe:8365` |
+| | <img width="1120" height="630" alt="image" src="https://github.com/user-attachments/assets/2b0f18a9-2aae-4b1c-8ce2-ddc237b3c695" /> |
+| [Gruvbox](https://github.com/morhetz/gruvbox) | `282828:3c3836:a89984:458588:fbf1c7:d79921:98971a:b16286:cc241d:ebdbb2:8765` |
+| | <img width="1120" height="630" alt="image" src="https://github.com/user-attachments/assets/d85f74ad-e951-48f0-9564-9e7700c92cfa" /> |
+
+
+
 ## Other Changes
 
 - The mouse cursor is hidden after any key press (except <kbd>Alt</kbd>) and reappears as soon as the mouse is moved.
