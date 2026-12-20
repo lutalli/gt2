@@ -986,11 +986,12 @@ void mousecommands(void)
        && (mousex == (compact ? instrleft + 7 : instrleft + 12))
        && (mousey == 2) )
   {
-    if (mouseb & (MOUSEB_LEFT))
+    if (mouseb & MOUSEB_LEFT)
       if (epoctave < 7) epoctave++;
-    if (mouseb & (MOUSEB_RIGHT))
+    if (mouseb & MOUSEB_RIGHT)
       if (epoctave > 0) epoctave--;
   }
+
   if (    (!prevmouseb)
        && (mousex >= (compact ? instrleft     : instrleft + 5 ))
        && (mousex <= (compact ? instrleft + 7 : instrleft + 12))
@@ -998,6 +999,22 @@ void mousecommands(void)
   {
     recordmode ^= 1;
   }
+
+  if (    (!prevmouseb)
+       && (mousex >= (compact ? instrleft + 10 : instrleft + 25))
+       && (mousex <= (compact ? instrleft + 17 : instrleft + 32))
+       && (mousey == 2) )
+  {
+    if (mouseb & MOUSEB_LEFT) {
+      if (++autoadvance > 2) autoadvance = 0;
+      if (keypreset == KEY_TRACKER && autoadvance == 1) autoadvance = 2;
+    }
+    else if (mouseb & MOUSEB_RIGHT) {
+      if (--autoadvance < 0) autoadvance = 2;
+      if (keypreset == KEY_TRACKER && autoadvance == 1) autoadvance = 0;
+    }
+  }
+
   for (c = 0; c < MAX_CHN; c++)
     if ((!prevmouseb) && (mousey == consoleheight - MAX_CHN + c) && (mousex >= consolewidth - 7)) {
       mutechannel(c);
