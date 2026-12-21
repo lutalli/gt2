@@ -64,9 +64,7 @@ int initscreen(void)
 
   if (!SDL_getenv("SDL12COMPAT_SCALE_METHOD")) SDL_putenv("SDL12COMPAT_SCALE_METHOD=nearest");
 
-  if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER) < 0)
-    return 0;
-  win_openwindow("GoatTracker", NULL);
+  if (win_openwindow("GoatTracker", NULL) == BME_ERROR) return 0;
   win_setmousemode(MOUSE_ALWAYS_HIDDEN);
   initicon();
 
@@ -185,6 +183,8 @@ void closescreen(void)
   }
 
   gfxinitted = 0;
+
+  SDL_Quit();
 }
 
 void clearscreen(void)

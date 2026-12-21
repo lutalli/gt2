@@ -59,7 +59,6 @@ int win_openwindow(char *appname, char *icon)
         {
             return BME_ERROR;
         }
-        atexit(SDL_Quit);
         win_windowinitted = 1;
     }
 
