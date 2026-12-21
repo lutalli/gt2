@@ -388,23 +388,277 @@ void fliptoscreen(void)
           {
             e = *chptr++;
 
-            // I rewrote this part  using for-loops.
-            // The hard-coded way was probably slightly more performant for old hardware,
-            // but it doesn't matter for the purpose of this fork.
-
-            if (bigwindow >= 2 && scanlines) {
-              i = 1;
-              for (d = 0; d < bigwindow * 8; d++) *dptr++ = bgcolor;
+            switch (bigwindow)
+            {
+              case 1:
+              if (e & 128) *dptr++ = fgcolor;
+              else *dptr++ = bgcolor;
+              if (e & 64) *dptr++ = fgcolor;
+              else *dptr++ = bgcolor;
+              if (e & 32) *dptr++ = fgcolor;
+              else *dptr++ = bgcolor;
+              if (e & 16) *dptr++ = fgcolor;
+              else *dptr++ = bgcolor;
+              if (e & 8) *dptr++ = fgcolor;
+              else *dptr++ = bgcolor;
+              if (e & 4) *dptr++ = fgcolor;
+              else *dptr++ = bgcolor;
+              if (e & 2) *dptr++ = fgcolor;
+              else *dptr++ = bgcolor;
+              if (e & 1) *dptr++ = fgcolor;
+              else *dptr++ = bgcolor;
               dptr += gfx_screen->pitch - fontwidth;
-            }
-            else i = 0;
+              break;
 
-            for (; i < bigwindow; i++) {
-              for (d = 128; d >= 1; d /= 2)
-                if (e & d) for (j = 0; j < bigwindow; j++) *dptr++ = fgcolor;
-                else       for (j = 0; j < bigwindow; j++) *dptr++ = bgcolor;
-
+              case 2:
+              if (scanlines) {
+                *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor;
+              }
+              else {
+                if (e & 128) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 64) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 32) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 16) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 8) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 4) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 2) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 1) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
+              }
               dptr += gfx_screen->pitch - fontwidth;
+              if (e & 128) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 64) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 32) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 16) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 8) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 4) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 2) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 1) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
+              dptr += gfx_screen->pitch - fontwidth;
+              break;
+
+              case 3:
+              if (scanlines) {
+                *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
+              }
+              else {
+                if (e & 128) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 64) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 32) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 16) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 8) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 4) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 2) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 1) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              }
+              dptr += gfx_screen->pitch - fontwidth;
+              if (e & 128) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 64) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 32) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 16) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 8) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 4) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 2) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 1) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              dptr += gfx_screen->pitch - fontwidth;
+              if (e & 128) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 64) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 32) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 16) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 8) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 4) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 2) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              if (e & 1) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+              else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+              dptr += gfx_screen->pitch - fontwidth;
+              break;
+
+              case 4:
+              if (scanlines) {
+                *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
+                *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
+                dptr += gfx_screen->pitch - fontwidth;
+                if (e & 128) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 64) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 32) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 16) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 8) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 4) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 2) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 1) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                dptr += gfx_screen->pitch - fontwidth;
+                if (e & 128) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 64) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 32) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 16) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 8) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 4) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 2) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 1) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                dptr += gfx_screen->pitch - fontwidth;
+                if (e & 128) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 64) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 32) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 16) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 8) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 4) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 2) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 1) {*dptr++ = bgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                dptr += gfx_screen->pitch - fontwidth;
+              }
+              else {
+                if (e & 128) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 64) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 32) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 16) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 8) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 4) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 2) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 1) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                dptr += gfx_screen->pitch - fontwidth;
+                if (e & 128) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 64) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 32) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 16) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 8) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 4) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 2) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 1) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                dptr += gfx_screen->pitch - fontwidth;
+                if (e & 128) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 64) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 32) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 16) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 8) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 4) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 2) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 1) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                dptr += gfx_screen->pitch - fontwidth;
+                if (e & 128) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 64) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 32) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 16) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 8) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 4) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 2) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                if (e & 1) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
+                else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
+                dptr += gfx_screen->pitch - fontwidth;
+              }
+              break;
             }
           }
         }
