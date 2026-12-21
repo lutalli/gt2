@@ -1,4 +1,4 @@
-# GoatTracker v2.77-L1.4
+# GoatTracker v2.77-L1.5
 
 <p align="center"><img width="1280" height="900" alt="image" src="https://github.com/user-attachments/assets/14df324f-36db-464c-a051-c493ff2931ba" /></p>
 
