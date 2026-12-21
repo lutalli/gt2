@@ -1,6 +1,6 @@
 # GoatTracker v2.77-L1.5
 
-<p align="center"><img width="1280" height="900" alt="image" src="https://github.com/user-attachments/assets/14df324f-36db-464c-a051-c493ff2931ba" /></p>
+<img width="1280" height="900" alt="image" src="https://github.com/user-attachments/assets/9ebb6857-5dac-4738-862c-66b96125173e" />
 
 ## Summary
 
