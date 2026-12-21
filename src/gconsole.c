@@ -120,7 +120,7 @@ int initscreen(void)
 void applycustompalette(char *palette)
 {
   int c;
-  int indices[10] = { 0, 1, 3, 7, 8, 10, 12, 15, 2, 255 };
+  int indices[10] = { 0, 1, 8, 7, 15, 10, 3, 12, 2, 255 };
 
   for (c = 0; c < 10; c++) {
     gfx_palette[indices[c] * 3    ] =
