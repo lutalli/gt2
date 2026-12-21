@@ -117,6 +117,7 @@ rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:abcd
   - `ADV   ON` means always auto-advance.
   - `ADV  OFF` means never auto-advance.
   - `ADV NOCT` means always auto-advance, except when entering the octave (only applicable in DMC note-entry mode).
+- Fix segmentation fault on exit if the program is in fullscreen (hopefully this is done in the right way).
 
 ## Font Stuff
 
