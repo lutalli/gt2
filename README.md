@@ -9,7 +9,7 @@ This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goat
 ### New Command Line Options
 
 | Option | Description | Default |
-| :----: | :---------: | :-----: |
+| :----: | :---------- | :-----: |
 | `-axx` | Set console width (minimum: `70`) | `80` |
 | `-bxx` | Set console height (minimum: `35`) | `50` |
 | `-cxx` | Whether to force compact layout (`0` = no, `1` = yes) | `0` |
@@ -101,11 +101,11 @@ rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:abcd
 | Name | Palette & Preview |
 | :--: | :---------------: |
 | Default | `0` |
-| | <img width="1120" height="630" alt="image" src="https://github.com/user-attachments/assets/7b4569ae-187f-44bf-a031-999e6adb7e47" /> |
+| | <img width="1120" height="630" alt="image" src="https://github.com/user-attachments/assets/3718418a-05ff-4a88-a950-caa20f85df36" /> |
 | [Catppuccin](https://catppuccin.com/palette) | `1e1e2e:313244:cdd6f4:89b4fa:cba6f7:a6e3a1:6c7086:f38ba8:f9e2af:b4befe:8765` |
-| | <img width="1120" height="630" alt="image" src="https://github.com/user-attachments/assets/2b0f18a9-2aae-4b1c-8ce2-ddc237b3c695" /> |
-| [Gruvbox](https://github.com/morhetz/gruvbox) | `282828:3c3836:fbf1c7:458588:b16286:d79921:a89984:98971a:cc241d:ebdbb2:8635` |
-| | <img width="1120" height="630" alt="image" src="https://github.com/user-attachments/assets/d85f74ad-e951-48f0-9564-9e7700c92cfa" /> |
+| | <img width="1120" height="630" alt="image" src="https://github.com/user-attachments/assets/1f15700b-c33e-4e61-b999-eed3b148e243" /> |
+| [Gruvbox](https://github.com/morhetz/gruvbox) | `282828:3c3836:fbf1c7:458588:b16286:d79921:a89984:98971a:cc241d:ebdbb2:8345` |
+| | <img width="1120" height="630" alt="image" src="https://github.com/user-attachments/assets/e6835bda-200e-4ed1-9dce-353a98682835" /> |
 
 ## Other Changes
 
