@@ -66,6 +66,9 @@ void onlinehelp(int standalone,int context)
     "",
     "     SHIFT+ESC  Optimize musicdata, or clear musicdata and set default",
     "                pattern length",
+    "",
+    "    (HOLD) ALT  Toggle menu",
+    "",
     "           ESC  Exit program",
     NULL
   };
@@ -117,7 +120,6 @@ void onlinehelp(int standalone,int context)
     "                for portamento or vibrato",
     "",
     "       SHIFT+Z  Cycle autoadvance-mode",
-    "                (The \"jam/editmode\" label will change color)",
     "",
     "       SHIFT+1  Mute channel 1",
     "       SHIFT+2  Mute channel 2",
