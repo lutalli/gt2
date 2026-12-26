@@ -1293,7 +1293,7 @@ void generalcommands(void)
     break;
 
     case KEY_D:
-    if (shiftpressed) {
+    if (ctrlpressed) {
       epmarkchn = -1;
       etmarknum = -1;
       esmarkchn = -1;
