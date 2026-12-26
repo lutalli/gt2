@@ -35,7 +35,7 @@ void getkey(void);
 
 #ifndef GCONSOLE_C
 extern bool hidemouse, hidemousenow;
-extern int key, rawkey, shiftpressed, altpressed, cursorflashdelay;
+extern int key, rawkey, shiftpressed, ctrlpressed, altpressed, cursorflashdelay;
 extern int mouseb, prevmouseb;
 extern int mouseheld;
 extern int mousex, mousey;

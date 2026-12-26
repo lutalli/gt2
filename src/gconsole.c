@@ -16,6 +16,7 @@ unsigned char *chardata = NULL;
 int key = 0;
 int rawkey = 0;
 int shiftpressed = 0;
+int ctrlpressed = 0;
 int altpressed = 0;
 int cursorflashdelay = 0;
 int mouseb = 0;
@@ -730,12 +731,9 @@ void getkey(void)
     }
   }
 
-  shiftpressed =    win_keystate[KEY_LEFTSHIFT]
-                 || win_keystate[KEY_RIGHTSHIFT]
-                 || win_keystate[KEY_LEFTCTRL]
-                 || win_keystate[KEY_RIGHTCTRL];
-
-  altpressed = win_keystate[KEY_ALT];
+  shiftpressed = win_keystate[KEY_LEFTSHIFT] || win_keystate[KEY_RIGHTSHIFT];
+  ctrlpressed  = win_keystate[KEY_LEFTCTRL]  || win_keystate[KEY_RIGHTCTRL];
+  altpressed   = win_keystate[KEY_ALT];
 
   if (rawkey == SDLK_KP_ENTER)
   {
