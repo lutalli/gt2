@@ -870,10 +870,13 @@ void patterncommands(void)
     }
     break;
 
+    case KEY_ESC:
+    if (!ctrlpressed && !shiftpressed)
+        recordmode ^= 1;
+    break;
+
     case KEY_SPACE:
-    if (!shiftpressed)
-      recordmode ^= 1;
-    else
+    if (shiftpressed)
     {
       if (lastsonginit != PLAY_PATTERN)
       {

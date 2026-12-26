@@ -69,7 +69,7 @@ void onlinehelp(int standalone,int context)
     "",
     "    (HOLD) ALT  Toggle menu",
     "",
-    "           ESC  Exit program",
+    "      CTRL+ESC  Exit program",
     NULL
   };
 
@@ -77,7 +77,7 @@ void onlinehelp(int standalone,int context)
     "          -  +  Select instrument",
     "          /  *  Select octave",
     "          <  >  Select pattern",
-    "         SPACE  Switch between jam/editmode",
+    "           ESC  Switch between jam/editmode",
     "           TAB  Select next channel",
     "     SHIFT+TAB  Select previous channel",
     "   SHIFT+SPACE  Play from cursor pos",

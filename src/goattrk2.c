@@ -1187,9 +1187,9 @@ void generalcommands(void)
   switch(rawkey)
   {
     case KEY_ESC:
-    if (!shiftpressed)
+    if (ctrlpressed)
       quit();
-    else
+    else if (shiftpressed)
       clear();
     break;
 
