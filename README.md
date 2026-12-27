@@ -21,41 +21,40 @@ This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goat
 
 **Important change:** <kbd>Shift</kbd> and <kbd>Ctrl</kbd> are no longer equivalent!
 
-| Key | Action | Place |
-| :-: | :----: | :---: |
-| <kbd>Ctrl</kbd>+<kbd>Esc</kbd> | Quit | Main Screen |
-| <kbd>Ctrl</kbd>+<kbd>O</kbd> | Load song/instrument | Main Screen |
-| <kbd>Ctrl</kbd>+<kbd>S</kbd> | Save song/instrument | Main Screen |
-| <kbd>Ctrl</kbd>+<kbd>M</kbd> | Merge-load song | Main Screen |
-| <kbd>Shift</kbd>+<kbd>Esc</kbd> | Optimize music data | Main Screen |
-| <kbd>Ctrl</kbd>+<kbd>D</kbd> | Clear all selections on the screen | Main Screen |
-| Hold <kbd>Alt</kbd> | Toggle menu options | Main Screen |
-| (<kbd>Shift</kbd>+)<kbd>\`</kbd> | Switch editing mode<br />(song name editor is skipped) | Main Screen |
-| <kbd>-</kbd> <kbd>=</kbd> | Select octave | Main Screen |
-| <kbd>[</kbd> <kbd>]</kbd> | Select instrument | Main Screen<br />(except Song Editor) |
-| <kbd>;</kbd> <kbd>'</kbd> | Move start position | Main Screen |
-| <kbd>Ctrl</kbd>+<kbd>A</kbd> | Mark all | Pattern Editor<br />Song Editor |
-| <kbd>Ctrl</kbd>+<kbd>X</kbd> | Cut | Main Screen |
-| <kbd>Ctrl</kbd>+<kbd>C</kbd> | Copy | Main Screen |
-| <kbd>Ctrl</kbd>+<kbd>V</kbd> | Paste | Main Screen |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> | Smart paste instrument | Instrument Editor |
-| <kbd>\<</kbd> <kbd>\></kbd> | Select pattern | Pattern Editor |
-| <kbd>Esc</kbd> | Toggle EDIT/JAM mode | Pattern Editor |
-| <kbd>Space</kbd> | Play current patterns / Stop playback | Pattern Editor |
-| <kbd>Shift</kbd>+<kbd>Space</kbd> | Play from startposition | Pattern Editor |
-| <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Play from beginning | Pattern Editor |
-| (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch channel | Pattern Editor |
-| <kbd>A</kbd> | Insert `---` (keyoff) | Pattern Editor<br />(except in DMC mode) |
-| <kbd>Shift</kbd>+<kbd>A</kbd> | Insert `+++` (keyon) | Pattern Editor<br />(except in DMC mode) |
-| (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Go to next/previous position | Song Editor |
-| <kbd>Ctrl</kbd>+<kbd>Left</kbd> <kbd>Right</kbd> | Fast navigation | Song Editor |
-| <kbd>\<</kbd> <kbd>\></kbd> | Select subtune | Song Editor |
-| (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch instrument | Instrument Editor |
-| (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch table | Table Editor |
-| <kbd>Tab</kbd> | Toggle context | Online Help |
-| <kbd>Ctrl</kbd>+<kbd>Up</kbd>/<kbd>Down</kbd> | Fast scroll | Online Help |
-| <kbd>F12</kbd> or <kbd>Esc</kbd> | Exit help | Online Help |
-| Left / Right Click | Switch multiplier | Main Screen<br />Top Right |
+| Context | Key | Action |
+| :-----: | :-: | :----: |
+| General | <kbd>Ctrl</kbd>+<kbd>Esc</kbd> | Quit |
+| General | <kbd>Ctrl</kbd>+<kbd>O</kbd> | Load song/instrument |
+| General | <kbd>Ctrl</kbd>+<kbd>S</kbd> | Save song/instrument |
+| General | <kbd>Ctrl</kbd>+<kbd>M</kbd> | Merge-load song |
+| General | <kbd>Shift</kbd>+<kbd>Esc</kbd> | Optimize music data |
+| General | <kbd>Ctrl</kbd>+<kbd>D</kbd> | Clear all selections on the screen |
+| General | Hold <kbd>Alt</kbd> | Toggle menu options |
+| General | (<kbd>Shift</kbd>+)<kbd>\`</kbd> | Switch editing mode<br />(song name editor is skipped) |
+| General | <kbd>-</kbd> <kbd>=</kbd> | Select octave |
+| General | <kbd>;</kbd> <kbd>'</kbd> | Move start position |
+| General | <kbd>Ctrl</kbd>+<kbd>X</kbd> | Cut |
+| General | <kbd>Ctrl</kbd>+<kbd>C</kbd> | Copy |
+| General | <kbd>Ctrl</kbd>+<kbd>V</kbd> | Paste |
+| Instrument Editor | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> | Smart paste instrument |
+| Instrument Editor | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch instrument |
+| Pattern Editor<br />Song Editor | <kbd>Ctrl</kbd>+<kbd>A</kbd> | Mark all |
+| General<br />(except Song Editor) | <kbd>[</kbd> <kbd>]</kbd> | Select instrument |
+| Pattern Editor | <kbd>\<</kbd> <kbd>\></kbd> | Select pattern |
+| Pattern Editor | <kbd>Esc</kbd> | Toggle EDIT/JAM mode |
+| Pattern Editor | <kbd>Space</kbd> | Play current patterns / Stop playback |
+| Pattern Editor | <kbd>Shift</kbd>+<kbd>Space</kbd> | Play from startposition |
+| Pattern Editor | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Play from beginning |
+| Pattern Editor | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch channel |
+| Pattern Editor<br />(except in DMC mode) | <kbd>A</kbd> | Insert `---` (keyoff) |
+| Pattern Editor<br />(except in DMC mode) | <kbd>Shift</kbd>+<kbd>A</kbd> | Insert `+++` (keyon) |
+| Song Editor | <kbd>\<</kbd> <kbd>\></kbd> | Select subtune |
+| Song Editor | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Go to next/previous position |
+| Song Editor | <kbd>Ctrl</kbd>+<kbd>←</kbd> <kbd>→</kbd> | Fast navigation |
+| Table Editor | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch table |
+| Online Help | <kbd>Tab</kbd> | Toggle context |
+| Online Help | <kbd>Ctrl</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> | Fast scroll |
+| Online Help | <kbd>F12</kbd> or <kbd>Esc</kbd> | Exit help |
 
 ## Flexible Interface
 
