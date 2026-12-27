@@ -483,12 +483,15 @@ int main(int argc, char **argv)
 
   compact = forcecompact || (consolewidth <= pattcolumns + 38);
 
-  if (compact) {
+  if (compact)
+  {
     pattleft         = (consolewidth - pattcolumns - 19) / 2;
     visibletablerows = (consoleheight - MAX_CHN - 17) / 2;
     instrtop         = consoleheight - MAX_CHN - 2 * visibletablerows - 12;
     instrlabelw      = 6;
-  } else {
+  }
+  else
+  {
     pattleft         = (consolewidth - pattcolumns - 38) / 2;
     visibletablerows = consoleheight - MAX_CHN - 16;
     instrtop         = 6;
@@ -502,13 +505,17 @@ int main(int argc, char **argv)
   fileselleft      = (consolewidth  - FILESEL_WIDTH ) / 2;
   fileseltop       = (consoleheight - FILESEL_HEIGHT) / 2;
 
-  if (compact) {
+  if (compact)
+  {
     tablesleft[0] = tablesleft[2] = instrleft;
     tablesleft[1] = tablesleft[3] = instrleft + 10;
     tablestop [0] = tablestop [1] = instrtop + 8;
     tablestop [2] = tablestop [3] = instrtop + 10 + visibletablerows;
-  } else {
-    for (int c = 0; c < MAX_TABLES; c++) {
+  }
+  else
+  {
+    for (int c = 0; c < MAX_TABLES; c++)
+    {
       tablesleft[c] = instrleft + 10 * c;
       tablestop [c] = instrtop + 8;
     }
@@ -661,7 +668,8 @@ void waitkey(void)
   {
     displayupdate();
     getkey();
-    if ((rawkey) || (key)) {
+    if (rawkey || key)
+    {
       if (!hidemouse && rawkey != KEY_ALT) hidemouse = hidemousenow = true;
       break;
     }
@@ -677,7 +685,8 @@ void waitkeymouse(void)
   {
     displayupdate();
     getkey();
-    if ((rawkey) || (key)) {
+    if (rawkey || key)
+    {
       if (!hidemouse && rawkey != KEY_ALT) hidemouse = hidemousenow = true;
       break;
     }
@@ -694,7 +703,8 @@ void waitkeymousenoupdate(void)
   {
     fliptoscreen();
     getkey();
-    if ((rawkey) || (key)) {
+    if (rawkey || key)
+    {
       if (!hidemouse && rawkey != KEY_ALT) hidemouse = hidemousenow = true;
       break;
     }
@@ -711,11 +721,12 @@ void waitkeynoupdate(void)
   {
     fliptoscreen();
     getkey();
-    if ((rawkey) || (key)) {
+    if (rawkey || key)
+    {
       if (!hidemouse && rawkey != KEY_ALT) hidemouse = hidemousenow = true;
       break;
     }
-    if ((mouseb) && (!prevmouseb)) break;
+    if (mouseb && !prevmouseb) break;
     if (win_quitted) break;
   }
 }
@@ -835,9 +846,10 @@ void mousecommands(void)
         }
         else
         {
-            if (mouseb & MOUSEB_LEFT) {
-              if (mousey == 6)                        eppos--;
-              else if (mousey == 7 + visiblepattrows) eppos++;
+          if (mouseb & MOUSEB_LEFT)
+          {
+            if      (mousey == 6)                   eppos--;
+            else if (mousey == 7 + visiblepattrows) eppos++;
           }
         }
         if (eppos < 0) eppos = 0;
@@ -1006,18 +1018,21 @@ void mousecommands(void)
        && (mousex <= (compact ? instrleft + 17 : instrleft + 32))
        && (mousey == 2) )
   {
-    if (mouseb & MOUSEB_LEFT) {
+    if (mouseb & MOUSEB_LEFT)
+    {
       if (++autoadvance > 2) autoadvance = 0;
       if (keypreset == KEY_TRACKER && autoadvance == 1) autoadvance = 2;
     }
-    else if (mouseb & MOUSEB_RIGHT) {
+    else if (mouseb & MOUSEB_RIGHT)
+    {
       if (--autoadvance < 0) autoadvance = 2;
       if (keypreset == KEY_TRACKER && autoadvance == 1) autoadvance = 0;
     }
   }
 
   for (c = 0; c < MAX_CHN; c++)
-    if ((!prevmouseb) && (mousey == consoleheight - MAX_CHN + c) && (mousex >= consolewidth - 7)) {
+    if ((!prevmouseb) && (mousey == consoleheight - MAX_CHN + c) && (mousex >= consolewidth - 7))
+    {
       mutechannel(c);
       break;
     }
@@ -1027,7 +1042,8 @@ void mousecommands(void)
   {
     if ((mousey == 0) && (!prevmouseb))
     {
-      if (mouseb == MOUSEB_LEFT) {
+      if (mouseb == MOUSEB_LEFT)
+      {
         if (mousex == consolewidth - 42)
           etlock ^= 1;
 
@@ -1040,12 +1056,14 @@ void mousecommands(void)
         if ((mousex >= consolewidth - 34) && (mousex <= consolewidth - 33))
           optimizerealtime ^= 1;
 
-        if ((mousex >= consolewidth - 31) && (mousex <= consolewidth - 28)) {
+        if ((mousex >= consolewidth - 31) && (mousex <= consolewidth - 28))
+        {
           ntsc ^= 1;
           sound_init(b, mr, writer, hardsid, sidmodel, ntsc, multiplier, catweasel, interpolate, customclockrate);
         }
 
-        if ((mousex >= consolewidth - 26) && (mousex <= consolewidth - 23)) {
+        if ((mousex >= consolewidth - 26) && (mousex <= consolewidth - 23))
+        {
           sidmodel ^= 1;
           sound_init(b, mr, writer, hardsid, sidmodel, ntsc, multiplier, catweasel, interpolate, customclockrate);
         }
@@ -1056,7 +1074,9 @@ void mousecommands(void)
         if ((mousex >= consolewidth - 13) && (mousex <= consolewidth - 10))
           nextmultiplier();
 
-      } else if (mouseb == MOUSEB_RIGHT) {
+      }
+      else if (mouseb == MOUSEB_RIGHT)
+      {
         if ((mousex >= consolewidth - 13) && (mousex <= consolewidth - 10))
           prevmultiplier();
       }
@@ -1220,10 +1240,12 @@ void generalcommands(void)
     case KEY_APOST2:
     // If we are not editing song info or instrument name
     if (    (editmode != EDIT_NAMES)
-         && !(editmode == EDIT_INSTRUMENT && eipos == 9) ) {
+         && !(editmode == EDIT_INSTRUMENT && eipos == 9) )
+    {
       if (!shiftpressed) editmode++;
-      else editmode--;
-      if (editmode > EDIT_TABLES) editmode = EDIT_PATTERN;
+      else               editmode--;
+
+      if (editmode > EDIT_TABLES)  editmode = EDIT_PATTERN;
       if (editmode < EDIT_PATTERN) editmode = EDIT_TABLES;
     }
     break;
@@ -1293,7 +1315,8 @@ void generalcommands(void)
     break;
 
     case KEY_D:
-    if (ctrlpressed) {
+    if (ctrlpressed)
+    {
       epmarkchn = -1;
       etmarknum = -1;
       esmarkchn = -1;

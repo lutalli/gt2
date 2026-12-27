@@ -514,7 +514,8 @@ void relocator(void)
   clearscreen();
   printblankc(0, 0, 15+16, consolewidth);
   printtext(consolewidth - 16, 0, 15+16, "Packer/Relocator");
-  if (strlen(loadedsongfilename)) {
+  if (strlen(loadedsongfilename))
+  {
     sprintf(textbuffer, "%s", loadedsongfilename);
     truncateel(textbuffer, 25);
   }

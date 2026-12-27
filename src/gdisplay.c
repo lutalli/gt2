@@ -55,7 +55,8 @@ void printstatus(void)
   {
     if (!strlen(loadedsongfilename))
       sprintf(textbuffer, "%s", programname);
-    else {
+    else
+    {
       sprintf(textbuffer, "%s", loadedsongfilename);
       truncateel(textbuffer, 25);
     }
@@ -319,7 +320,8 @@ void printstatus(void)
     }
   }
 
-  if (compact) {
+  if (compact)
+  {
     sprintf(textbuffer, "%02X:%-16s", einum, instr[einum].name);
     printtext(instrleft, instrtop, CTITLE, textbuffer);
 
@@ -358,7 +360,9 @@ void printstatus(void)
     sprintf(textbuffer, "FFW   %02X", instr[einum].firstwave);
     if (eipos == 8) color = CEDIT; else color = CNORMAL;
     printtext(instrleft + 10, instrtop + 4, color, textbuffer);
-  } else {
+  }
+  else
+  {
     sprintf(textbuffer, "INSTRUMENT NUM. %02X  %-16s", einum, instr[einum].name);
     printtext(instrleft, instrtop, CTITLE, textbuffer);
 
@@ -411,23 +415,29 @@ void printstatus(void)
     }
   }
 
-  if (compact) {
+  if (compact)
+  {
     sprintf(textbuffer, "WAVE TBL  PULSETBL");
     printtext(instrleft, instrtop + 7, CTITLE, textbuffer);
     sprintf(textbuffer, "FILTRTBL  SPEEDTBL");
     printtext(instrleft, instrtop + visibletablerows + 9, CTITLE, textbuffer);
-  } else {
+  }
+  else
+  {
     sprintf(textbuffer, "WAVE TBL  PULSETBL  FILTRTBL  SPEEDTBL");
     printtext(instrleft, instrtop + 7, CTITLE, textbuffer);
   }
 
   for (c = 0; c < MAX_TABLES; c++)
   {
-    if (compact) {
+    if (compact)
+    {
       tx = instrleft + 10 * (c % 2);
       if (c <= 1) ty = instrtop + 7;
       else        ty = instrtop + visibletablerows + 9;
-    } else {
+    }
+    else
+    {
       tx = instrleft + 10 * c;
       ty = 13;
     }

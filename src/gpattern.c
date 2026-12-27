@@ -894,7 +894,8 @@ void patterncommands(void)
       }
       else initsongpos(esnum, PLAY_PATTERN, eppos);
     }
-    else {
+    else
+    {
       if (isplaying()) stopsong();
       else             initsong(esnum, PLAY_PATTERN);
     }

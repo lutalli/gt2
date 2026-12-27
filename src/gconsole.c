@@ -72,9 +72,11 @@ int initscreen(void)
   // Calculate console dimensions
   consolewidth  = consolewidthwin;
   consoleheight = consoleheightwin;
-  if (win_fullscreen == 2) {
+  if (win_fullscreen == 2)
+  {
     const SDL_VideoInfo *videoinfo = SDL_GetVideoInfo();
-    if (videoinfo) {
+    if (videoinfo)
+    {
       consolewidth  = videoinfo->current_w / fontwidth;
       consoleheight = videoinfo->current_h / fontheight;
     }
@@ -121,7 +123,8 @@ void applycustompalette(char *palette)
   int c;
   int indices[10] = { 0, 1, 8, 7, 15, 10, 3, 12, 2, 255 };
 
-  for (c = 0; c < 10; c++) {
+  for (c = 0; c < 10; c++)
+  {
     gfx_palette[indices[c] * 3    ] =
       ( (palette[c * 7    ] >= 'a' ? palette[c * 7    ] - 'W' : palette[c * 7    ] - '0') * 16 +
         (palette[c * 7 + 1] >= 'a' ? palette[c * 7 + 1] - 'W' : palette[c * 7 + 1] - '0') ) / 4;
@@ -412,7 +415,8 @@ void fliptoscreen(void)
               break;
 
               case 2:
-              if (scanlines) {
+              if (scanlines)
+              {
                 *dptr++ = bgcolor; *dptr++ = bgcolor;
                 *dptr++ = bgcolor; *dptr++ = bgcolor;
                 *dptr++ = bgcolor; *dptr++ = bgcolor;
@@ -422,7 +426,8 @@ void fliptoscreen(void)
                 *dptr++ = bgcolor; *dptr++ = bgcolor;
                 *dptr++ = bgcolor; *dptr++ = bgcolor;
               }
-              else {
+              else
+              {
                 if (e & 128) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
                 else {*dptr++ = bgcolor; *dptr++ = bgcolor;}
                 if (e & 64) {*dptr++ = fgcolor; *dptr++ = fgcolor;}
@@ -461,7 +466,8 @@ void fliptoscreen(void)
               break;
 
               case 3:
-              if (scanlines) {
+              if (scanlines)
+              {
                 *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
                 *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
                 *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
@@ -471,7 +477,8 @@ void fliptoscreen(void)
                 *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
                 *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
               }
-              else {
+              else
+              {
                 if (e & 128) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
                 else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
                 if (e & 64) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
@@ -527,7 +534,8 @@ void fliptoscreen(void)
               break;
 
               case 4:
-              if (scanlines) {
+              if (scanlines)
+              {
                 *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
                 *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
                 *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;
@@ -589,7 +597,8 @@ void fliptoscreen(void)
                 else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
                 dptr += gfx_screen->pitch - fontwidth;
               }
-              else {
+              else
+              {
                 if (e & 128) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
                 else {*dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor; *dptr++ = bgcolor;}
                 if (e & 64) {*dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor; *dptr++ = fgcolor;}
