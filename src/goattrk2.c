@@ -1178,7 +1178,7 @@ void generalcommands(void)
     rewindsong();
     break;
 
-    case ':':
+    case '\'':
     for (c = 0; c < MAX_CHN; c++)
     {
       if (espos[c] < songlen[esnum][c]-1)

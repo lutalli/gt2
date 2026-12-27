@@ -33,6 +33,7 @@ This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goat
 | (<kbd>Shift</kbd>+)<kbd>\`</kbd> | Switch editing mode<br />(song name editor is skipped) | Main Screen |
 | <kbd>-</kbd> <kbd>=</kbd> | Select octave | Main Screen |
 | <kbd>[</kbd> <kbd>]</kbd> | Select instrument | Main Screen<br />(except Song Editor) |
+| <kbd>;</kbd> <kbd>'</kbd> | Move start position | Main Screen |
 | <kbd>Esc</kbd> | Toggle EDIT/JAM mode | Pattern Editor |
 | <kbd>Space</kbd> | Loop current patterns / Stop playback | Pattern Editor |
 | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Play from beginning | Pattern Editor |
