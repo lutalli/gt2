@@ -135,6 +135,7 @@ void onlinehelp(int standalone,int context)
     "",
     "    PGUP  PGDN  Fast navigation",
     "      CTRL+" STR_LEFT " " STR_RIGHT,
+    "",
     "          <  >  Select subtune",
     "          -  +  Insert transpose down/up command",
     "                (shown as -/+ in the orderlist)",
