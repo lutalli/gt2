@@ -94,7 +94,7 @@ void orderlistcommands(void)
 
   switch(key)
   {
-    case 'R':
+    case 'r':
     if (eseditpos < songlen[esnum][eschn])
     {
       songorder[esnum][eschn][eseditpos] = REPEAT + 0x01;
@@ -157,7 +157,7 @@ void orderlistcommands(void)
     break;
 
     case KEY_X:
-    if (shiftpressed)
+    if (ctrlpressed)
     {
       if (esmarkchn != -1)
       {
@@ -191,7 +191,7 @@ void orderlistcommands(void)
     break;
 
     case KEY_C:
-    if (shiftpressed)
+    if (ctrlpressed)
     {
       if (esmarkchn != -1)
       {
@@ -220,10 +220,10 @@ void orderlistcommands(void)
     break;
 
     case KEY_V:
-    if (shiftpressed)
+    if (ctrlpressed)
     {
       int oldlen = songlen[esnum][eschn];
-      
+
       if (eseditpos < songlen[esnum][eschn])
       {
         for (c = trackcopyrows-1; c >= 0; c--)
@@ -239,8 +239,8 @@ void orderlistcommands(void)
     }
     break;
 
-    case KEY_L:
-    if (shiftpressed)
+    case KEY_A:
+    if (ctrlpressed)
     {
       if (esmarkchn == -1)
       {

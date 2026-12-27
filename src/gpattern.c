@@ -537,6 +537,16 @@ void patterncommands(void)
         }
       }
     }
+    else if (ctrlpressed)
+    {
+      if (epmarkchn == -1)
+      {
+        epmarkchn = epchn;
+        epmarkstart = 0;
+        epmarkend = pattlen[epnum[epchn]]-1;
+      }
+      else epmarkchn = -1;
+    }
     break;
 
     case KEY_W:
@@ -703,22 +713,9 @@ void patterncommands(void)
     }
     break;
 
-    case KEY_L:
-    if (shiftpressed)
-    {
-      if (epmarkchn == -1)
-      {
-        epmarkchn = epchn;
-        epmarkstart = 0;
-        epmarkend = pattlen[epnum[epchn]]-1;
-      }
-      else epmarkchn = -1;
-    }
-    break;
-
     case KEY_C:
     case KEY_X:
-    if (shiftpressed)
+    if (ctrlpressed)
     {
       if (epmarkchn != -1)
       {
@@ -790,7 +787,7 @@ void patterncommands(void)
     break;
 
     case KEY_V:
-    if ((shiftpressed) && (patterncopyrows))
+    if (ctrlpressed && patterncopyrows)
     {
       for (c = 0; c < patterncopyrows; c++)
       {

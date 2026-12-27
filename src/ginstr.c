@@ -27,7 +27,7 @@ void instrumentcommands(void)
     break;
 
     case KEY_X:
-    if ((einum) && (shiftpressed) && (eipos < 9))
+    if ((einum) && (ctrlpressed) && (eipos < 9))
     {
       cutinstr = einum;
       memcpy(&instrcopybuffer, &instr[einum], sizeof(INSTR));
@@ -36,33 +36,33 @@ void instrumentcommands(void)
     break;
 
     case KEY_C:
-    if ((einum) && (shiftpressed) && (eipos < 9))
+    if ((einum) && (ctrlpressed) && (eipos < 9))
     {
       cutinstr = -1;
       memcpy(&instrcopybuffer, &instr[einum], sizeof(INSTR));
     }
     break;
 
-    case KEY_S:
-    if ((einum) && (shiftpressed) && (eipos < 9))
+    case KEY_V:
+    if ((einum) && (ctrlpressed) && (eipos < 9))
     {
-      memcpy(&instr[einum], &instrcopybuffer, sizeof(INSTR));
-      if (cutinstr != -1)
+      if (shiftpressed)
       {
-        int c, d;
-        for (c = 0; c < MAX_PATT; c++)
+        memcpy(&instr[einum], &instrcopybuffer, sizeof(INSTR));
+        if (cutinstr != -1)
         {
-          for (d = 0; d < pattlen[c]; d++)
-            if (pattern[c][d*4+1] == cutinstr) pattern[c][d*4+1] = einum;
+          int c, d;
+          for (c = 0; c < MAX_PATT; c++)
+          {
+            for (d = 0; d < pattlen[c]; d++)
+              if (pattern[c][d*4+1] == cutinstr) pattern[c][d*4+1] = einum;
+          }
         }
       }
-    }
-    break;
-
-    case KEY_V:
-    if ((einum) && (shiftpressed) && (eipos < 9))
-    {
-      memcpy(&instr[einum], &instrcopybuffer, sizeof(INSTR));
+      else
+      {
+        memcpy(&instr[einum], &instrcopybuffer, sizeof(INSTR));
+      }
     }
     break;
 

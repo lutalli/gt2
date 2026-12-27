@@ -34,6 +34,11 @@ This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goat
 | <kbd>-</kbd> <kbd>=</kbd> | Select octave | Main Screen |
 | <kbd>[</kbd> <kbd>]</kbd> | Select instrument | Main Screen<br />(except Song Editor) |
 | <kbd>;</kbd> <kbd>'</kbd> | Move start position | Main Screen |
+| <kbd>Ctrl</kbd>+<kbd>A</kbd> | Mark all | Pattern Editor<br />Song Editor |
+| <kbd>Ctrl</kbd>+<kbd>X</kbd> | Cut | Main Screen |
+| <kbd>Ctrl</kbd>+<kbd>C</kbd> | Copy | Main Screen |
+| <kbd>Ctrl</kbd>+<kbd>V</kbd> | Paste | Main Screen |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> | Smart paste instrument | Instrument Editor |
 | <kbd>\<</kbd> <kbd>\></kbd> | Select pattern | Pattern Editor |
 | <kbd>Esc</kbd> | Toggle EDIT/JAM mode | Pattern Editor |
 | <kbd>Space</kbd> | Loop current patterns / Stop playback | Pattern Editor |

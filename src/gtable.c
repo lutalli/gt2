@@ -148,7 +148,7 @@ void tablecommands(void)
 
     case KEY_X:
     case KEY_C:
-    if (shiftpressed)
+    if (ctrlpressed)
     {
       if (etmarknum != -1)
       {
@@ -188,7 +188,7 @@ void tablecommands(void)
     break;
 
     case KEY_V:
-    if (shiftpressed)
+    if (ctrlpressed)
     {
       if (tablecopyrows)
       {
