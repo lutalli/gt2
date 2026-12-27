@@ -119,12 +119,10 @@ void orderlistcommands(void)
     break;
 
     case '>':
-    case ')':
     nextsong();
     break;
 
     case '<':
-    case '(':
     prevsong();
     break;
   }

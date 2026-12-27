@@ -34,12 +34,14 @@ This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goat
 | <kbd>-</kbd> <kbd>=</kbd> | Select octave | Main Screen |
 | <kbd>[</kbd> <kbd>]</kbd> | Select instrument | Main Screen<br />(except Song Editor) |
 | <kbd>;</kbd> <kbd>'</kbd> | Move start position | Main Screen |
+| <kbd>\<</kbd> <kbd>\></kbd> | Select pattern | Pattern Editor |
 | <kbd>Esc</kbd> | Toggle EDIT/JAM mode | Pattern Editor |
 | <kbd>Space</kbd> | Loop current patterns / Stop playback | Pattern Editor |
 | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Play from beginning | Pattern Editor |
 | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch channel | Pattern Editor |
+| <kbd>\<</kbd> <kbd>\></kbd> | Select subtune | Song Editor |
 | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch table | Table Editor |
-| (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Toggle context | Online Help |
+| <kbd>Tab</kbd> | Toggle context | Online Help |
 | <kbd>Ctrl</kbd>+<kbd>Up</kbd>/<kbd>Down</kbd> | Fast scroll | Online Help |
 | <kbd>F12</kbd> or <kbd>Esc</kbd> | Exit help | Online Help |
 | Left / Right Click | Switch multiplier | Main Screen<br />Top Right |

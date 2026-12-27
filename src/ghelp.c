@@ -182,8 +182,7 @@ void onlinehelp(int standalone,int context)
   };
 
   char *tablekeys[] = {
-    "           TAB  Select next table",
-    "     SHIFT+TAB  Select previous table",
+    "  (SHIFT+) TAB  Select table",
     "",
     "      0-9  A-F  Enter parameters",
     "         SPACE  Play test note",

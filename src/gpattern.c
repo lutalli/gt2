@@ -43,12 +43,10 @@ void patterncommands(void)
   switch(key)
   {
     case '<':
-    case '(':
     prevpattern();
     break;
 
     case '>':
-    case ')':
     nextpattern();
     break;
   }
