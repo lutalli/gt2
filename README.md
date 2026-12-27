@@ -112,17 +112,23 @@ rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:abcd
 | [Gruvbox](https://github.com/morhetz/gruvbox) | `282828:3c3836:fbf1c7:458588:b16286:d79921:a89984:98971a:cc241d:ebdbb2:8345` |
 | | <img width="1120" height="630" alt="image" src="https://github.com/user-attachments/assets/e6835bda-200e-4ed1-9dce-353a98682835" /> |
 
+## Bug Fixes
+
+- The song is no longer considered as playing during initialization of a certain playback mode. This fixed at least two bugs:
+  - Pattern editor no longer jerks at the beginning of an auto-follow playback.
+  - "Play current patterns with auto-follow" (originally <kbd>Shift</kbd>+<kbd>F3</kbd>) now actually does its job.
+- Text entries in file selector will scroll horizontally if the text exceeds the available space, instead of being cut off.
+- Fix segmentation fault on exit if the program is in fullscreen (hopefully this is fixed in the right way).
+
 ## Other Changes
 
-- The mouse cursor is hidden after any key press (except <kbd>Alt</kbd>) and reappears as soon as the mouse is moved.
 - The pattern editor always automatically scrolls during a playback. There is no "non-following playback" anymore.
-- Text entries in file selector will scroll horizontally if the text exceeds the available space.
+- The mouse cursor is hidden after any key press (except <kbd>Alt</kbd>) and reappears as soon as the mouse is moved.
 - Outside text entries in file selector, long file and directory names are truncated with an ellipsis in the middle.
-- Auto-advance mode is now more explicitly indicated - next to `OCTAVE N` - instead of being indicated by the color of `JAM/EDITMODE`:
+- Auto-advance mode is now more explicitly indicated by a label next to `OCTAVE N`, instead of being indicated by the color of `JAM/EDITMODE`:
   - `ADV   ON` means always auto-advance.
   - `ADV  OFF` means never auto-advance.
   - `ADV NOCT` means always auto-advance, except when entering the octave (only applicable in DMC note-entry mode).
-- Fix segmentation fault on exit if the program is in fullscreen (hopefully this is done in the right way).
 
 ## Font Stuff
 

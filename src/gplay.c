@@ -155,7 +155,7 @@ void mutechannel(int chnnum)
 
 int isplaying(void)
 {
-  return (songinit != PLAY_STOPPED);
+  return songinit == 0;
 }
 
 void playroutine(void)
