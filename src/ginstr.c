@@ -167,10 +167,12 @@ void instrumentcommands(void)
     break;
 
     case KEY_TAB:
-    if (shiftpressed) previnstr();
-    else              nextinstr();
+    if (shiftpressed) { eipos--; if (eipos < 0) eipos = 9; }
+    else              { eipos++; if (eipos > 9) eipos = 0; }
     break;
   }
+  if      (key == '<') previnstr();
+  else if (key == '>') nextinstr();
   if ((eipos == 9) && (einum)) editstring(instr[einum].name, MAX_INSTRNAMELEN);
   if ((hexnybble >= 0) && (eipos < 9) && (einum))
   {

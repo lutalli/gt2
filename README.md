@@ -44,14 +44,15 @@ This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goat
 | Pattern Editor | <kbd>Space</kbd> | Play current patterns / Stop playback |
 | Pattern Editor | <kbd>Shift</kbd>+<kbd>Space</kbd> | Play from start position |
 | Pattern Editor | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Play from beginning |
-| Pattern Editor | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch channel |
+| Pattern Editor | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Select channel |
 | Pattern Editor<br />(except in DMC mode) | <kbd>A</kbd> | Insert `---` (keyoff) |
 | Pattern Editor<br />(except in DMC mode) | <kbd>Shift</kbd>+<kbd>A</kbd> | Insert `+++` (keyon) |
-| Instrument Editor | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch instrument |
+| Instrument Editor | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Select parameter |
+| Instrument Editor | <kbd>\<</kbd>/<kbd>\></kbd> | Select instrument |
 | Song Editor | <kbd>\<</kbd>/<kbd>\></kbd> | Select subtune |
 | Song Editor | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Go to next/previous position |
 | Song Editor | <kbd>Ctrl</kbd>+<kbd>Left</kbd>/<kbd>Right</kbd> | Fast navigation |
-| Table Editor | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch table |
+| Table Editor | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Select table |
 | Online Help | <kbd>Tab</kbd> | Toggle context |
 | Online Help | <kbd>Ctrl</kbd>+<kbd>Up</kbd>/<kbd>Down</kbd> | Fast scroll |
 | Online Help | <kbd>F12</kbd>/<kbd>Esc</kbd> | Exit help |

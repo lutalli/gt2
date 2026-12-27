@@ -166,7 +166,8 @@ void onlinehelp(int standalone,int context)
   };
 
   char *instkeys[] = {
-    "  (SHIFT+) TAB  Select instrument",
+    "         <   >  Select instrument",
+    "  (SHIFT+) TAB  Select parameter",
     "      0-9  A-F  Enter parameters",
     "         SPACE  Play test note",
     "   SHIFT+SPACE  Silence test note",
