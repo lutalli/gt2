@@ -365,11 +365,24 @@ void orderlistcommands(void)
     break;
 
     case KEY_LEFT:
-    orderleft();
+    if (ctrlpressed)
+      for (scrrep = PGUPDNREPEAT * 2; scrrep; scrrep--)
+        orderleft();
+    else
+      orderleft();
     break;
 
     case KEY_RIGHT:
-    orderright();
+    if (ctrlpressed)
+      for (scrrep = PGUPDNREPEAT * 2; scrrep; scrrep--)
+        orderright();
+    else
+      orderright();
+    break;
+
+    case KEY_TAB:
+    if (shiftpressed) { orderleft();  orderleft();  }
+    else              { orderright(); orderright(); }
     break;
 
     case KEY_UP:
@@ -517,7 +530,7 @@ void deleteorder(void)
 
 void orderleft(void)
 {
-  if ((shiftpressed) && (eseditpos < songlen[esnum][eschn]))
+  if (rawkey != KEY_TAB && (shiftpressed) && (eseditpos < songlen[esnum][eschn]))
   {
     if ((esmarkchn != eschn) || (eseditpos != esmarkend))
     {

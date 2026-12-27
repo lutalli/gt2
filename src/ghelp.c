@@ -131,6 +131,10 @@ void onlinehelp(int standalone,int context)
   };
 
   char *songkeys[] = {
+    "  (SHIFT+) TAB  Go to next/previous position",
+    "",
+    "    PGUP  PGDN  Fast navigation",
+    "      CTRL+" STR_LEFT " " STR_RIGHT,
     "          <  >  Select subtune",
     "          -  +  Insert transpose down/up command",
     "                (shown as -/+ in the orderlist)",

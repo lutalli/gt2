@@ -44,6 +44,8 @@ This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goat
 | <kbd>Space</kbd> | Loop current patterns / Stop playback | Pattern Editor |
 | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Play from beginning | Pattern Editor |
 | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch channel | Pattern Editor |
+| (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Go to next/previous position | Song Editor |
+| <kbd>Ctrl</kbd>+<kbd>Left</kbd> <kbd>Right</kbd> | Fast navigation | Song Editor |
 | <kbd>\<</kbd> <kbd>\></kbd> | Select subtune | Song Editor |
 | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch instrument | Instrument Editor |
 | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch table | Table Editor |
