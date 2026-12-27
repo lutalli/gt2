@@ -238,6 +238,10 @@ void printstatus(void)
     {
       int p = esview+d;
       color = CNORMAL;
+
+      if (p == espos[c]) color = CEDIT;
+      if ((esend[c]) && (p == esend[c])) color = CEDIT;
+
       if (isplaying())
       {
         int chnpos = chn[c].songptr;
@@ -245,8 +249,6 @@ void printstatus(void)
         if (chnpos < 0) chnpos = 0;
         if ((p == chnpos) && (chn[c].advance)) color = CPLAYING;
       }
-      if (p == espos[c]) color = CEDIT;
-      if ((esend[c]) && (p == esend[c])) color = CEDIT;
 
       if ((p < 0) || (p > (songlen[esnum][c]+1)) || (p > MAX_SONGLEN+1))
       {
