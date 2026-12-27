@@ -29,7 +29,7 @@ void onlinehelp(int standalone,int context)
   char *genkeys[] = {
     "            F1  Play from beginning",
     "            F2  Play from current position",
-    "            F3  Play current pattern",
+    "            F3  Play current patterns",
     "            F4  Stop playing",
     "",
     "            F5  Go to pattern editor",
@@ -80,6 +80,8 @@ void onlinehelp(int standalone,int context)
     "           ESC  Switch between jam/editmode",
     "           TAB  Select next channel",
     "     SHIFT+TAB  Select previous channel",
+    "",
+    "         SPACE  Play current patterns / Stop playback",
     "   SHIFT+SPACE  Play from cursor pos",
     "",
     "      0-9  A-F  Enter command parameters",

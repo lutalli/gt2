@@ -894,6 +894,10 @@ void patterncommands(void)
       }
       else initsongpos(esnum, PLAY_PATTERN, eppos);
     }
+    else {
+      if (isplaying()) stopsong();
+      else             initsong(esnum, PLAY_PATTERN);
+    }
     break;
 
     case KEY_RIGHT:
