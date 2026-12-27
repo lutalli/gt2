@@ -24,6 +24,9 @@ This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goat
 | Key | Action | Place |
 | :-: | :----: | :---: |
 | <kbd>Ctrl</kbd>+<kbd>Esc</kbd> | Quit | Main Screen |
+| <kbd>Ctrl</kbd>+<kbd>O</kbd> | Load song/instrument | Main Screen |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd> | Save song/instrument | Main Screen |
+| <kbd>Ctrl</kbd>+<kbd>M</kbd> | Merge-load song | Main Screen |
 | <kbd>Shift</kbd>+<kbd>Esc</kbd> | Optimize music data | Main Screen |
 | <kbd>Ctrl</kbd>+<kbd>D</kbd> | Clear all selections on the screen | Main Screen |
 | Hold <kbd>Alt</kbd> | Toggle menu options | Main Screen |

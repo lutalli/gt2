@@ -736,6 +736,7 @@ void converthex()
   int c;
 
   hexnybble = -1;
+  if (ctrlpressed) return;
   for (c = 0; c < 16; c++)
   {
     if (tolower(key) == hexkeytbl[c])
@@ -1306,14 +1307,6 @@ void generalcommands(void)
     relocator();
     break;
 
-    case KEY_F10:
-    load();
-    break;
-
-    case KEY_F11:
-    save();
-    break;
-
     case KEY_D:
     if (ctrlpressed)
     {
@@ -1322,6 +1315,12 @@ void generalcommands(void)
       esmarkchn = -1;
     }
     break;
+
+    case KEY_O: if (ctrlpressed) load();  break;
+
+    case KEY_S: if (ctrlpressed) save();  break;
+
+    case KEY_M: if (ctrlpressed) merge(); break;
   }
 }
 
@@ -1329,16 +1328,8 @@ void load(void)
 {
   if ((editmode != EDIT_INSTRUMENT) && (editmode != EDIT_TABLES))
   {
-    if (!shiftpressed)
-    {
-      if (fileselector(songfilename, songpath, songfilter, "LOAD SONG", 0))
-        loadsong();
-    }
-    else
-    {
-      if (fileselector(songfilename, songpath, songfilter, "MERGE SONG", 0))
-        mergesong();
-    }
+    if (fileselector(songfilename, songpath, songfilter, "LOAD SONG", 0))
+      loadsong();
   }
   else
   {
@@ -1398,6 +1389,15 @@ void save(void)
       }
     }
   }
+  key = 0;
+  rawkey = 0;
+}
+
+void merge(void)
+{
+  if (fileselector(songfilename, songpath, songfilter, "MERGE SONG", 0))
+    mergesong();
+
   key = 0;
   rawkey = 0;
 }

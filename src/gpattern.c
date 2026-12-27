@@ -56,7 +56,7 @@ void patterncommands(void)
   }
   {
     int newnote = -1;
-    if (key)
+    if (key && !ctrlpressed && !shiftpressed)
     {
       switch (keypreset)
       {

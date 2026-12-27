@@ -514,7 +514,7 @@ void editstring(char *buffer, int maxlength)
 {
   int len = strlen(buffer);
 
-  if (key)
+  if (key && !ctrlpressed)
   {
     if ((key >= 32) && (key < 256))
     {

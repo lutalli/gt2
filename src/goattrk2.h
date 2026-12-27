@@ -128,6 +128,7 @@ void mousecommands(void);
 void generalcommands(void);
 void load(void);
 void save(void);
+void merge(void);
 void quit(void);
 void clear(void);
 void prevmultiplier(void);
