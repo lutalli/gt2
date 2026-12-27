@@ -254,7 +254,7 @@ void orderlistcommands(void)
 
 
     case KEY_SPACE:
-    if (!shiftpressed)
+    if (shiftpressed)
     {
       if (eseditpos < songlen[esnum][eschn]) espos[eschn] = eseditpos;
       if (esend[eschn] < espos[eschn]) esend[eschn] = 0;
@@ -270,7 +270,7 @@ void orderlistcommands(void)
     break;
 
     case KEY_BACKSPACE:
-    if (!shiftpressed)
+    if (shiftpressed)
     {
       if ((esend[eschn] != eseditpos) && (eseditpos > espos[eschn]))
       {
@@ -297,7 +297,7 @@ void orderlistcommands(void)
     case KEY_ENTER:
     if (eseditpos < songlen[esnum][eschn])
     {
-      if (!shiftpressed)
+      if (shiftpressed)
       {
         if (songorder[esnum][eschn][eseditpos] < MAX_PATT)
           epnum[eschn] = songorder[esnum][eschn][eseditpos];
