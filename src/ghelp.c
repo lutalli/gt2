@@ -83,6 +83,7 @@ void onlinehelp(int standalone,int context)
     "  (SHIFT+) TAB  Select channel",
     "",
     "         SPACE  Play current patterns / Stop playback",
+    "   SHIFT+SPACE  Play from startposition",
     "    CTRL+SPACE  Play from beginning",
     "",
     "      0-9  A-F  Enter command parameters",

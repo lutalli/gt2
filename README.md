@@ -41,7 +41,8 @@ This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goat
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> | Smart paste instrument | Instrument Editor |
 | <kbd>\<</kbd> <kbd>\></kbd> | Select pattern | Pattern Editor |
 | <kbd>Esc</kbd> | Toggle EDIT/JAM mode | Pattern Editor |
-| <kbd>Space</kbd> | Loop current patterns / Stop playback | Pattern Editor |
+| <kbd>Space</kbd> | Play current patterns / Stop playback | Pattern Editor |
+| <kbd>Shift</kbd>+<kbd>Space</kbd> | Play from startposition | Pattern Editor |
 | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Play from beginning | Pattern Editor |
 | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch channel | Pattern Editor |
 | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Go to next/previous position | Song Editor |

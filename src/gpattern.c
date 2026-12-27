@@ -869,14 +869,12 @@ void patterncommands(void)
     break;
 
     case KEY_SPACE:
-    if (ctrlpressed)
+    if      (ctrlpressed)  initsong(esnum, PLAY_BEGINNING);
+    else if (shiftpressed) initsong(esnum, PLAY_POS);
+    else
     {
-      initsong(esnum, PLAY_BEGINNING);
-    }
-    else if (!shiftpressed)
-    {
-      if (isplaying()) stopsong();
-      else             initsong(esnum, PLAY_PATTERN);
+      if (isplaying())     stopsong();
+      else                 initsong(esnum, PLAY_PATTERN);
     }
     break;
 
