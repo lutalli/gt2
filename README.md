@@ -45,6 +45,8 @@ This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goat
 | <kbd>Shift</kbd>+<kbd>Space</kbd> | Play from startposition | Pattern Editor |
 | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Play from beginning | Pattern Editor |
 | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch channel | Pattern Editor |
+| <kbd>A</kbd> | Insert `---` (keyoff) | Pattern Editor<br />(except in DMC mode) |
+| <kbd>Shift</kbd>+<kbd>A</kbd> | Insert `+++` (keyon) | Pattern Editor<br />(except in DMC mode) |
 | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Go to next/previous position | Song Editor |
 | <kbd>Ctrl</kbd>+<kbd>Left</kbd> <kbd>Right</kbd> | Fast navigation | Song Editor |
 | <kbd>\<</kbd> <kbd>\></kbd> | Select subtune | Song Editor |
