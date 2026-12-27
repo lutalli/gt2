@@ -20,9 +20,12 @@ int printrows(int column, int row, int color, char *strings[] ) {
 void onlinehelp(int standalone,int context)
 {
   char *helpkeys[] = {
-    "    " STR_UP "  " STR_DOWN "  " STR_LEFT "  " STR_RIGHT "  Scroll                         TAB  Toggle context",
-    "    HOME  PGUP",
-    "    END   PGDN                        F12  or  ESC  Exit help",
+    "          " STR_UP "  " STR_DOWN "  Scroll up/down                 TAB  Toggle context",
+    "",
+    "    PGUP  PGDN  Fast scroll up/down            F12  Exit help",
+    "    CTRL+ " STR_UP "  " STR_DOWN "                                 ESC",
+    "",
+    "    HOME   END  Jump to top/bottom",
     NULL
   };
 
@@ -489,14 +492,12 @@ void onlinehelp(int standalone,int context)
 
     switch(rawkey)
     {
-      case KEY_LEFT:
       case KEY_UP:
-        hview++;
+        hview += ctrlpressed ? PGUPDNREPEAT : 1;
         break;
 
-      case KEY_RIGHT:
       case KEY_DOWN:
-        hview--;
+        hview -= ctrlpressed ? PGUPDNREPEAT : 1;
         break;
 
       case KEY_PGUP:
