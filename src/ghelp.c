@@ -79,8 +79,8 @@ void onlinehelp(int standalone,int context)
 
   char *patternkeys[] = {
     "          <  >  Select pattern",
-    "           ESC  Switch between jam/editmode",
     "  (SHIFT+) TAB  Select channel",
+    "           ESC  Switch between jam/editmode",
     "",
     "         SPACE  Play current patterns / Stop playback",
     "   SHIFT+SPACE  Play from startposition",
@@ -135,12 +135,12 @@ void onlinehelp(int standalone,int context)
   };
 
   char *songkeys[] = {
+    "          <  >  Select subtune",
     "  (SHIFT+) TAB  Go to next/previous position",
     "",
     "    PGUP  PGDN  Fast navigation",
     "      CTRL+" STR_LEFT " " STR_RIGHT,
     "",
-    "          <  >  Select subtune",
     "          -  +  Insert transpose down/up command",
     "                (shown as -/+ in the orderlist)",
     "             R  Insert repeat command",
