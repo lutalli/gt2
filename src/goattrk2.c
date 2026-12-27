@@ -1229,7 +1229,6 @@ void generalcommands(void)
     break;
 
     case KEY_APOST2:
-    // If we are not editing song info or instrument name
     if (    (editmode != EDIT_NAMES)
          && !(editmode == EDIT_INSTRUMENT && eipos == 9) )
     {
@@ -1238,6 +1237,8 @@ void generalcommands(void)
 
       if (editmode > EDIT_TABLES)  editmode = EDIT_PATTERN;
       if (editmode < EDIT_PATTERN) editmode = EDIT_TABLES;
+
+      if (editmode == EDIT_INSTRUMENT && eipos == 9) eipos = 0;
     }
     break;
 
