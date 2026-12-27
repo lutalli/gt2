@@ -86,7 +86,7 @@ void patterncommands(void)
           }
         }
         break;
-        
+
         case KEY_JANKO:
         for (c = 0; c < sizeof(jankokeytbl1); c++)
         {
@@ -893,6 +893,10 @@ void patterncommands(void)
         initsongpos(esnum, PLAY_POS, eppos);
       }
       else initsongpos(esnum, PLAY_PATTERN, eppos);
+    }
+    else if (ctrlpressed)
+    {
+      initsong(esnum, PLAY_BEGINNING);
     }
     else
     {

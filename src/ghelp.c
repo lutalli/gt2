@@ -82,6 +82,7 @@ void onlinehelp(int standalone,int context)
     "     SHIFT+TAB  Select previous channel",
     "",
     "         SPACE  Play current patterns / Stop playback",
+    "    CTRL+SPACE  Play from beginning",
     "   SHIFT+SPACE  Play from cursor pos",
     "",
     "      0-9  A-F  Enter command parameters",

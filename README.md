@@ -29,6 +29,8 @@ This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goat
 | Hold <kbd>Alt</kbd> | Toggle menu options | Main Screen |
 | (<kbd>Shift</kbd>+)<kbd>\`</kbd> | Switch editing mode<br />(song name editor is skipped) | Main Screen |
 | <kbd>Esc</kbd> | Toggle EDIT/JAM mode | Pattern Editor |
+| <kbd>Space</kbd> | Loop current patterns / Stop playback | Pattern Editor |
+| <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Play from beginning | Pattern Editor |
 | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch channel | Pattern Editor |
 | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Switch table | Table Editor |
 | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Toggle context | Online Help |
