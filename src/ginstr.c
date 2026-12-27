@@ -171,6 +171,11 @@ void instrumentcommands(void)
       break;
     }
     break;
+
+    case KEY_TAB:
+    if (shiftpressed) previnstr();
+    else              nextinstr();
+    break;
   }
   if ((eipos == 9) && (einum)) editstring(instr[einum].name, MAX_INSTRNAMELEN);
   if ((hexnybble >= 0) && (eipos < 9) && (einum))
