@@ -1164,16 +1164,6 @@ void generalcommands(void)
     }
     break;
 
-    case '<':
-    if (((editmode == EDIT_INSTRUMENT) && (eipos != 9)) || (editmode == EDIT_TABLES))
-      previnstr();
-    break;
-
-    case '>':
-    if (((editmode == EDIT_INSTRUMENT) && (eipos != 9)) || (editmode == EDIT_TABLES))
-      nextinstr();
-    break;
-
     case ';':
     for (c = 0; c < MAX_CHN; c++)
     {
