@@ -412,7 +412,7 @@ int main(int argc, char **argv)
         break;
 
         case 'p':
-        sscanf(&argv[c][2], "%s", &custompalette);
+        sscanf(&argv[c][2], "%s", custompalette);
         break;
       }
     }
@@ -427,7 +427,10 @@ int main(int argc, char **argv)
         {
           strcpy(startpath, argv[c]);
           startpath[d+1] = 0;
-          chdir(startpath);
+          if (chdir(startpath) == -1) {
+            printf("Invalid starting directory: %s\n", startpath);
+            return EXIT_FAILURE;
+          }
           initpaths();
           strcpy(songfilename, &argv[c][d+1]);
           break;
@@ -1589,7 +1592,8 @@ void getparam(FILE *handle, unsigned *value)
   for (;;)
   {
     if (feof(handle)) return;
-    fgets(configbuf, MAX_PATHNAME, handle);
+    if (fgets(configbuf, MAX_PATHNAME, handle) == NULL)
+      printf("[!] Something went wrong when loading the configuration file.\n");
     if ((configbuf[0]) && (configbuf[0] != ';') && (configbuf[0] != ' ') && (configbuf[0] != 13) && (configbuf[0] != 10)) break;
   }
 
@@ -1641,7 +1645,8 @@ void getfloatparam(FILE *handle, float *value)
   for (;;)
   {
     if (feof(handle)) return;
-    fgets(configbuf, MAX_PATHNAME, handle);
+    if (fgets(configbuf, MAX_PATHNAME, handle) == NULL)
+      printf("[!] Something went wrong when loading the configuration file.\n");
     if ((configbuf[0]) && (configbuf[0] != ';') && (configbuf[0] != ' ') && (configbuf[0] != 13) && (configbuf[0] != 10)) break;
   }
 
@@ -1657,7 +1662,8 @@ void getstringparam(FILE *handle, char *value)
   for (;;)
   {
     if (feof(handle)) return;
-    fgets(configbuf, MAX_PATHNAME, handle);
+    if (fgets(configbuf, MAX_PATHNAME, handle) == NULL)
+      printf("[!] Something went wrong when loading the configuration file.\n");
     if ((configbuf[0]) && (configbuf[0] != ';') && (configbuf[0] != ' ') && (configbuf[0] != 13) && (configbuf[0] != 10)) break;
   }
 
@@ -1776,7 +1782,8 @@ void readscalatuningfile()
     for (;;)
     {
       if (feof(scalatuningfile)) return;
-      fgets(configbuf, MAX_PATHNAME, scalatuningfile);
+      if (fgets(configbuf, MAX_PATHNAME, scalatuningfile) == NULL)
+        printf("[!] Something went wrong when loading the scala tuning file.\n");
       if ((configbuf[0]) && (configbuf[0] != '!') && (configbuf[0] != 13) && (configbuf[0] != 10)) break;
     }
     configptr = configbuf;
@@ -1786,7 +1793,8 @@ void readscalatuningfile()
     for (;;)
     {
       if (feof(scalatuningfile)) return;
-      fgets(configbuf, MAX_PATHNAME, scalatuningfile);
+      if (fgets(configbuf, MAX_PATHNAME, scalatuningfile) == NULL)
+        printf("[!] Something went wrong when loading the scala tuning file.\n");
       if ((configbuf[0]) && (configbuf[0] != '!') && (configbuf[0] != 13) && (configbuf[0] != 10)) break;
     }
     configptr = configbuf;
@@ -1798,7 +1806,8 @@ void readscalatuningfile()
       for (;;)
       {
         if (feof(scalatuningfile)) return;
-        fgets(configbuf, MAX_PATHNAME, scalatuningfile);
+        if (fgets(configbuf, MAX_PATHNAME, scalatuningfile) == NULL)
+          printf("[!] Something went wrong when loading the scala tuning file.\n");
         if ((configbuf[0]) && (configbuf[0] != '!') && (configbuf[0] != 13) && (configbuf[0] != 10)) break;
       }
       configptr = configbuf;
