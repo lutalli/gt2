@@ -37,13 +37,14 @@ This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goat
 | | | |
 | General<br />(except Song Editor) | <kbd>-</kbd>/<kbd>=</kbd> | Select octave |
 | General<br />(except Song Editor) | <kbd>[</kbd>/<kbd>]</kbd> | Select instrument |
-| General | <kbd>;</kbd>/<kbd>'</kbd> | Move start position |
+| General | <kbd>;</kbd>/<kbd>'</kbd> | Move start position on all channels |
+| General | <kbd>:</kbd>/<kbd>"</kbd> | Move start position on all channels |
 | | | |
-| Song Editor | <kbd>Return</kbd> | Go to patterns on all channels |
+| Song Editor | <kbd>Return</kbd> | Go to pattern on all channels |
 | Song Editor | <kbd>Shift</kbd>+<kbd>Return</kbd> | Go to pattern on one channel |
-| Song Editor | <kbd>Space</kbd> | Set start positions on all channels |
+| Song Editor | <kbd>Space</kbd> | Set start position on all channels |
 | Song Editor | <kbd>Shift</kbd>+<kbd>Space</kbd> | Set start position on one channel |
-| Song Editor | <kbd>Backspace</kbd> | Set end positions on all channels |
+| Song Editor | <kbd>Backspace</kbd> | Set end position on all channels |
 | Song Editor | <kbd>Shift</kbd>+<kbd>Backspace</kbd> | Set end position on one channel |
 | | | |
 | General | <kbd>Ctrl</kbd>+<kbd>X</kbd> | Cut |

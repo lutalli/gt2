@@ -1193,6 +1193,31 @@ void generalcommands(void)
     rewindsong();
     break;
 
+    case ':':
+    for (c = 0; c < MAX_CHN; c++)
+    {
+      if (esend[c]) esend[c]--;
+      if (esend[c] < esview)
+      {
+        esview = esend[c];
+        eseditpos = esend[c];
+      }
+    }
+    rewindsong();
+    break;
+
+    case '"':
+    for (c = 0; c < MAX_CHN; c++)
+    {
+      if (esend[c] < songlen[esnum][c]-1) esend[c]++;
+      if (esend[c] >= visibleorderlist)
+      {
+        esview = esend[c] - visibleorderlist + 1;
+        eseditpos = esend[c];
+      }
+    }
+    rewindsong();
+    break;
   }
   if (win_quitted) exitprogram = 1;
   switch(rawkey)
