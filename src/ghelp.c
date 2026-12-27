@@ -83,7 +83,6 @@ void onlinehelp(int standalone,int context)
     "",
     "         SPACE  Play current patterns / Stop playback",
     "    CTRL+SPACE  Play from beginning",
-    "   SHIFT+SPACE  Play from cursor pos",
     "",
     "      0-9  A-F  Enter command parameters",
     "     BACKSPACE  Insert rest",

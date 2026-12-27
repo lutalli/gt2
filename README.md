@@ -131,6 +131,7 @@ rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:abcd
   - `ADV   ON` means always auto-advance.
   - `ADV  OFF` means never auto-advance.
   - `ADV NOCT` means always auto-advance, except when entering the octave (only applicable in DMC note-entry mode).
+- The feature "play from cursor position" (<kbd>Shift</kbd>+<kbd>Space</kbd>) is removed.
 
 ## Font Stuff
 

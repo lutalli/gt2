@@ -876,29 +876,11 @@ void patterncommands(void)
     break;
 
     case KEY_SPACE:
-    if (shiftpressed)
-    {
-      if (lastsonginit != PLAY_PATTERN)
-      {
-        if (eseditpos != espos[eschn])
-        {
-          int c;
-
-          for (c = 0; c < MAX_CHN; c++)
-          {
-            if (eseditpos < songlen[esnum][c]) espos[c] = eseditpos;
-            if (esend[c] <= espos[c]) esend[c] = 0;
-          }
-        }
-        initsongpos(esnum, PLAY_POS, eppos);
-      }
-      else initsongpos(esnum, PLAY_PATTERN, eppos);
-    }
-    else if (ctrlpressed)
+    if (ctrlpressed)
     {
       initsong(esnum, PLAY_BEGINNING);
     }
-    else
+    else if (!shiftpressed)
     {
       if (isplaying()) stopsong();
       else             initsong(esnum, PLAY_PATTERN);
