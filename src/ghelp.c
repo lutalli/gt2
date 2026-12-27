@@ -75,7 +75,7 @@ void onlinehelp(int standalone,int context)
   };
 
   char *patternkeys[] = {
-    "          -  +  Select instrument",
+    "          -  =  Select instrument",
     "          /  *  Select octave",
     "          <  >  Select pattern",
     "           ESC  Switch between jam/editmode",

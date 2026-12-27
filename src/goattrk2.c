@@ -1137,8 +1137,7 @@ void generalcommands(void)
     }
     break;
 
-    case '+':
-    case '_':
+    case '=':
     if ((editmode != EDIT_NAMES) && (editmode != EDIT_ORDERLIST))
     {
       if (!((editmode == EDIT_INSTRUMENT) && (eipos >= 9))) nextinstr();
