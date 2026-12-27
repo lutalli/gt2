@@ -1129,39 +1129,37 @@ void generalcommands(void)
 
   switch(key)
   {
-    case '?':
-    case '-':
-    if ((editmode != EDIT_NAMES) && (editmode != EDIT_ORDERLIST))
+    case '[':
+    if ((editmode != EDIT_NAMES))
     {
       if (!((editmode == EDIT_INSTRUMENT) && (eipos == 9))) previnstr();
     }
     break;
 
-    case '=':
-    if ((editmode != EDIT_NAMES) && (editmode != EDIT_ORDERLIST))
+    case ']':
+    if ((editmode != EDIT_NAMES))
     {
       if (!((editmode == EDIT_INSTRUMENT) && (eipos >= 9))) nextinstr();
 
     }
     break;
 
-    case '*':
-    if (editmode != EDIT_NAMES)
-    {
-      if (!((editmode == EDIT_INSTRUMENT) && (eipos >= 9)))
-      {
-        if (epoctave < 7) epoctave++;
-      }
-    }
-    break;
-
-    case '/':
-    case '\'':
-    if (editmode != EDIT_NAMES)
+    case '-':
+    if (editmode != EDIT_NAMES && (editmode != EDIT_ORDERLIST))
     {
       if (!((editmode == EDIT_INSTRUMENT) && (eipos >= 9)))
       {
         if (epoctave > 0) epoctave--;
+      }
+    }
+    break;
+
+    case '=':
+    if (editmode != EDIT_NAMES && (editmode != EDIT_ORDERLIST))
+    {
+      if (!((editmode == EDIT_INSTRUMENT) && (eipos >= 9)))
+      {
+        if (epoctave < 7) epoctave++;
       }
     }
     break;

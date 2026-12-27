@@ -58,6 +58,9 @@ void onlinehelp(int standalone,int context)
     "",
     "        CTRL+D  Clear all selection",
     "",
+    "          -  =  Select octave (unless in Song Edit Mode)",
+    "          [  ]  Select instrument",
+    "",
     "       SHIFT+;  Increase song startposition on all channels",
     "             ;  Decrease song startposition on all channels",
     "",
@@ -78,8 +81,6 @@ void onlinehelp(int standalone,int context)
   };
 
   char *patternkeys[] = {
-    "          -  =  Select instrument",
-    "          /  *  Select octave",
     "          <  >  Select pattern",
     "           ESC  Switch between jam/editmode",
     "           TAB  Select next channel",
@@ -162,9 +163,6 @@ void onlinehelp(int standalone,int context)
   };
 
   char *instkeys[] = {
-    "-  +  or  <  >  Select instrument",
-    "          /  *  Select octave",
-    "",
     "      0-9  A-F  Enter parameters",
     "         SPACE  Play test note",
     "   SHIFT+SPACE  Silence test note",
@@ -188,8 +186,6 @@ void onlinehelp(int standalone,int context)
   };
 
   char *tablekeys[] = {
-    "-  +  or  <  >  Select instrument",
-    "          /  *  Select octave",
     "           TAB  Select next table",
     "     SHIFT+TAB  Select previous table",
     "",

@@ -44,13 +44,11 @@ void patterncommands(void)
   {
     case '<':
     case '(':
-    case '[':
     prevpattern();
     break;
 
     case '>':
     case ')':
-    case ']':
     nextpattern();
     break;
   }
