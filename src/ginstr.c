@@ -95,19 +95,13 @@ void instrumentcommands(void)
     break;
 
     case KEY_DOWN:
-    if (eipos < 9)
-    {
-      eipos++;
-      if (eipos > 8) eipos = 0;
-    }
+    eipos++;
+    if (eipos > 9) eipos = 0;
     break;
 
     case KEY_UP:
-    if (eipos < 9)
-    {
-      eipos--;
-      if (eipos < 0) eipos = 8;
-    }
+    eipos--;
+    if (eipos < 0) eipos = 9;
     break;
 
     case KEY_N:
