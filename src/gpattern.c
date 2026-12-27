@@ -897,15 +897,6 @@ void patterncommands(void)
         if (eppos > pattlen[epnum[epchn]]) eppos = pattlen[epnum[epchn]];
       }
     }
-    else
-    {
-      if (epnum[epchn] < MAX_PATT-1)
-      {
-        epnum[epchn]++;
-        if (eppos > pattlen[epnum[epchn]]) eppos = pattlen[epnum[epchn]];
-      }
-      if (epchn == epmarkchn) epmarkchn = -1;
-    }
     break;
 
     case KEY_LEFT:
@@ -919,15 +910,6 @@ void patterncommands(void)
         if (epchn < 0) epchn = MAX_CHN-1;
         if (eppos > pattlen[epnum[epchn]]) eppos = pattlen[epnum[epchn]];
       }
-    }
-    else
-    {
-      if (epnum[epchn] > 0)
-      {
-        epnum[epchn]--;
-        if (eppos > pattlen[epnum[epchn]]) eppos = pattlen[epnum[epchn]];
-      }
-      if (epchn == epmarkchn) epmarkchn = -1;
     }
     break;
 
