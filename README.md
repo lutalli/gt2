@@ -27,7 +27,7 @@ Also, the [Commodore 64](https://en.wikipedia.org/wiki/Commodore_64) font is use
 
 ### New Keybinds
 
-**Important change:** <kbd>Shift</kbd> and <kbd>Ctrl</kbd> are no longer equivalent!
+Notice that <kbd>Shift</kbd> and <kbd>Ctrl</kbd> are no longer equivalent!
 
 | Context | Key | Action |
 | :-----: | :-: | :----: |
