@@ -1,10 +1,18 @@
-# GoatTracker v2.77-L17
+# GoatTracker v2.77-L18
 
 <img width="1280" height="900" alt="image" src="https://github.com/user-attachments/assets/9ebb6857-5dac-4738-862c-66b96125173e" />
 
 ## Summary
 
-This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goattracker2/). It introduces a more flexible interface, improved fullscreen rendering, more straightforward custom palette support and several other quality-of-life changes. The [Commodore 64](https://en.wikipedia.org/wiki/Commodore_64) font is used instead of [IBM VGA 8x16](https://int10h.org/oldschool-pc-fonts/fontlist/font?ibm_vga_8x16).
+This is a personal fork of [GoatTracker 2](https://sourceforge.net/projects/goattracker2/). It introduces
+
+- a more flexible interface,
+- improved fullscreen rendering,
+- simpler custom palette support,
+- new keybinds,
+- a few bug fixes and quality-of-life changes.
+
+Also, the [Commodore 64](https://en.wikipedia.org/wiki/Commodore_64) font is used!
 
 ### New Command Line Options
 
