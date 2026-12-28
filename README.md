@@ -149,11 +149,11 @@ rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:abcd
 
 ## Bug Fixes
 
-- The song is no longer considered as playing during initialization of a certain playback mode. This fixed at least two bugs:
-  - Pattern editor no longer jerks at the beginning of an auto-follow playback.
-  - "Play current patterns with auto-follow" (originally <kbd>Shift</kbd>+<kbd>F3</kbd>) now actually does its job.
-- Text entries in file selector will scroll horizontally if the text exceeds the available space, instead of being cut off.
-- Fixed segmentation fault on exit if the program is in fullscreen (hopefully this is fixed in the right way).
+- FIXED: Pattern editor jerks at the beginning of an auto-follow playback.
+- FIXED: "Play current patterns with auto-follow" (originally <kbd>Shift</kbd>+<kbd>F3</kbd>) doesn't do its job, but plays the position the last playback stopped at.
+- FIXED: If we are looping between a start position and an end position, the position right before the start position strangely gets highlighted when the end position is being played.
+- FIXED: Text entries in file selector will get cut off if the they exceed the available space. Now they will scroll instead.
+- FIXED: Segmentation fault on exit, if the program is in fullscreen (hopefully this is fixed in the right way).
 
 ## Other Changes
 

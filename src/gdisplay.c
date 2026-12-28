@@ -108,8 +108,14 @@ void printstatus(void)
       }
 
       newpos = chn[c].songptr;
-      newpos--;
-      if (newpos < 0) newpos = 0;
+      // See the comment above about `chnpos` for what we are doing here.
+      if (lastsonginit == PLAY_POS && newpos == espos[c])
+        newpos = esend[c];
+      else
+      {
+        newpos--;
+        if (newpos < 0) newpos = 0;
+      }
       if (newpos > songlen[esnum][c]) newpos = songlen[esnum][c];
 
       if ((c == eschn) && (chn[c].advance))
@@ -245,8 +251,20 @@ void printstatus(void)
       if (isplaying())
       {
         int chnpos = chn[c].songptr;
-        chnpos--;
-        if (chnpos < 0) chnpos = 0;
+        // `chn[c].songptr` appears to be the song position that is *going to be played next*,
+        // not the one currently being played. Usually that's right after the current one, so we
+        // can compute  chnpos--  to deduce the actual current playing position.
+        // However, if we are looping between a start position and an end position, this method
+        // wouldn't work when we reach the end position, where the target position is the start
+        // position. So in this specific case, we set `chnpos` to the end position instead of
+        // subtracting 1 from it.                                           -- Luta, 2026-12-28
+        if (lastsonginit == PLAY_POS && chnpos == espos[c])
+          chnpos = esend[c];
+        else
+        {
+          chnpos--;
+          if (chnpos < 0) chnpos = 0;
+        }
         if ((p == chnpos) && (chn[c].advance)) color = CPLAYING;
       }
 
