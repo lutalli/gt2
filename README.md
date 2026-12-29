@@ -174,6 +174,7 @@ rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:abcd
   - `ADV NOCT` means always auto-advance, except when entering the octave (only applicable in DMC note-entry mode).
 - The feature "play from cursor position" (<kbd>Shift</kbd>+<kbd>Space</kbd>) is removed.
 - Color of currently playing position overrides color of start position and end position.
+- Start in jam mode.
 
 ## Font Stuff
 
