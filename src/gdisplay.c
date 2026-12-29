@@ -581,8 +581,7 @@ void printstatus(void)
     if (chnpos < 0) chnpos = 0;
     if (chnrow > pattlen[chn[c].pattnum]) chnrow = pattlen[chn[c].pattnum];
 
-    sprintf(textbuffer, "%03d/%03d",
-      chnpos,chnrow);
+    sprintf(textbuffer, (patterndispmode & 1) ? "%03X/%03X" : "%03d/%03d", chnpos,chnrow);
     printtext(consolewidth - 7, consoleheight - MAX_CHN + c, CEDIT, textbuffer);
   }
 }
