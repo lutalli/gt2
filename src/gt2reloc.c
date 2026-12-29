@@ -27,7 +27,7 @@
 
 int menu = 0;
 int editmode = EDIT_PATTERN;
-int recordmode = 1;
+int recordmode = 0;
 int hexnybble = -1;
 int stepsize = 4;
 int autoadvance = 0;
