@@ -106,8 +106,11 @@ void patterncommands(void)
     if ((rawkey == 0x08) && (!epcolumn)) newnote = REST;
     if ((rawkey == KEY_A) && (!epcolumn) && keypreset != KEY_DMC)
     {
-      if (shiftpressed) newnote = KEYON;
-      else              newnote = KEYOFF;
+      if (!ctrlpressed)
+      {
+        if (shiftpressed) newnote = KEYON;
+        else              newnote = KEYOFF;
+      }
     }
     if (rawkey == KEY_ENTER)
     {
