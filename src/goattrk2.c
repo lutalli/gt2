@@ -1239,6 +1239,8 @@ void generalcommands(void)
       quit();
     else if (shiftpressed)
       clear();
+    else if (editmode == EDIT_NAMES)
+      editmode = EDIT_PATTERN;
     break;
 
     case KEY_F12:

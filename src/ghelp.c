@@ -233,6 +233,7 @@ void onlinehelp(int standalone,int context)
   char *songnamekeys[] = {
     "             " STR_UP   "  Select previous field",
     " RETURN  or  " STR_DOWN "  Select next field",
+    "           ESC  Exit Song Name Editor",
     NULL
   };
 

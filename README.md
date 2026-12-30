@@ -75,6 +75,7 @@ Notice that <kbd>Shift</kbd> and <kbd>Ctrl</kbd> are no longer equivalent!
 | Help | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Toggle context |
 | Help | <kbd>Ctrl</kbd>+<kbd>Up</kbd>/<kbd>Down</kbd> | Fast scroll |
 | Help | <kbd>F12</kbd>/<kbd>Esc</kbd> | Exit help |
+| Song Name Editor | <kbd>Esc</kbd> | Exit Song Name Editor |
 | | | |
 | General | <kbd>F10</kbd> | Select previous subtune |
 | General | <kbd>F11</kbd> | Select next subtune |
