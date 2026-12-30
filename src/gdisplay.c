@@ -43,7 +43,8 @@ void displayupdate(void)
 
 void printstatus(void)
 {
-  int c, d, color, color2, tx, ty;
+  bool playinghere;
+  int c, d, p, chnrow, view, color, color2, tx, ty;
   int cc = cursorcolortable[cursorflash];
   menu = 0;
 
@@ -138,19 +139,31 @@ void printstatus(void)
     sprintf(textbuffer, "CHN %d PATT.%02X", c+1, epnum[c]);
     printtext(pattleft + c * 15, 6, CTITLE, textbuffer);
 
+    // During a playback, we compute a different view for each channel so everyone always stays
+    // in sight. Otherwise, use epview. This is how GoatTracker 1.5x worked.
+    if (playinghere = (epnum[c] == chn[c].pattnum && isplaying()))
+    {
+      chnrow = chn[c].pattptr / 4;
+      if (chnrow > pattlen[chn[c].pattnum]) chnrow = pattlen[chn[c].pattnum];
+      view = chnrow - visiblepattrows / 2;
+    }
+    else
+      view = epview;
+
     for (d = 0; d < visiblepattrows; d++)
     {
-      int p = epview+d;
-      color = CNORMAL;
-      if ((epnum[c] == chn[c].pattnum) && (isplaying()))
-      {
-        int chnrow = chn[c].pattptr / 4;
-        if (chnrow > pattlen[chn[c].pattnum]) chnrow = pattlen[chn[c].pattnum];
-        if (chnrow == p) color = CPLAYING;
-      }
+      p = view + d;
 
-      if (chn[c].mute) color = CMUTE;
-      if (p == eppos && recordmode) color = CEDIT;
+      if      (recordmode  && p == eppos) color = CEDIT;
+      else if (playinghere && p == chnrow)
+      {
+        if (recordmode)                   color = CEDIT;
+        else                              color = CPLAYING;
+      }
+      else                                color = CNORMAL;
+
+      if (chn[c].mute && color != CEDIT)  color = CMUTE;
+
       if ((p < 0) || (p > pattlen[epnum[c]]))
       {
         sprintf(textbuffer, "             ");

@@ -178,6 +178,7 @@ rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:abcd
 - Color of currently playing position overrides color of start position and end position.
 - Start in jam mode.
 - As a clearer way of indicating jam/editmode, pattern editor only highlights current row in edit mode.
+- Patterns of shorter length don't go out of sight during a playback. GoatTracker 1.5x used to work like this!
 - The channel playing status `XXX/YYY` will be displayed in hexdecimal or decimal according to the configuration.
 
 ## Font Stuff
