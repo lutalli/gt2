@@ -30,7 +30,7 @@ int editmode = EDIT_PATTERN;
 int recordmode = 0;
 int hexnybble = -1;
 int stepsize = 4;
-int autoadvance = 0;
+int autoadvance = 1;
 int defaultpatternlength = 64;
 int cursorflash = 0;
 int cursorcolortable[] = {1,2,7,2};
@@ -1024,13 +1024,11 @@ void mousecommands(void)
   {
     if (mouseb & MOUSEB_LEFT)
     {
-      if (++autoadvance > 2) autoadvance = 0;
-      if (keypreset == KEY_TRACKER && autoadvance == 1) autoadvance = 2;
+      if (++autoadvance > MAX_ADD) autoadvance = 0;
     }
     else if (mouseb & MOUSEB_RIGHT)
     {
-      if (--autoadvance < 0) autoadvance = 2;
-      if (keypreset == KEY_TRACKER && autoadvance == 1) autoadvance = 0;
+      if (--autoadvance < 0) autoadvance = MAX_ADD;
     }
   }
 
@@ -1129,6 +1127,20 @@ void generalcommands(void)
 
   switch(key)
   {
+    case '(':
+    if (editmode != EDIT_NAMES && eipos != 9) {
+      autoadvance--;
+      if (autoadvance < 0)       autoadvance = MAX_ADD;
+    }
+    break;
+
+    case ')':
+    if (editmode != EDIT_NAMES && eipos != 9) {
+      autoadvance++;
+      if (autoadvance > MAX_ADD) autoadvance = 0;
+    }
+    break;
+
     case '[':
     if ((editmode != EDIT_NAMES))
     {

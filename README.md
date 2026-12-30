@@ -43,6 +43,7 @@ Notice that <kbd>Shift</kbd> and <kbd>Ctrl</kbd> are no longer equivalent!
 | Pattern Editor | <kbd>Shift</kbd>+<kbd>Space</kbd> | Play from start position |
 | Pattern Editor | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Play from beginning |
 | | | |
+| General | <kbd>(</kbd>/<kbd>)</kbd> | Change ADD |
 | General<br />(except Song Editor) | <kbd>-</kbd>/<kbd>=</kbd> | Select octave |
 | General<br />(except Song Editor) | <kbd>[</kbd>/<kbd>]</kbd> | Select instrument |
 | General | <kbd>;</kbd>/<kbd>'</kbd> | Move start position on all channels |
@@ -168,10 +169,7 @@ rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:abcd
 - The pattern editor always automatically scrolls during a playback. There is no "non-following playback" anymore.
 - The mouse cursor is hidden after any key press (except <kbd>Alt</kbd>) and reappears as soon as the mouse is moved.
 - Outside text entries in file selector, long file and directory names are truncated with an ellipsis in the middle.
-- Auto-advance mode is now more explicitly indicated by a label next to `OCTAVE N`, instead of being indicated by the color of `JAM/EDITMODE`:
-  - `ADV   ON` means always auto-advance.
-  - `ADV  OFF` means never auto-advance.
-  - `ADV NOCT` means always auto-advance, except when entering the octave (only applicable in DMC note-entry mode).
+- Replace auto-advance mode with "ADD" parameter, which is the number of steps the pattern editor automatically jumps after entering a note.
 - The feature "play from cursor position" (<kbd>Shift</kbd>+<kbd>Space</kbd>) is removed.
 - Color of currently playing position overrides color of start position and end position.
 - Start in jam mode.

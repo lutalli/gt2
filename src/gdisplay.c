@@ -539,20 +539,8 @@ void printstatus(void)
 
   printtext(compact ? instrleft : instrleft + 5, 3, color, recordmode ? "EDITMODE" : "JAM MODE");
 
-  switch (autoadvance)
-  {
-    case 0:
-    printtext(compact ? instrleft + 10 : instrleft + 25, 2, CTITLE, "ADV   ON");
-    break;
-
-    case 1:
-    printtext(compact ? instrleft + 10 : instrleft + 25, 2, CTITLE, "ADV NOCT");
-    break;
-
-    case 2:
-    printtext(compact ? instrleft + 10 : instrleft + 25, 2, CTITLE, "ADV  OFF");
-    break;
-  }
+  sprintf(textbuffer, "ADD   %02d", autoadvance);
+  printtext(compact ? instrleft + 10 : instrleft + 25, 2, CTITLE, textbuffer);
 
   printtext(consolewidth - 7, consoleheight - MAX_CHN - 1, CTITLE, isplaying() ? "PLAYING" : "STOPPED");
 

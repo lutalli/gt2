@@ -283,13 +283,10 @@ void patterncommands(void)
         }
         break;
       }
-      if ((autoadvance < 2) && (epcolumn))
+      eppos += autoadvance;
+      if (eppos > pattlen[epnum[epchn]])
       {
-        eppos++;
-        if (eppos > pattlen[epnum[epchn]])
-        {
-          eppos = 0;
-        }
+        eppos = 0;
       }
     }
 
@@ -314,13 +311,10 @@ void patterncommands(void)
       }
       if (recordmode)
       {
-        if (autoadvance < 2)
+        eppos += autoadvance;
+        if (eppos > pattlen[epnum[epchn]])
         {
-          eppos++;
-          if (eppos > pattlen[epnum[epchn]])
-          {
-            eppos = 0;
-          }
+          eppos = 0;
         }
       }
       playtestnote(newnote, einum, epchn);
@@ -342,18 +336,6 @@ void patterncommands(void)
 
     case KEY_K:
     if (shiftpressed) splitpattern();
-    break;
-
-    case KEY_Z:
-    if (shiftpressed)
-    {
-      autoadvance++;
-      if (autoadvance > 2) autoadvance = 0;
-      if (keypreset == KEY_TRACKER)
-      {
-        if (autoadvance == 1) autoadvance = 2;
-      }
-    }
     break;
 
     case KEY_E:
@@ -978,14 +960,6 @@ void patterncommands(void)
           pattern[epnum[epchn]][eppos*4] = newbyte;
         }
       }
-      if ((recordmode) && (autoadvance < 1))
-      {
-        eppos++;
-        if (eppos > pattlen[epnum[epchn]])
-        {
-          eppos = 0;
-        }
-      }
     }
   }
 
@@ -1028,13 +1002,11 @@ void patterncommands(void)
         break;
       }
     }
-    if (autoadvance < 2)
+
+    eppos += autoadvance;
+    if (eppos > pattlen[epnum[epchn]])
     {
-      eppos++;
-      if (eppos > pattlen[epnum[epchn]])
-      {
-        eppos = 0;
-      }
+      eppos = 0;
     }
   }
   epview = eppos-visiblepattrows/2;

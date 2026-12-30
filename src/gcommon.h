@@ -35,6 +35,7 @@
 #define MAX_SONGLEN 254
 #define MAX_SONGS 32
 #define MAX_NOTES 96
+#define MAX_ADD 16
 
 #define REPEAT 0xd0
 #define TRANSDOWN 0xe0
