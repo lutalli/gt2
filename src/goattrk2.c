@@ -1241,26 +1241,6 @@ void generalcommands(void)
       clear();
     break;
 
-    case KEY_KPMULTIPLY:
-    if ((editmode != EDIT_NAMES) && (!key))
-    {
-      if (!((editmode == EDIT_INSTRUMENT) && (eipos >= 9)))
-      {
-        if (epoctave < 7) epoctave++;
-      }
-    }
-    break;
-
-    case KEY_KPDIVIDE:
-    if ((editmode != EDIT_NAMES) && (!key))
-    {
-      if (!((editmode == EDIT_INSTRUMENT) && (eipos >= 9)))
-      {
-        if (epoctave > 0) epoctave--;
-      }
-    }
-    break;
-
     case KEY_F12:
       onlinehelp(0, shiftpressed);
     break;
