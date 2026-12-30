@@ -150,7 +150,7 @@ void printstatus(void)
       }
 
       if (chn[c].mute) color = CMUTE;
-      if (p == eppos) color = CEDIT;
+      if (p == eppos && recordmode) color = CEDIT;
       if ((p < 0) || (p > pattlen[epnum[c]]))
       {
         sprintf(textbuffer, "             ");
@@ -218,7 +218,7 @@ void printstatus(void)
             printbg(pattleft + c * 15 + 4, 7 + d, 1, 9);
         }
       }
-      if ((color == CEDIT) && (editmode == EDIT_PATTERN) && (epchn == c))
+      if ((p == eppos) && (editmode == EDIT_PATTERN) && (epchn == c))
       {
         switch(epcolumn)
         {

@@ -175,6 +175,7 @@ rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:rrggbb:abcd
 - The feature "play from cursor position" (<kbd>Shift</kbd>+<kbd>Space</kbd>) is removed.
 - Color of currently playing position overrides color of start position and end position.
 - Start in jam mode.
+- As a clearer way of indicating jam/editmode, pattern editor only highlights current row in edit mode.
 - The channel playing status `XXX/YYY` will be displayed in hexdecimal or decimal according to the configuration.
 
 ## Font Stuff
