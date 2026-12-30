@@ -140,7 +140,7 @@ void onlinehelp(int standalone,int context)
     "          -  +  Insert transpose down/up command",
     "             R  Insert repeat command",
     "",
-    "          <  >  Select subtune",
+    "          <  >  Change value under cursor",
     "  (SHIFT+) TAB  Go to next/previous position",
     "                (same as pressing " STR_LEFT " or " STR_RIGHT " twice)",
     "",

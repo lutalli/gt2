@@ -68,7 +68,7 @@ Notice that <kbd>Shift</kbd> and <kbd>Ctrl</kbd> are no longer equivalent!
 | Pattern Editor | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Select channel |
 | Instrument Editor | <kbd>\<</kbd>/<kbd>\></kbd> | Select instrument |
 | Instrument Editor | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Select parameter |
-| Song Editor | <kbd>\<</kbd>/<kbd>\></kbd> | Select subtune |
+| Song Editor | <kbd>\<</kbd>/<kbd>\></kbd> | Change value under cursor |
 | Song Editor | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Go to next/previous position<br />(same as <kbd>Left</kbd>/<kbd>Right</kbd> twice) |
 | Song Editor | <kbd>Ctrl</kbd>+<kbd>Left</kbd>/<kbd>Right</kbd> | Fast navigation |
 | Table Editor | (<kbd>Shift</kbd>+)<kbd>Tab</kbd> | Select table |

@@ -119,11 +119,25 @@ void orderlistcommands(void)
     break;
 
     case '>':
-    nextsong();
+    if      (songorder[esnum][eschn][eseditpos] == REPEAT - 1)
+      songorder[esnum][eschn][eseditpos] = 0;
+    else if (songorder[esnum][eschn][eseditpos] == TRANSDOWN - 1)
+      songorder[esnum][eschn][eseditpos] = REPEAT;
+    else if (songorder[esnum][eschn][eseditpos] == TRANSUP + 0x0E)
+      songorder[esnum][eschn][eseditpos] = TRANSDOWN + 1;
+    else
+      songorder[esnum][eschn][eseditpos]++;
     break;
 
     case '<':
-    prevsong();
+    if      (songorder[esnum][eschn][eseditpos] == 0)
+      songorder[esnum][eschn][eseditpos] = REPEAT - 1;
+    else if (songorder[esnum][eschn][eseditpos] == REPEAT)
+      songorder[esnum][eschn][eseditpos] = TRANSDOWN - 1;
+    else if (songorder[esnum][eschn][eseditpos] == TRANSDOWN + 1)
+      songorder[esnum][eschn][eseditpos] = TRANSUP + 0x0E;
+    else
+      songorder[esnum][eschn][eseditpos]--;
     break;
   }
   switch(rawkey)
