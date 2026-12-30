@@ -1315,6 +1315,14 @@ void generalcommands(void)
     relocator();
     break;
 
+    case KEY_F10:
+    prevsong();
+    break;
+
+    case KEY_F11:
+    nextsong();
+    break;
+
     case KEY_D:
     if (ctrlpressed)
     {
