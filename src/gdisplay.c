@@ -548,13 +548,14 @@ void printstatus(void)
       break;
     }
   }
-  sprintf(textbuffer, "OCTAVE %d", epoctave);
-  printtext(compact ? instrleft : instrleft + 5, 2, CTITLE, textbuffer);
-
-  printtext(compact ? instrleft : instrleft + 5, 3, color, recordmode ? "EDITMODE" : "JAM MODE");
 
   sprintf(textbuffer, "ADD   %02d", autoadvance);
+  printtext(compact ? instrleft : instrleft + 5, 2, CTITLE, textbuffer);
+
+  sprintf(textbuffer, "OCTAVE %d", epoctave);
   printtext(compact ? instrleft + 10 : instrleft + 25, 2, CTITLE, textbuffer);
+
+  printtext(compact ? instrleft : instrleft + 5, 3, color, recordmode ? "EDITMODE" : "JAM MODE");
 
   printtext(consolewidth - 7, consoleheight - MAX_CHN - 1, CTITLE, isplaying() ? "PLAYING" : "STOPPED");
 

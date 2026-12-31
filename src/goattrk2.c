@@ -1004,9 +1004,13 @@ void mousecommands(void)
        && (mousey == 2) )
   {
     if (mouseb & MOUSEB_LEFT)
-      if (epoctave < 7) epoctave++;
-    if (mouseb & MOUSEB_RIGHT)
-      if (epoctave > 0) epoctave--;
+    {
+      if (++autoadvance > MAX_ADD) autoadvance = 0;
+    }
+    else if (mouseb & MOUSEB_RIGHT)
+    {
+      if (--autoadvance < 0) autoadvance = MAX_ADD;
+    }
   }
 
   if (    (!prevmouseb)
@@ -1023,13 +1027,9 @@ void mousecommands(void)
        && (mousey == 2) )
   {
     if (mouseb & MOUSEB_LEFT)
-    {
-      if (++autoadvance > MAX_ADD) autoadvance = 0;
-    }
-    else if (mouseb & MOUSEB_RIGHT)
-    {
-      if (--autoadvance < 0) autoadvance = MAX_ADD;
-    }
+      if (epoctave < 7) epoctave++;
+    if (mouseb & MOUSEB_RIGHT)
+      if (epoctave > 0) epoctave--;
   }
 
   for (c = 0; c < MAX_CHN; c++)
