@@ -1,6 +1,6 @@
 # GoatTracker v2.77-L20
 
-<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/f4e9fa0d-22af-4410-b87d-f4035e1b0ba5" />\
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/f4e9fa0d-22af-4410-b87d-f4035e1b0ba5" />
 
 ## Summary
 
