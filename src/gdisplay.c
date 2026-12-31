@@ -108,8 +108,15 @@ void printstatus(void)
         epview = newpos - visiblepattrows / 2;
       }
 
+      // @ENDPOSFIX
+      // `chn[c].songptr` appears to be the song position that is *going to be played next*,
+      // not the one currently being played. Usually that's right after the current one, so we
+      // can compute  chnpos--  to deduce the actual current playing position.
+      // However, if we are looping between a start position and an end position, this method
+      // wouldn't work when we reach the end position, where the target position is the start
+      // position. So in this specific case, we set `chnpos` to the end position instead of
+      // subtracting 1 from it.                                           -- Luta, 2026-12-28
       newpos = chn[c].songptr;
-      // See the comment above about `chnpos` for what we are doing here.
       if (lastsonginit == PLAY_POS && newpos == espos[c])
         newpos = esend[c];
       else
@@ -263,14 +270,8 @@ void printstatus(void)
 
       if (isplaying())
       {
+        // See @ENDPOSFIX
         int chnpos = chn[c].songptr;
-        // `chn[c].songptr` appears to be the song position that is *going to be played next*,
-        // not the one currently being played. Usually that's right after the current one, so we
-        // can compute  chnpos--  to deduce the actual current playing position.
-        // However, if we are looping between a start position and an end position, this method
-        // wouldn't work when we reach the end position, where the target position is the start
-        // position. So in this specific case, we set `chnpos` to the end position instead of
-        // subtracting 1 from it.                                           -- Luta, 2026-12-28
         if (lastsonginit == PLAY_POS && chnpos == espos[c])
           chnpos = esend[c];
         else
@@ -578,11 +579,17 @@ void printstatus(void)
   {
     int chnpos = chn[c].songptr;
     int chnrow = chn[c].pattptr/4;
-    chnpos--;
-    if (chnpos < 0) chnpos = 0;
+    // See @ENDPOSFIX
+    if (lastsonginit == PLAY_POS && chnpos == espos[c])
+      chnpos = esend[c];
+    else
+    {
+      chnpos--;
+      if (chnpos < 0) chnpos = 0;
+    }
     if (chnrow > pattlen[chn[c].pattnum]) chnrow = pattlen[chn[c].pattnum];
 
-    sprintf(textbuffer, (patterndispmode & 1) ? "%03X/%03X" : "%03d/%03d", chnpos,chnrow);
+    sprintf(textbuffer, (patterndispmode & 1) ? "%03X/%03X" : "%03d/%03d", chnpos, chnrow);
     printtext(consolewidth - 7, consoleheight - MAX_CHN + c, CEDIT, textbuffer);
   }
 }
