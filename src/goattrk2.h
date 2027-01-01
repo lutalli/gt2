@@ -26,9 +26,9 @@
 #include "gtable.h"
 
 #define EDIT_PATTERN 0
-#define EDIT_ORDERLIST 1
-#define EDIT_INSTRUMENT 2
-#define EDIT_TABLES 3
+#define EDIT_INSTRUMENT 1
+#define EDIT_TABLES 2
+#define EDIT_ORDERLIST 3
 #define EDIT_NAMES 4
 
 #define KEY_TRACKER 0

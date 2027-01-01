@@ -1254,8 +1254,8 @@ void generalcommands(void)
       if (!shiftpressed) editmode++;
       else               editmode--;
 
-      if (editmode > EDIT_TABLES)  editmode = EDIT_PATTERN;
-      if (editmode < EDIT_PATTERN) editmode = EDIT_TABLES;
+      if (editmode > 3) editmode = 0;
+      if (editmode < 0) editmode = 3;
 
       if (editmode == EDIT_INSTRUMENT && eipos == 9) eipos = 0;
     }
