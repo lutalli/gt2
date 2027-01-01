@@ -64,7 +64,7 @@ void onlinehelp(int standalone,int context)
     "        CTRL+D  Clear all selection",
     "",
     "           INS  Insert row",
-    "           DEL  Delete row",
+    "     BACKSPACE  Delete row",
     "                (Press on endmark to change pattern length)",
     "",
     "      SHIFT+F4  Mute current channel",
@@ -85,7 +85,7 @@ void onlinehelp(int standalone,int context)
   char *patternkeys[] = {
     "          JAM!  Enter notes according to selected note-entry mode",
     "      0-9  A-F  Enter command parameters",
-    "     BACKSPACE  Insert rest",
+    "           DEL  Insert rest",
     "",
     "             A  --- (Keyoff)    (except in DMC mode)",
     "       SHIFT+A  +++ (Keyon)     (except in DMC mode)",

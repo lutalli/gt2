@@ -80,6 +80,8 @@ Notice that <kbd>Shift</kbd> and <kbd>Ctrl</kbd> are no longer equivalent!
 | General | <kbd>F10</kbd> | Select previous subtune |
 | General | <kbd>F11</kbd> | Select next subtune |
 | | | |
+| Pattern Editor | <kbd>Del</kbd> | Insert rest |
+| Pattern Editor | <kbd>Backspace</kbd> | Delete row |
 | Pattern Editor<br />(except in DMC mode) | <kbd>A</kbd> | Insert `---` (keyoff) |
 | Pattern Editor<br />(except in DMC mode) | <kbd>Shift</kbd>+<kbd>A</kbd> | Insert `+++` (keyon) |
 

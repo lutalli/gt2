@@ -103,7 +103,7 @@ void patterncommands(void)
     }
 
     if (newnote > LASTNOTE) newnote = -1;
-    if ((rawkey == 0x08) && (!epcolumn)) newnote = REST;
+    if ((rawkey == KEY_DEL) && (!epcolumn)) newnote = REST;
     if ((rawkey == KEY_A) && (!epcolumn) && keypreset != KEY_DMC)
     {
       if (!ctrlpressed)
@@ -790,7 +790,7 @@ void patterncommands(void)
     }
     break;
 
-    case KEY_DEL:
+    case KEY_BACKSPACE:
     if (epmarkchn == epchn) epmarkchn = -1;
     if ((pattlen[epnum[epchn]]-eppos)*4-4 >= 0)
     {
